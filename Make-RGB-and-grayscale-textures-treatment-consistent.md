@@ -6,7 +6,7 @@ Current X3D specification rule is more complicated, saying to use "modulate mode
 
 * Limiting for X3D authors. Approach to "modulate always" is more flexible, and does not cost _anything_ on existing GPUs.
 
-* It is uneasy to implement. Some image loaders do not expose the necessary information about the image header. Detecting the grayscale/RGB based on image contents (like Castle Game Engine and FreeWRL does) is done instead. It's dangerous if the existence of such detection changes the behavior of texture. After my proposed change, the existence of such detection would be merely an optimization -- something that X3D browsers can certainly do, to optimize GPU memory usage, but it does not change the correctness of the output.
+* It is uneasy to implement. Some image loaders do not expose the necessary information about the image header. Detecting the grayscale/RGB based on image contents (like Castle Game Engine and FreeWRL does) is done instead. But it would be dangerous if the existence of such detection changes the behavior of the texture, and the texture author has no way to "force the texture to be treated as RGB" while keeping all pixels with equal red = green = blue components. After my proposed change, the existence of such detection would be merely an optimization -- something that X3D browsers can certainly do, to optimize GPU memory usage, but it does not change the correctness of the output.
 
 * It is already inconsistently applied in current X3D implementations. See my tests on https://castle-engine.io/x3d_multi_texturing.php -- the relevant test is _9. material_color_mixed_with_texture_color_ on that page.
 
