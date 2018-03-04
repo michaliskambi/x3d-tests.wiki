@@ -1,9 +1,11 @@
 # Include CommonSurfaceShader in the official X3D specification
 
-This node allows to easily use bump mapping, specular maps and other modern material features.
+The `CommonSurfaceShader` node allows to easily use bump mapping, specular maps and other modern material features in X3D.
 
 About CommonSurfaceShader:
 
+
+* The original paper introducing the concept at Web3d 2010 conference: https://www.semanticscholar.org/paper/A-modern-declarative-surface-shader-for-X3D-Schwenk-Jung/e7775d93a1503e7496ece380ed93ae5bf2485dcf
 * Castle Game Engine documentation: https://castle-engine.io/x3d_implementation_texturing_extensions.php#section_ext_common_surface_shader , contains also some comments about Instant Reality and X3DOM compatibility.
 * Instant Reality documentation: http://doc.instantreality.org/tutorial/commonsurfaceshader/ , http://doc.instantreality.org/documentation/nodetype/CommonSurfaceShader/ 
 * X3DOM documentation: https://doc.x3dom.org/author/Shaders/CommonSurfaceShader.html
