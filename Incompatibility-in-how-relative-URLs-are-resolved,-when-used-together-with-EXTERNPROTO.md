@@ -2,6 +2,12 @@ We have uncovered a serious incompatibility in handling of relative URLs when co
 
 The issue (and what to do forward) is made even more difficult because, in my mind, both approaches are somewhat wrong, i.e. surprising and undesired in some (but different) scenarios by the user.
 
+# Testcases
+
+This repository contains a ready testcases for everything described below: https://github.com/michaliskambi/x3d-tests/tree/master/relative_urls_in_externproto .
+
+We have also a much more elaborate testcase, exercising various edge-cases around this, inside the _Castle Game Engine_ demo-models, subdirectory prototypes/relative_urls_test: https://github.com/castle-engine/demo-models/tree/master/prototypes/relative_urls_test . You probably don't want to look there immediately -- the testcase we created there got quite complicated :) 
+
 # Instant Reality and view3dscene (and Castle Game Engine) approach
 
 _Instant Reality player_ and _view3dscene_ resolve URLs with respect to the **file that contains the node that contains this URL**. Note that _in some edge-cases (see below) this is not the same thing as "file that contains the URL"_.
@@ -179,5 +185,3 @@ This will work OK, because the PROTO parameter is now a complete node, and it's 
 [The X3D specification says this](http://www.web3d.org/documents/specifications/19775-1/V3.3/Part01/components/networking.html#RelativeURLs) . It's not clear from this description which approach is right.
 
 The perfect behavior (but this is something that noone implements, and specification doesn't allow it definitely) is to resolve URLs always with respect to the _file in which the URL is written_. But this requires storing base URL at each field (not only at node) to make all cases presented above OK. So it does make implementation more complicated, and possibly more memory-hungry (additional info per _every_ field is a significant cost in some scenes). But it would make things always behave correctly.
-
-[For a complete testcase, exercising various edge-cases around this, see Castle Game Engine demo-models, subdirectory prototypes/relative_urls_test](https://github.com/castle-engine/demo-models/tree/master/prototypes/relative_urls_test).
