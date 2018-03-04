@@ -2,7 +2,7 @@ The goal is to change the specification such that "grayscale texture" is for X3D
 
 Current X3D specification rule is more complicated, saying to use "modulate mode" for grayscale textures, but "replace mode" for RGB textures. See https://castle-engine.io/x3d_multi_texturing.php#section_default_texture_mode . This rule is:
 
-* Surprising for X3D authors. No other graphical system (e.g. default Unity3d shaders) makes by default such distinction between grayscale and RGB textures.
+* Surprising for X3D authors. No other graphical system (e.g. default Unity3d shaders) makes by default such distinction between grayscale and RGB textures. Everyone else (by default) just always modulates, i.e. texture color is multiplied by material color, and it does not matter is texture image is RGB or grayscale.
 
 * Limiting for X3D authors. Approach to "modulate always" is more flexible, and does not cost _anything_ on existing GPUs.
 
