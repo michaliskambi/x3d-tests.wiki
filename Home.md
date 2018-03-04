@@ -28,3 +28,11 @@ Lowest priority: Consider also other [extensions from Castle Game Engine that co
 * [[Incompatibility in how relative URLs are resolved, when used together with EXTERNPROTO]]
 
 * [Multi-texturing problems (description, along with test cases and screenshots)](https://castle-engine.io/x3d_multi_texturing.php)
+
+# License
+
+Consider all the ideas and prose on this wiki under _public domain_, free to be included in X3D standard or anywhere else.
+
+The X3D testcases in https://github.com/michaliskambi/x3d-tests are under permissive _Apache 2.0 license_. If needed, I can re-license them on public domain too -- let me know.
+
+Any comments and suggestions (to this wiki or testcases) are welcome, you can submit them e.g. as [issues](https://github.com/michaliskambi/x3d-tests/issues) to this GitHub project.
