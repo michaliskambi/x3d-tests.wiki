@@ -1,4 +1,4 @@
-We have talked about it at length on the X3D mailing list and teleconference. I believe we have a consensus what is the proper solution (clarification) to the specification.
+We have talked about it on the X3D mailing list and teleconference. I believe we have a consensus what is the proper solution (clarification) to the specification.
 
 Table of Contents:
 * [Proposed change to clarify quoting](#proposed-change-to-clarify-quoting)
