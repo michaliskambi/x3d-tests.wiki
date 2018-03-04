@@ -1,4 +1,4 @@
-This GitHub repository contains some X3D tests and comments by Michalis Kamburelis. I'm the author of [Castle Game Engine](https://castle-engine.io/), a game engine using X3D intensively (both as internal scene graph, and as the primary format to interchange 3D models).
+This wiki collects some Michalis Kamburelis thoughts about the (X3D standard for 3D models)[https://castle-engine.io/vrml_x3d.php]. I'm the author of [Castle Game Engine](https://castle-engine.io/), a game engine using X3D intensively (both as internal scene graph, and as the primary format to interchange 3D models).
 
 # Important X3D missing features and bugs
 
