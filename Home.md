@@ -17,7 +17,7 @@ Lower priority:
 
 - [[Binary meshes]]
 
-The "lower priority" doesn't mean that they are less important (both shadows and binary meshes are _incredibly important_ for a modern game engine), but it means that including them in the official X3D standard is not _very_ important. It is also _moderately important_ :) For now, we can live with these features being only extensions (not yet available in the X3D standard).
+The "lower priority" doesn't mean that they are less important (both shadows and binary meshes are _incredibly important_ for a modern game engine), but it means that including them in the official X3D standard is not _very_ important. It is only _moderately important_ :) For now, we can live with these features being only extensions (not yet available in the X3D standard).
 
 Lowest priority: Consider also other [extensions from Castle Game Engine that could be generally useful in the X3D standard](http://web3d.org/pipermail/x3d-public_web3d.org/2017-April/006345.html).
 
