@@ -17,7 +17,7 @@ Lower priority:
 
 - [[Binary meshes]]
 
-Lowest priority: Consider also other [http://web3d.org/pipermail/x3d-public_web3d.org/2017-April/006345.html](extensions from Castle Game Engine that could be generally useful in the X3D standard)
+Lowest priority: Consider also other [extensions from Castle Game Engine that could be generally useful in the X3D standard](http://web3d.org/pipermail/x3d-public_web3d.org/2017-April/006345.html)
 
 # Other X3D specification problems
 
