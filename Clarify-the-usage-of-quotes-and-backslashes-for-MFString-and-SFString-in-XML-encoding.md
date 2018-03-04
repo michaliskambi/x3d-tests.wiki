@@ -1,5 +1,10 @@
 We have talked about it at length on the X3D mailing list and teleconference. I believe we have a consensus what is the proper solution (clarification) to the specification.
 
+Table of Contents:
+* [Proposed change to clarify quoting](#proposed-change-to-clarify-quoting)
+* [Proposed change to clarify backslashes use](#proposed-change-to-clarify-backslashes-use)
+* [Background: Discussion about backslashes:](#background-discussion-about-backslashes)
+
 # Proposed change to clarify quoting
 
 The proposed change to the specification (all to the section
