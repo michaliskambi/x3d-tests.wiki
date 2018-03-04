@@ -2,9 +2,7 @@ We have uncovered a serious incompatibility in handling of relative URLs when co
 
 The issue (and what to do forward) is made even more difficult because, in my mind, both approaches are somewhat wrong, i.e. surprising and undesired in some (but different) scenarios by the user.
 
-Table of Contents
-=================
-
+Table of Contents:
 * [Testcases](#testcases)
 * [Instant Reality and view3dscene (and Castle Game Engine) approach](#instant-reality-and-view3dscene-and-castle-game-engine-approach)
 * [BS Contact and Cortona approach](#bs-contact-and-cortona-approach)
