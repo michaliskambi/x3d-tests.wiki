@@ -2,6 +2,15 @@ We have uncovered a serious incompatibility in handling of relative URLs when co
 
 The issue (and what to do forward) is made even more difficult because, in my mind, both approaches are somewhat wrong, i.e. surprising and undesired in some (but different) scenarios by the user.
 
+Table of Contents
+=================
+
+* [Testcases](#testcases)
+* [Instant Reality and view3dscene (and Castle Game Engine) approach](#instant-reality-and-view3dscene-and-castle-game-engine-approach)
+* [BS Contact and Cortona approach](#bs-contact-and-cortona-approach)
+* [A solution for X3D authors that works in all browsers intutively](#a-solution-for-x3d-authors-that-works-in-all-browsers-intutively)
+* [How should the specification look like?](#how-should-the-specification-look-like)
+
 # Testcases
 
 This repository contains a ready testcases for everything described below: https://github.com/michaliskambi/x3d-tests/tree/master/relative_urls_in_externproto .
