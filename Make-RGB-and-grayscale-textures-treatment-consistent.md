@@ -1,13 +1,17 @@
 The goal is to change the specification such that "grayscale texture" is for X3D material mixing (aka "light calculation") used the same way as "RGB texture with red=blue=green on all pixels".
 
 Current X3D specification rule is more complicated, saying to use "modulate mode" for grayscale textures, but "replace mode" for RGB textures. See https://castle-engine.io/x3d_multi_texturing.php#section_default_texture_mode . This rule is:
+
 * Surprising for X3D authors. No other graphical system (e.g. default Unity3d shaders) makes by default such distinction between grayscale and RGB textures.
+
 * Limiting for X3D authors. Approach to "modulate always" is more flexible, and does not cost _anything_ on existing GPUs.
+
 * It is uneasy to implement. Some image loaders do not expose the necessary information about the image header. Detecting the grayscale/RGB based on image contents (like Castle Game Engine and FreeWRL does) is done instead. It's dangerous if the existence of such detection changes the behavior of texture. After my proposed change, the existence of such detection would be merely an optimization -- something that X3D browsers can certainly do, to optimize GPU memory usage, but it does not change the correctness of the output.
+
 * It is already inconsistently applied in current X3D implementations. See my tests on https://castle-engine.io/x3d_multi_texturing.php -- the relevant test is _9. material_color_mixed_with_texture_color_ on that page.
 
-My implementation (Castle Game Engine) does it against the current specification, by default we just always multiply `texture.rgb * material.rgb`, regardless if the texture is RGB or grayscale. Knowingly, because the specification behavior was really uncomfortable, for X3D authors too. This is the one place where I
-allowed myself to knowingly go against the specification.
+My implementation (Castle Game Engine) does it against the current specification, by default we just always multiply `texture.rgb * material.rgb`, regardless if the texture is RGB or grayscale. This is the one place where I
+knowingly, deliberately implemented something differently than what X3D specification says --- because the specification behavior is really uncomfortable in my eyes, for X3D authors too. 
 
 It seems that a simple change to the specification (treat grayscale textures same as RGB) would make things easier both for developers and for X3D authors.
 
