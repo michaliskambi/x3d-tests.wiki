@@ -151,7 +151,7 @@ What is weird above is that `prototype.x3dv` has to refer to the texture (that r
 
 So the PROTO author cannot reliably use relative URLs to refer to resources relative to the file that defines the prototype. If the PROTO author wants to use a texture on `proto-definitions.org` server, it cannot use relative URLs for this, even though the texture and `prototype.x3dv` are both on `proto-definitions.org` server. The URLs are resolved with respect to the file that instantiates this prototype, so each instance may refer to a different file (texture, inlined 3d model etc.).
 
-We added in view3dscene a special new flag [RebaseRelativeUrlsInProtos](https://michalis.ii.uni.wroc.pl/cge-www-preview/apidoc/html/X3DNodes.html#RebaseRelativeUrlsInPrototypes) to make it (partially) compatible with BS Contact in this regard. By default, view3dscene (past and future) is compatible 100% with Instant Player in this regard.
+We added in view3dscene a special new flag [RebaseRelativeUrlsInProtos](https://michalis.ii.uni.wroc.pl/cge-www-preview/apidoc/html/X3DNodes.html#RebaseRelativeUrlsInPrototypes) to make it (partially) compatible with BS Contact in this regard. By default, view3dscene (past and future) is compatible 100% with Instant Player and X_ITE in this regard.
 
 # A solution for X3D authors that works in all browsers intutively
 
