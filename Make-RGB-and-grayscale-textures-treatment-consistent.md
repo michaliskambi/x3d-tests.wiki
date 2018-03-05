@@ -25,3 +25,128 @@ if X3D.major_version >= 4 then
 else
   result := <do whatever you were doing previously, to not surprise your own users>;
 ```
+
+# Testcase
+
+The trivial testcase is linked on https://castle-engine.io/x3d_multi_texturing.php , with test results
+on various X3D browsers. It's named "9. material_color_mixed_with_texture_color:". The X3D in classic encoding
+is here:
+
+https://raw.githubusercontent.com/castle-engine/demo-models/master/multi_texturing/material_color_mixed_with_texture_color.x3dv
+
+The X3D in XML encoding is here:
+
+https://raw.githubusercontent.com/castle-engine/demo-models/master/multi_texturing/material_color_mixed_with_texture_color.x3d
+
+# Backward compatibility
+
+1. I initially made my proposal a few years ago, partially because the existing browsers were already *very* incompatible in this case. ("Whether to replace, or multiply, texture color.") And today, 2017, on existing latest X3D browsers, the results are different, better.. and still incompatible. Only 1 browser
+out of 6 manages to be 100% conforming to the current specification.
+
+    (And I'm not counting here my own view3dscene, that does something
+different than the current specification deliberately.)
+
+    See the details on
+https://castle-engine.io/x3d_multi_texturing.php , the table cell
+titled "9. material_color_mixed_with_texture_color".
+
+    So the 1st goal of my proposition was to make this behavior more
+consistent in future X3D version, across all browsers.
+
+    Bottom line: The compatibility is already poor, when the existing
+implementations (mis)interpret the current specification in various
+(different) ways.
+
+2. Note that view3dscene and Castle Game Engine work like this (that
+is: always multiply, even for RGB textures, contradicting the X3D
+specification) from day one. And there was zero bugreports about this.
+Probably because some X3D browsers already work like this, or because
+all other graphic software (outside of X3D) already works like this
+(Unity3d materials, Blender materials... they all multiply, always).
+
+3. The 2nd goal of my proposal is to increase interoperability with
+other software (outside X3D). Everyone else is just multiplying
+colors, not differentiating between RGB and grayscale textures. I
+mentioned already default Unity3d materials and Blender materials as
+example. I worked with various 3D authoring tools, and as far as I
+know --- no software, and no other 3D format, works like X3D
+specification dictates (replace RGB textures, multiply grayscale
+textures), at least by default. My proposal would make default X3D
+material behavior more consistent with others.
+
+    E.g. right now Blender exporter is not strictly correct, if we
+consider that Blender materials always multiply texture*color, while
+the exported X3D scene will not always multiply (if current X3D
+specification is implemented literally).
+
+# X3D version
+
+I propose to change it with a major version, that is X3D 4.0.
+
+# What about alpha channel?
+
+It should modulate by default too. That is, multiply alpha channel of the texture with
+Material.alpha (which is of course "1-Material.transparency"). This
+follows the idea that "a texture without alpha channel should behave
+the same as a texture with alpha channel existing, but always
+equal 1.0". In total, it makes a simple, consistent set of rules:
+
+* The complete texture color (red, green, blue, alpha) is *always* multiplied by the material color (`Material.diffuseColor`, or per-vertex color from `Color` node).
+* If a texture is grayscale, then it *always* behaves like red = green = blue on all pixels.
+* If a texture does not have alpha channel, then it *always* behaves like alpha = 1 on all pixels.
+
+The point is to make a behavior that is unsurprising
+and obvious to X3D authors, so it should just be the default.
+
+If you want to change the behavior of channels (e.g. to "replace"
+instead of "modulate" on all RGBA channels, or to "replace" only on
+the alpha channel but modulate on RGB) then use the multi-texturing
+nodes with a single texture. MultiTexture.mode field was invented
+exactly to specify such thing, and it should work equally well when
+you just place a single texture inside MultiTexture. Unfortunately,
+the MultiTexture specification is ambiguous... but I propose how to
+fix it, and also extend, on
+https://castle-engine.io/x3d_multi_texturing.php . (My view3dcene and
+Castle Game Engine already implement it, if you want to check.)
+
+
+If we would apply X3D specification changes that I propose on
+https://github.com/michaliskambi/x3d-tests/wiki/Make-RGB-and-grayscale-textures-treatment-consistent
+*and* on https://castle-engine.io/x3d_multi_texturing.php then both of
+these behave the same:
+
+1. `ImageTexture { url "my_texture.png" }`
+
+2. `MultiTexture { texture ImageTexture { url "my_texture.png" } }`
+
+Both of the above modulate, by default, on all (RGBA) channels. They
+are exactly equal for all texture types (RGB or grayscale, with or
+without alpha channel). And a texture without alpha is like texture
+with alpha = 1, and a grayscale texture is like texture with
+red=green=blue.
+
+You can actually test it with view3dscene and Castle Game Engine already.
+
+(If one would instead follow the current X3D specification literally, then
+1. would sometimes replace, sometimes modulate, depending on
+RGB/grayscale format of the texture.
+2. would always modulate (regardless if texture is grayscale or RGB),
+at least on RGB channels. The spec is ambiguous what to do with alpha
+in this case. See the first point of my page
+https://castle-engine.io/x3d_multi_texturing.php#section_problems_solutions
+for explanations.)
+
+And if you want to explicitly request some mode, then (after
+multi-texturing spec is fixed+extended as I propose on
+https://castle-engine.io/x3d_multi_texturing.php ) you can write this:
+
+```
+# replace RGBA
+MultiTexture { texture ImageTexture { url "my_texture.png" } mode "REPLACE" }
+
+# modulate RGB, replace alpha
+MultiTexture { texture ImageTexture { url "my_texture.png" } mode "MODULATE / REPLACE" }
+
+# replace RGB, modulate alpha
+MultiTexture { texture ImageTexture { url "my_texture.png" } mode "REPLACE / MODULATE" }
+```
