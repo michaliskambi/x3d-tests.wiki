@@ -5,7 +5,7 @@ We have uncovered a serious incompatibility in handling of relative URLs when co
 
 The incompatibility only affects browsers that handle EXTERNPROTO, so testing [X3DOM](https://www.x3dom.org/) is not relevant here.
 
-The issue (and what to do forward) is made even more difficult because, in my mind, both approaches are somewhat wrong, i.e. surprising and undesired in some (but different) scenarios by the user.
+The issue (and what to do forward) is made even more difficult because, in my mind, both approaches are somewhat wrong, i.e. surprising and undesired in some (but different) scenarios.
 
 Table of Contents:
 * [Testcases](#testcases)
