@@ -98,6 +98,8 @@ equal 1.0". In total, it makes a simple, consistent set of rules:
 The point is to make a behavior that is unsurprising
 and obvious to X3D authors, so it should just be the default.
 
+# What if we want to explicitly request a "REPLACE" mode? Or "REPLACE" alpha channel, but "MODULATE" RGB channels?
+
 If you want to change the behavior of channels (e.g. to "replace"
 instead of "modulate" on all RGBA channels, or to "replace" only on
 the alpha channel but modulate on RGB) then use the multi-texturing
