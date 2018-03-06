@@ -146,6 +146,9 @@ https://castle-engine.io/x3d_multi_texturing.php ) you can write this:
 # replace RGBA
 MultiTexture { texture ImageTexture { url "my_texture.png" } mode "REPLACE" }
 
+# modulate RGBA (this is the default anyway, but you can specify it explicitly)
+MultiTexture { texture ImageTexture { url "my_texture.png" } mode "MODULATE" }
+
 # modulate RGB, replace alpha
 MultiTexture { texture ImageTexture { url "my_texture.png" } mode "MODULATE / REPLACE" }
 
