@@ -48,52 +48,6 @@ on various X3D browsers. It's named "9. material_color_mixed_with_texture_color:
 
     https://raw.githubusercontent.com/castle-engine/demo-models/master/multi_texturing/material_alpha_mixed_with_texture_alpha.x3d
 
-
-# Backward compatibility
-
-1. I initially made my proposal a few years ago, partially because the existing browsers were already *very* incompatible in this case. ("Whether to replace, or multiply, texture color.") And today, 2017, on existing latest X3D browsers, the results are different, better.. and still incompatible. Only 1 browser
-out of 6 manages to be 100% conforming to the current specification.
-
-    (And I'm not counting here my own view3dscene, that does something
-different than the current specification deliberately.)
-
-    See the details on
-https://castle-engine.io/x3d_multi_texturing.php , the table cell
-titled "9. material_color_mixed_with_texture_color".
-
-    So the 1st goal of my proposition was to make this behavior more
-consistent in future X3D version, across all browsers.
-
-    Bottom line: The compatibility is already poor, when the existing
-implementations (mis)interpret the current specification in various
-(different) ways.
-
-2. Note that view3dscene and Castle Game Engine work like this (that
-is: always multiply, even for RGB textures, contradicting the X3D
-specification) from day one. And there was zero bugreports about this.
-Probably because some X3D browsers already work like this, or because
-all other graphic software (outside of X3D) already works like this
-(Unity3d materials, Blender materials... they all multiply, always).
-
-3. The 2nd goal of my proposal is to increase interoperability with
-other software (outside X3D). Everyone else is just multiplying
-colors, not differentiating between RGB and grayscale textures. I
-mentioned already default Unity3d materials and Blender materials as
-example. I worked with various 3D authoring tools, and as far as I
-know --- no software, and no other 3D format, works like X3D
-specification dictates (replace RGB textures, multiply grayscale
-textures), at least by default. My proposal would make default X3D
-material behavior more consistent with others.
-
-    E.g. right now Blender exporter is not strictly correct, if we
-consider that Blender materials always multiply texture*color, while
-the exported X3D scene will not always multiply (if current X3D
-specification is implemented literally).
-
-# X3D version
-
-I propose to change it with a major version, that is X3D 4.0.
-
 # What about alpha channel?
 
 It should modulate by default too. That is, multiply alpha channel of the texture with
@@ -166,3 +120,48 @@ MultiTexture { texture ImageTexture { url "my_texture.png" } mode "MODULATE / RE
 # replace RGB, modulate alpha
 MultiTexture { texture ImageTexture { url "my_texture.png" } mode "REPLACE / MODULATE" }
 ```
+
+# Backward compatibility
+
+1. I initially made my proposal a few years ago, partially because the existing browsers were already *very* incompatible in this case. ("Whether to replace, or multiply, texture color.") And today, 2017, on existing latest X3D browsers, the results are different, better.. and still incompatible. Only 1 browser
+out of 6 manages to be 100% conforming to the current specification.
+
+    (And I'm not counting here my own view3dscene, that does something
+different than the current specification deliberately.)
+
+    See the details on
+https://castle-engine.io/x3d_multi_texturing.php , the table cell
+titled "9. material_color_mixed_with_texture_color".
+
+    So the 1st goal of my proposition was to make this behavior more
+consistent in future X3D version, across all browsers.
+
+    Bottom line: The compatibility is already poor, when the existing
+implementations (mis)interpret the current specification in various
+(different) ways.
+
+2. Note that view3dscene and Castle Game Engine work like this (that
+is: always multiply, even for RGB textures, contradicting the X3D
+specification) from day one. And there was zero bugreports about this.
+Probably because some X3D browsers already work like this, or because
+all other graphic software (outside of X3D) already works like this
+(Unity3d materials, Blender materials... they all multiply, always).
+
+3. The 2nd goal of my proposal is to increase interoperability with
+other software (outside X3D). Everyone else is just multiplying
+colors, not differentiating between RGB and grayscale textures. I
+mentioned already default Unity3d materials and Blender materials as
+example. I worked with various 3D authoring tools, and as far as I
+know --- no software, and no other 3D format, works like X3D
+specification dictates (replace RGB textures, multiply grayscale
+textures), at least by default. My proposal would make default X3D
+material behavior more consistent with others.
+
+    E.g. right now Blender exporter is not strictly correct, if we
+consider that Blender materials always multiply texture*color, while
+the exported X3D scene will not always multiply (if current X3D
+specification is implemented literally).
+
+# X3D version
+
+I propose to change it with a major version, that is X3D 4.0.
