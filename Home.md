@@ -29,6 +29,8 @@ Lowest priority: Consider also other [extensions from Castle Game Engine that co
 
 * [Multi-texturing problems (description, along with test cases and screenshots)](https://castle-engine.io/x3d_multi_texturing.php)
 
+* [[Allow to propose the specification improvements publicly, using something like GitHub pull requests]]
+
 # License
 
 Consider all the ideas and prose on this wiki under _public domain_, free to be included in X3D standard or anywhere else.
