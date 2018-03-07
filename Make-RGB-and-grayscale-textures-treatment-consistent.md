@@ -1,6 +1,6 @@
 Table of Contents
 
-* [Summary][summary]
+* [Summary](#summary)
 * [Testcase](#testcase)
 * [What about alpha channel?](#what-about-alpha-channel)
 * [What if we want to explicitly request a "REPLACE" mode? Or "REPLACE" alpha channel, but "MODULATE" RGB channels?](#what-if-we-want-to-explicitly-request-a-replace-mode-or-replace-alpha-channel-but-modulate-rgb-channels)
