@@ -10,7 +10,7 @@ Current X3D specification rule is more complicated, saying to use "modulate mode
 
 * It is already inconsistently applied in current X3D implementations. See my tests on https://castle-engine.io/x3d_multi_texturing.php -- the relevant test is _9. material_color_mixed_with_texture_color_ on that page.
 
-My implementation (Castle Game Engine) does it against the current specification, by default we just always multiply (component-wise) `texture.rgba * material.rgba`, regardless if the texture is RGB or grayscale. This is the one place where I knowingly, deliberately implemented something differently than what X3D specification says --- because the specification behavior is really uncomfortable in my eyes, for X3D authors too. 
+My implementation (Castle Game Engine) does it against the current specification, by default we just always multiply (component-wise) `texture.rgba * material.rgba`, regardless if the texture is RGB or grayscale. This is the one place where I knowingly, deliberately implemented something differently than what X3D specification says --- because the specification behavior is really uncomfortable in my eyes, for X3D authors too.
 
 It seems that a simple change to the specification (treat grayscale textures same as RGB) would make things easier both for developers and for X3D authors.
 
@@ -194,7 +194,6 @@ Table 17.3 — Lit colour and alpha mapping
 | --- | --- | --- |
 | No texture | ODrgb = ICrgb<br>A = 1-TM | ODrgb = IDrgb<br>A = 1-TM |
 | Intensity texture (one-component) | ODrgb = IT × ICrgb<br>A = 1-TM | ODrgb = IT × IDrgb<br>A = 1-TM |
-| Intensity+Alpha texture (two-component) | ODrgb = IT × ICrgb<br>A = AT<b> × 1-TM</b> | ODrgb = IT × IDrgb<br>A = AT<b> × 1-TM</b> |
+| Intensity+Alpha texture (two-component) | ODrgb = IT × ICrgb<br>A = AT<b> × (1-TM)</b> | ODrgb = IT × IDrgb<br>A = AT<b> × (1-TM)</b> |
 | RGB texture (three-component) | ODrgb = ITrgb<b> × ICrgb</b><br>A = 1-TM | ODrgb = ITrgb<b> × IDrgb</b><br>A = 1-TM |
-| RGBA texture (four-component) | ODrgb = ITrgb<b> × ICrgb</b><br>A = AT<b> × 1-TM</b> | ODrgb = ITrgb<b> × IDrgb</b><br> A = AT<b> × 1-TM</b> |
-
+| RGBA texture (four-component) | ODrgb = ITrgb<b> × ICrgb</b><br>A = AT<b> × (1-TM)</b> | ODrgb = ITrgb<b> × IDrgb</b><br> A = AT<b> × (1-TM)</b> |
