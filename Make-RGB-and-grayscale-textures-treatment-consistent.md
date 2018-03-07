@@ -1,3 +1,18 @@
+Table of Contents
+
+* [Summary][summary]
+* [Testcase](#testcase)
+* [What about alpha channel?](#what-about-alpha-channel)
+* [What if we want to explicitly request a "REPLACE" mode? Or "REPLACE" alpha channel, but "MODULATE" RGB channels?](#what-if-we-want-to-explicitly-request-a-replace-mode-or-replace-alpha-channel-but-modulate-rgb-channels)
+* [Backward compatibility](#backward-compatibility)
+* [X3D version](#x3d-version)
+* [Exact equations change](#exact-equations-change)
+  * [Table 17.2 — Unlit colour and alpha mapping](#table-172--unlit-colour-and-alpha-mapping)
+  * [Table 17.3 — Lit colour and alpha mapping](#table-173--lit-colour-and-alpha-mapping)
+  * [ColorRGBA node](#colorrgba-node)
+
+# Summary
+
 The goal is to change the specification such that "grayscale texture" is for X3D material mixing (aka "light calculation") used the same way as "RGB texture with red=blue=green on all pixels".
 
 Current X3D specification rule is more complicated, saying to use "modulate mode" for grayscale textures, but "replace mode" for RGB textures. See https://castle-engine.io/x3d_multi_texturing.php#section_default_texture_mode . This rule is:
