@@ -172,7 +172,7 @@ I propose to change it with a major version, that is X3D 4.0.
 
 To be clear, I propose to make 2 changes to the tables _"Table 17.2 — Unlit colour and alpha mapping"_ and _"Table 17.3 — Lit colour and alpha mapping"_ in http://www.web3d.org/documents/specifications/19775-1/V3.2/Part01/components/lighting.html#Lightingmodel .
 
-1. First, in both of these tables, rows `RGB texture` and `RGBA texture` should have an additional term to multiply color (from `Color` node or `Material.diffuseColor`) by texture. In current specification, this term is only at grayscale textures.
+1. First, in both of these tables, rows `RGB texture` and `RGBA texture` should have an additional term to multiply color (from `Color`, `ColorRGBA` nodes or `Material.diffuseColor`) by texture. In the current specification, this term is only at grayscale textures.
 
 2. Second, in all cases, alpha (from `Material.transparency` / `Color` / `ColorRGBA` node) should be multiplied by the texture alpha.
 
@@ -207,4 +207,4 @@ In case `ColorRGBA` node is present:
 * In case of _Lit colour_ table: The term `1-TM` is just replaced everywhere by `alpha` from `ColorRGBA` node.
 * In case of _Unlit colour_ table: The resulting `A` is always (in all 8 cells) just multiplied by `alpha` from `ColorRGBA` node.
 
-This all follows the X3D specification of `ColorRGBA` node. I don't propose any changes around `ColorRGBA` node. The rule is simple: if `ColorRGBA` node is present, then it provides an alpha value that is *always* multiplied with the texture alpha value. If `ColorRGBA` node is present, then `Material.transparency` is ignored.
+This all follows the X3D specification of `ColorRGBA` node, as I understand it. I don't propose any changes around `ColorRGBA` node. The rule is this: If `ColorRGBA` node is present, then it provides an alpha value that is *always* multiplied with the texture alpha value. If `ColorRGBA` node is present, then `Material.transparency` is ignored.
