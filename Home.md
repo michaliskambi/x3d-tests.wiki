@@ -29,7 +29,9 @@ Lowest priority: Consider also other [extensions from Castle Game Engine that co
 
 * [Multi-texturing problems (description, along with test cases and screenshots)](https://castle-engine.io/x3d_multi_texturing.php)
 
-* [[Allow to propose the specification improvements publicly, using something like GitHub pull requests]]
+# Improve the way we can submit specification changes
+
+[[Allow to propose the specification improvements publicly, using something like GitHub pull requests]]
 
 # License
 
