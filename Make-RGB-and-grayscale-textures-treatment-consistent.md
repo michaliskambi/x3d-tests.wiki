@@ -185,8 +185,8 @@ New version is below. The changes are **marked in bold**. Multiplications of 3D 
 | No texture | Irgb= ICrgb<br>A = 1 | Irgb= (1, 1, 1)<br>A = 1 |
 | Intensity (one-component) | Irgb= IT × ICrgb<br>A = 1 | Irgb = (IT,IT,IT)<br>A = 1 |
 | Intensity+Alpha (two-component) | Irgb= IT × ICrgb<br>A = AT | Irgb= (IT,IT,IT)<br>A = AT |
-| RGB (three-component) | Irgb= ITrgb<b> × ICrgb</b><br>A = 1 | Irgb= ITrgb<b> × ICrgb</b><br>A = 1 |
-| RGBA (four-component) | Irgb= ITrgb<b> × ICrgb</b><br>A = AT | Irgb= ITrgb<b> × ICrgb</b><br>A = AT |
+| RGB (three-component) | Irgb= ITrgb<b> × ICrgb</b><br>A = 1 | Irgb= ITrgb<br>A = 1 |
+| RGBA (four-component) | Irgb= ITrgb<b> × ICrgb</b><br>A = AT | Irgb= ITrgb<br>A = AT |
 
 ## Table 17.3 — Lit colour and alpha mapping
 
