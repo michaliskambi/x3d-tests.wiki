@@ -10,8 +10,7 @@ Current X3D specification rule is more complicated, saying to use "modulate mode
 
 * It is already inconsistently applied in current X3D implementations. See my tests on https://castle-engine.io/x3d_multi_texturing.php -- the relevant test is _9. material_color_mixed_with_texture_color_ on that page.
 
-My implementation (Castle Game Engine) does it against the current specification, by default we just always multiply `texture.rgb * material.rgb`, regardless if the texture is RGB or grayscale. This is the one place where I
-knowingly, deliberately implemented something differently than what X3D specification says --- because the specification behavior is really uncomfortable in my eyes, for X3D authors too. 
+My implementation (Castle Game Engine) does it against the current specification, by default we just always multiply (component-wise) `texture.rgba * material.rgba`, regardless if the texture is RGB or grayscale. This is the one place where I knowingly, deliberately implemented something differently than what X3D specification says --- because the specification behavior is really uncomfortable in my eyes, for X3D authors too. 
 
 It seems that a simple change to the specification (treat grayscale textures same as RGB) would make things easier both for developers and for X3D authors.
 
@@ -21,22 +20,34 @@ The proposed course of action is to make this change dependent on declared X3D v
 
 ```
 if X3D.major_version >= 4 then
-  result := material.rgb * texture.rgb
+  result.rgba := material.rgba * texture.rgba
 else
-  result := <do whatever you were doing previously, to not surprise your own users>;
+  result.rgba := <do whatever you were doing previously, to not surprise your own users>;
 ```
 
 # Testcase
 
-The trivial testcase is linked on https://castle-engine.io/x3d_multi_texturing.php , with test results
-on various X3D browsers. It's named "9. material_color_mixed_with_texture_color:". The X3D in classic encoding
-is here:
+1. The trivial testcase is linked on https://castle-engine.io/x3d_multi_texturing.php , with test results
+on various X3D browsers. It's named "9. material_color_mixed_with_texture_color:". This tests how does the RGB/grayscale texture mix with color in `Material.diffuseColor` and `Color` node.
 
-https://raw.githubusercontent.com/castle-engine/demo-models/master/multi_texturing/material_color_mixed_with_texture_color.x3dv
+    The X3D in classic encoding is here:
 
-The X3D in XML encoding is here:
+    https://raw.githubusercontent.com/castle-engine/demo-models/master/multi_texturing/material_color_mixed_with_texture_color.x3dv
 
-https://raw.githubusercontent.com/castle-engine/demo-models/master/multi_texturing/material_color_mixed_with_texture_color.x3d
+    The X3D in XML encoding is here:
+
+    https://raw.githubusercontent.com/castle-engine/demo-models/master/multi_texturing/material_color_mixed_with_texture_color.x3d
+
+2. The testcase to see how does the alpha in the texture mix with alpha derived from `Material.transparency` and `ColorRGBA` node is here:
+
+    X3D in classic encoding:
+
+    https://raw.githubusercontent.com/castle-engine/demo-models/master/multi_texturing/material_alpha_mixed_with_texture_alpha.x3dv
+
+    X3D in XML encoding:
+
+    https://raw.githubusercontent.com/castle-engine/demo-models/master/multi_texturing/material_alpha_mixed_with_texture_alpha.x3d
+
 
 # Backward compatibility
 
