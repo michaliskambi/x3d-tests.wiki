@@ -178,7 +178,7 @@ To be clear, I propose to make 2 changes to the tables _"Table 17.2 — Unlit co
 
 New version is below. The changes are **marked in bold**. Multiplications of 3D vectors below are component-wise.
 
-Table 17.2 — Unlit colour and alpha mapping
+## Table 17.2 — Unlit colour and alpha mapping
 
 | Texture type | Colour per-vertex or per-face | Colour NULL |
 | --- | --- | --- |
@@ -188,7 +188,7 @@ Table 17.2 — Unlit colour and alpha mapping
 | RGB (three-component) | Irgb= ITrgb<b> × ICrgb</b><br>A = 1 | Irgb= ITrgb<b> × ICrgb</b><br>A = 1 |
 | RGBA (four-component) | Irgb= ITrgb<b> × ICrgb</b><br>A = AT | Irgb= ITrgb<b> × ICrgb</b><br>A = AT |
 
-Table 17.3 — Lit colour and alpha mapping
+## Table 17.3 — Lit colour and alpha mapping
 
 | Texture type | Colour per-vertex or per-face | Color node NULL |
 | --- | --- | --- |
@@ -197,3 +197,14 @@ Table 17.3 — Lit colour and alpha mapping
 | Intensity+Alpha texture (two-component) | ODrgb = IT × ICrgb<br>A = AT<b> × (1-TM)</b> | ODrgb = IT × IDrgb<br>A = AT<b> × (1-TM)</b> |
 | RGB texture (three-component) | ODrgb = ITrgb<b> × ICrgb</b><br>A = 1-TM | ODrgb = ITrgb<b> × IDrgb</b><br>A = 1-TM |
 | RGBA texture (four-component) | ODrgb = ITrgb<b> × ICrgb</b><br>A = AT<b> × (1-TM)</b> | ODrgb = ITrgb<b> × IDrgb</b><br> A = AT<b> × (1-TM)</b> |
+
+## ColorRGBA node
+
+Note that **the tables above do not take into account the possibility of `ColorRGBA` node.** It seems that this part of X3D specification was just not updated correctly when `ColorRGBA` node was introduced. I did not try to update them to account for `ColorRGBA` node now, as this would cause more changes, clouding the changes I want to propose...
+
+In case `ColorRGBA` node is present:
+
+* In case of _Lit colour_ table: The term `1-TM` is just replaced everywhere by `alpha` from `ColorRGBA` node.
+* In case of _Unlit colour_ table: The resulting `A` is always (in all 8 cells) just multiplied by `alpha` from `ColorRGBA` node.
+
+This all follows the X3D specification of `ColorRGBA` node. I don't propose any changes around `ColorRGBA` node. The rule is simple: if `ColorRGBA` node is present, then it provides an alpha value that is *always* multiplied with the texture alpha value. If `ColorRGBA` node is present, then `Material.transparency` is ignored.
