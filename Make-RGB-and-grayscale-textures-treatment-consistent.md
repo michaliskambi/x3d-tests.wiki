@@ -195,6 +195,6 @@ Table 17.3 — Lit colour and alpha mapping
 | No texture | ODrgb = ICrgb<br>A = 1-TM | ODrgb = IDrgb<br>A = 1-TM |
 | Intensity texture (one-component) | ODrgb = IT × ICrgb<br>A = 1-TM | ODrgb = IT × IDrgb<br>A = 1-TM |
 | Intensity+Alpha texture (two-component) | ODrgb = IT × ICrgb<br>A = AT | ODrgb = IT × IDrgb<br>A = AT |
-| RGB texture (three-component) | ODrgb = ITrgb<b> × ICrgb</b><br>A = 1-TM | ODrgb = ITrgb<b>* × IDrgb</b><br>A = 1-TM |
-| RGBA texture (four-component) | ODrgb = ITrgb<b> × ICrgb</b><br>A = AT | ODrgb = ITrgb<b>* × IDrgb</b><br> A = AT |
+| RGB texture (three-component) | ODrgb = ITrgb<b> × ICrgb</b><br>A = 1-TM | ODrgb = ITrgb<b> × IDrgb</b><br>A = 1-TM |
+| RGBA texture (four-component) | ODrgb = ITrgb<b> × ICrgb</b><br>A = AT | ODrgb = ITrgb<b> × IDrgb</b><br> A = AT |
 
