@@ -220,6 +220,8 @@ Note that **the tables above do not take into account the possibility of `ColorR
 In case `ColorRGBA` node is present:
 
 * In case of _Lit colour_ table: The term `1-TM` is just replaced everywhere by `alpha` from `ColorRGBA` node.
-* In case of _Unlit colour_ table: The resulting `A` is always (in all 8 cells) just multiplied by `alpha` from `ColorRGBA` node.
+* In case of _Unlit colour_ table: The resulting `A` is always (in all table cells) just multiplied by `alpha` from `ColorRGBA` node.
 
-This all follows the X3D specification of `ColorRGBA` node, as I understand it. I don't propose any changes around `ColorRGBA` node. The rule is this: If `ColorRGBA` node is present, then it provides an alpha value that is *always* multiplied with the texture alpha value. If `ColorRGBA` node is present, then `Material.transparency` is ignored.
+This all follows the X3D specification of `ColorRGBA` node, as I understand it. I don't propose any changes around `ColorRGBA` node. The rule is this: If `ColorRGBA` node is present, then:
+1. `ColorRGBA` provides an alpha value that is *always* multiplied with the texture alpha value. 
+2. And `Material.transparency` is ignored.
