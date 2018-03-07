@@ -25,7 +25,7 @@ Current X3D specification rule is more complicated, saying to use "modulate mode
 
     Some browsers (at least view3dscene/Castle Game Engine and FreeWRL) detect grayscale/RGB based on the image contents. But it seems dangerous that the existence of such detection changes the behavior of the calculation, and the texture author has no way to "force the texture to be treated as RGB" while keeping all pixels with equal red = green = blue components. After my proposed change, the existence of such detection would be merely an optimization -- something that X3D browsers can certainly do, to optimize GPU memory usage, but it does not change the correctness of the output.
 
-* This rule is already inconsistently applied in current X3D implementations. See my tests on https://castle-engine.io/x3d_multi_texturing.php -- the relevant test is _9. material_color_mixed_with_texture_color_ on that page. Only 1 X3D browser out of 7 currently implements the specification 100% correctly!
+* This rule is already inconsistently applied in current X3D implementations. See my tests on https://castle-engine.io/x3d_multi_texturing.php -- the relevant test is _9. material_color_mixed_with_texture_color_ on that page. _Only 1 X3D browser out of 7 implements the current specification 100% correctly_.
 
 Our proposal is to simply always multiply (component-wise) `texture.rgba * material.rgba`, regardless if the texture is RGB or grayscale. My implementation (view3dscene and Castle Game Engine) behaves like this already. This is the one place where I knowingly, deliberately implemented something differently than what X3D specification says --- because the specification behavior is really uncomfortable in my eyes, for X3D authors too.
 
