@@ -183,20 +183,20 @@ New version is below. The changes are **marked in bold**. Multiplications of 3D 
 | Texture type | Colour per-vertex or per-face | Colour NULL |
 | --- | --- | --- |
 | No texture | Irgb= ICrgb<br>A = 1 | Irgb= (1, 1, 1)<br>A = 1 |
-| Intensity (one-component) | Irgb= IT × ICrgb<br>A = 1 | Irgb = (IT,IT,IT)<br>A = 1 |
-| Intensity+Alpha (two-component) | Irgb= IT × ICrgb<br>A = AT | Irgb= (IT,IT,IT)<br>A = AT |
-| RGB (three-component) | Irgb= ITrgb<b> × ICrgb</b><br>A = 1 | Irgb= ITrgb<br>A = 1 |
-| RGBA (four-component) | Irgb= ITrgb<b> × ICrgb</b><br>A = AT | Irgb= ITrgb<br>A = AT |
+| Intensity<br>(one-component) | Irgb= IT × ICrgb<br>A = 1 | Irgb = (IT,IT,IT)<br>A = 1 |
+| Intensity+Alpha<br>(two-component) | Irgb= IT × ICrgb<br>A = AT | Irgb= (IT,IT,IT)<br>A = AT |
+| RGB<br>(three-component) | Irgb= ITrgb<b> × ICrgb</b><br>A = 1 | Irgb= ITrgb<br>A = 1 |
+| RGBA<br>(four-component) | Irgb= ITrgb<b> × ICrgb</b><br>A = AT | Irgb= ITrgb<br>A = AT |
 
 ## Table 17.3 — Lit colour and alpha mapping
 
 | Texture type | Colour per-vertex or per-face | Color node NULL |
 | --- | --- | --- |
 | No texture | ODrgb = ICrgb<br>A = 1-TM | ODrgb = IDrgb<br>A = 1-TM |
-| Intensity texture (one-component) | ODrgb = IT × ICrgb<br>A = 1-TM | ODrgb = IT × IDrgb<br>A = 1-TM |
-| Intensity+Alpha texture (two-component) | ODrgb = IT × ICrgb<br>A = AT<b> × (1-TM)</b> | ODrgb = IT × IDrgb<br>A = AT<b> × (1-TM)</b> |
-| RGB texture (three-component) | ODrgb = ITrgb<b> × ICrgb</b><br>A = 1-TM | ODrgb = ITrgb<b> × IDrgb</b><br>A = 1-TM |
-| RGBA texture (four-component) | ODrgb = ITrgb<b> × ICrgb</b><br>A = AT<b> × (1-TM)</b> | ODrgb = ITrgb<b> × IDrgb</b><br> A = AT<b> × (1-TM)</b> |
+| Intensity<br>(one-component) | ODrgb = IT × ICrgb<br>A = 1-TM | ODrgb = IT × IDrgb<br>A = 1-TM |
+| Intensity+Alpha<br>(two-component) | ODrgb = IT × ICrgb<br>A = AT<b> × (1-TM)</b> | ODrgb = IT × IDrgb<br>A = AT<b> × (1-TM)</b> |
+| RGB<br>(three-component) | ODrgb = ITrgb<b> × ICrgb</b><br>A = 1-TM | ODrgb = ITrgb<b> × IDrgb</b><br>A = 1-TM |
+| RGBA<br>(four-component) | ODrgb = ITrgb<b> × ICrgb</b><br>A = AT<b> × (1-TM)</b> | ODrgb = ITrgb<b> × IDrgb</b><br> A = AT<b> × (1-TM)</b> |
 
 ## ColorRGBA node
 
