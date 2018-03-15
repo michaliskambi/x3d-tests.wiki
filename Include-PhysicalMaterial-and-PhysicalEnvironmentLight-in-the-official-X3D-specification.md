@@ -31,7 +31,7 @@ In the context of X3D, there is a paper _"A unified GLTF/X3D extension to bring 
 
 * https://dl.acm.org/citation.cfm?id=2945293
 * https://instantuv.org/wp-content/uploads/2017/03/pbr2016.pdf
-* Andreas Plesch posted the most relevant excerpt from the above paper: http://web3d.org/pipermail/x3d-public_web3d.org/2017-December/007892.html .
+* Andreas Plesch posted the most relevant excerpt from the above paper (and added useful links about implementation): http://web3d.org/pipermail/x3d-public_web3d.org/2017-December/007892.html .
 
 ## If you don't have time to read all the above references, then read only this
 
