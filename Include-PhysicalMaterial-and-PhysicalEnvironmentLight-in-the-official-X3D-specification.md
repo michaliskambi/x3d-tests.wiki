@@ -53,7 +53,7 @@ It is standard in some popular technologies (glTF, Unity3d) nowadays.
 
 That said, the old lighting model also still works, and is used in applications (including games):
 
-* For applications that don't strive to have maximum realism, it's not really critical.
+* For applications that don't strive to have maximum realism, PBR is not really critical.
 * Unity3d 5.x still offers old (non-PBR) materials from Unity3d <= 4.x. It also does *not* convert non-PBR materials to PBR when importing a project (as there's no perfect conversion).
 
 # Personal summary (Michalis)
