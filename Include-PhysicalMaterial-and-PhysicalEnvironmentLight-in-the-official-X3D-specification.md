@@ -22,7 +22,9 @@ It's a different lighting model. Instead of using terms like "diffuse" and "spec
     * http://blog.teamtreehouse.com/beginners-guide-physically-based-rendering-unity
     * https://blogs.unity3d.com/2015/02/18/working-with-physically-based-shading-a-practical-approach/
     * https://docs.unity3d.com/Manual/StandardShaderMaterialCharts.html
+* Unreal Engine: https://docs.unrealengine.com/en-us/Engine/Rendering/Materials/PhysicallyBased
 * Sketchfab: https://help.sketchfab.com/hc/en-us/articles/204429595-Materials-PBR-
+* Note that PBR is not a precise standard ( https://en.wikipedia.org/wiki/Physically_based_rendering ). If you're looking for a precise, mathematical equations about PBR, then just look at glTF 2.0 specification (above) or X3D proposal (below). And remember that other PBR implementations (Unity, Unreal) will use similar but not necessarily exactly the same terms.
 * Links from x3d-public mailing list:
     * Mail from Leonard Daly to x3d-public about glTF materials, linking to even more useful resources: http://web3d.org/pipermail/x3d-public_web3d.org/2017-September/007470.html
     * Mails from Andreas Plesch about gltf and x3d: http://web3d.org/pipermail/x3d-public_web3d.org/2017-December/007921.html , http://web3d.org/pipermail/x3d-public_web3d.org/2017-December/007926.html
@@ -45,8 +47,10 @@ In the context of X3D, there is a paper _"A unified GLTF/X3D extension to bring 
     * Because "everything is shiny", which means that more things cast realistic reflections. Typically, you need for this environment textures (cubemaps), which in the simplest case could be `ImageCubeMapTexture` (although of course could be also `GeneratedCubeMapTexture`, if you want dynamic environment).
 
 * Is a standard:
-    * In glTF >= 2.
-    * In Unity3d >= 5. 
+    * In glTF 2.
+    * In Unity3d 5. 
+    * In Unreal Engine 4.
+    * Can be easily used in Blender too (although defaults still present Phong lighting model).
 
 # Compatibility
 
