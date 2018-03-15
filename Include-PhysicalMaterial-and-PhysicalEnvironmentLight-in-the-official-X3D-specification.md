@@ -1,6 +1,6 @@
-* [What is a Physically-based Rendering?](#what-is-a-physically-based-rendering)
+* [What is Physically-based Rendering?](#what-is-a-physically-based-rendering)
 * [Useful resources to learn about PBR](#useful-resources-to-learn-about-pbr)
-  * [If you don't have time to read all the above references, then read only this!](#if-you-dont-have-time-to-read-all-the-above-references-then-read-only-this)
+  * [If you don't have time to read all the above references, then just read this](#if-you-dont-have-time-to-read-all-the-above-references-then-read-only-this)
 * [Why do we want it?](#why-do-we-want-it)
 * [Compatibility](#compatibility)
 * [Is this critical to include in X3D?](#is-this-critical-to-include-in-x3d)
@@ -8,7 +8,7 @@
 * [How does this affect my other proposals?](#how-does-this-affect-my-other-proposals)
 
 
-# What is a Physically-based Rendering?
+# What is Physically-based Rendering?
 
 It's a different lighting model. Instead of using terms like "diffuse" and "specular" (Phong lighting model), it uses terms like "albedo", "roughness" and "reflectivity". There is no straight 1-1 correspondence or conversion between these two lighting models.
 
@@ -34,7 +34,7 @@ In the context of X3D, there is a paper _"A unified GLTF/X3D extension to bring 
 * https://instantuv.org/wp-content/uploads/2017/03/pbr2016.pdf
 * Andreas Plesch posted the most relevant excerpt from the above paper: http://web3d.org/pipermail/x3d-public_web3d.org/2017-December/007892.html .
 
-## If you don't have time to read all the above references, then read only this!
+## If you don't have time to read all the above references, then read only this
 
 * What is PBR: https://www.marmoset.co/posts/basic-theory-of-physically-based-rendering/
 * A concise summary how PBR could look like in X3D: http://web3d.org/pipermail/x3d-public_web3d.org/2017-December/007892.html
