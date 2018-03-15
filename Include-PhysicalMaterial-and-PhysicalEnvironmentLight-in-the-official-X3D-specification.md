@@ -54,5 +54,9 @@ That said, the old lighting model also still works, and is used in applications 
 
 * The new model (PBR) is well-researched and specified. We have glTF spec, we have spec how to do it in X3D.
 
-My thoughts: The new model (PBR) is the way of the future, but no-one will stop using X3D because it has non-PBR materials as of today. As long as we will make it clear that we plan to incorporate `PhysicalMaterial` in the near future. So I'm fine with saying for X3D 4.0 _"We plan to include `PhysicalMaterial` in X3D 4.1. In the meantime, this is how it will probably look like: " (and point people to the article  _"A unified GLTF/X3D extension to bring physically-based rendering to the web"_ --- links above).
- for now it may be OK to just prominently signal that we consider including 
+The new model (PBR) is the way of the future, but I think no-one will stop using X3D because it has non-PBR materials as of today (early 2018). **As long as we will make it clear that we plan to incorporate `PhysicalMaterial` in the near future.** I'm fine with deferring it for X3D 4.1 (not doing it for X3D 4.0), if we officially acknowledge that we want it in 4.1, and we have a proposition how it could look like: _"We plan to include `PhysicalMaterial` in X3D 4.1. In the meantime, this is how it will probably look like: "_ ... and point people to the paper  _"A unified GLTF/X3D extension to bring physically-based rendering to the web"_ linked above.
+
+This is sensible because:
+
+* X3D 4.0 is taking some time to develop. Let's not burden it more than necessary.
+* X3D 4.0 may include glTF support for meshes. And it makes sense to integrate X3D with glTF incrementally: X3D 4.0 allows to use glTF for meshes (using `ExternalGeometry`). X3D 4.1 allows to use glTF for lighting too (using `Inline`).
