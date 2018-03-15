@@ -9,6 +9,8 @@
 
 It's a different lighting model. Instead of using terms like "diffuse" and "specular" (Phong lighting model), it uses terms like "albedo", "roughness" and "reflectivity". There is no straight 1-1 correspondence or conversion between these two lighting models.
 
+## All references:
+
 Useful resources:
 
 * https://www.marmoset.co/posts/basic-theory-of-physically-based-rendering/
@@ -31,7 +33,8 @@ In the context of X3D, there is a paper _"A unified GLTF/X3D extension to bring 
 * https://instantuv.org/wp-content/uploads/2017/03/pbr2016.pdf
 * Andreas Plesch posted the most relevant excerpt from the above paper: http://web3d.org/pipermail/x3d-public_web3d.org/2017-December/007892.html .
 
-**If you don't have time to read all the above references, then read only this:**
+## If you don't have time to read all the above references, then read only this:
+
 * What is PBR: https://www.marmoset.co/posts/basic-theory-of-physically-based-rendering/
 * A concise summary how PBR could look like in X3D: http://web3d.org/pipermail/x3d-public_web3d.org/2017-December/007892.html
 
