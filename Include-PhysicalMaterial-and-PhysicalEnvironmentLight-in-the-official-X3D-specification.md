@@ -35,7 +35,7 @@ In the context of X3D, there is a paper _"A unified GLTF/X3D extension to bring 
 
 ## If you don't have time to read all the above references, then read only this
 
-* What is PBR: https://www.marmoset.co/posts/basic-theory-of-physically-based-rendering/
+* What is PBR: https://www.marmoset.co/posts/basic-theory-of-physically-based-rendering/ (and for nice examples what all these terms mean in practice, also https://www.marmoset.co/posts/physically-based-rendering-and-you-can-too/ )
 * A concise summary how PBR could look like in X3D: http://web3d.org/pipermail/x3d-public_web3d.org/2017-December/007892.html
 
 # Why do we want it?
