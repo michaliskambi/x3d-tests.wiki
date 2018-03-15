@@ -16,6 +16,11 @@ Useful resources:
     * https://github.com/KhronosGroup/glTF/tree/master/specification/2.0#materials
     * https://github.com/KhronosGroup/glTF/tree/master/specification/2.0#appendix-b-brdf-implementation
 * Mail from Leonard Daly to x3d-public about glTF materials, linking to even more useful resources: http://web3d.org/pipermail/x3d-public_web3d.org/2017-September/007470.html
+* Unity3d:
+    * http://blog.teamtreehouse.com/beginners-guide-physically-based-rendering-unity
+    * https://blogs.unity3d.com/2015/02/18/working-with-physically-based-shading-a-practical-approach/
+    * https://docs.unity3d.com/Manual/StandardShaderMaterialCharts.html
+* Sketchfab: https://help.sketchfab.com/hc/en-us/articles/204429595-Materials-PBR-
 
 In the context of X3D, there is a paper _"A unified GLTF/X3D extension to bring physically-based rendering to the web"_ from Web3D '16.
 
@@ -68,3 +73,19 @@ This is sensible because:
 
 * X3D 4.0 is taking some time to develop. Let's not burden it more than necessary.
 * X3D 4.0 may include glTF support for meshes. And it makes sense to integrate X3D with glTF incrementally: X3D 4.0 allows to use glTF for meshes (using `ExternalGeometry`). X3D 4.1 allows to use glTF for lighting too (using `Inline`).
+
+# How does this affect my other proposals?
+
+* The need for `CommonSurfaceShader` ([[Include CommonSurfaceShader in the official X3D specification]]) remains only partially relevant. Some features of `CommonSurfaceShader` extend the Phong lighting model, and have no relation to PBR model. But some features (normalmaps, displacement) of `CommonSurfaceShader` are still relevant. E.g. PBR still benefits from normalmaps.
+
+    So, 
+
+    1. Including PBR in the specification does mean that incorporating `CommonSurfaceShader` is less pressing. `PhysicalMaterial` does already incorporate mechanism to parameterize everything using textures (`albedoFactor`, `albedoMap`)
+
+    2. But we need to invent a way to add normalmaps for `PhysicalMaterial`, as the need for normalmaps is the same for old (non-PBR and PBR) lighting models, and X3D standard currently does not allow to reliably provide normalmaps (without writing your own shaders). `CommonSurfaceShader` was a solution for this, but only in case of non-PBR. If we want to include normalmaps for both non-PBR and PBR, we need to design a new solution for this, possibly a new field on Appearance like `Appearance.normalMap`, like this view3dscene/Castle Game Engine extension: https://castle-engine.io/x3d_implementation_texturing_extensions.php#section_ext_bump_mapping 
+
+* The need to [[Make RGB and grayscale textures treatment consistent]] remains. 
+
+    1. Although the problem described there pertains only to old lighting model, it still remains, since the old lighting model stays. Existing browsers treat it inconsistently, let's make it consistent in X3D 4.0.
+
+   2. We also want to make it consistent in PBR... But this should happen automatically. If we just use the same equations as glTF, we'll be fine.
