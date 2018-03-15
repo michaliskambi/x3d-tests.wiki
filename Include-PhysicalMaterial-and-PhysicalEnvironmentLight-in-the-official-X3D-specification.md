@@ -45,7 +45,9 @@ It's not that weird having PBR and non-PBR.
 
 Unity3d has it too. Unity3d 5 still offers old (non-PBR) materials from Unity3d <= 4. It also does *not* convert non-PBR materials to PBR when importing a project (as there's no perfect conversion).
 
-# Is this critical?
+# Is this critical to include in X3D?
+
+Yes and no...
 
 It is standard in some popular technologies (glTF, Unity3d) nowadays.
 
