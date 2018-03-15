@@ -1,3 +1,9 @@
+* [What is a Physically-based Rendering?](#what-is-a-physically-based-rendering)
+* [Why do we want it?](#why-do-we-want-it)
+* [Compatibility](#compatibility)
+* [Is this critical?](#is-this-critical)
+* [Personal summary (Michalis)](#personal-summary-michalis)
+
 # What is a Physically-based Rendering?
 
 It's a different lighting model. Instead of using terms like "diffuse" and "specular" (Phong lighting model), it uses terms like "albedo", "roughness" and "reflectivity". There is no straight 1-1 correspondence or conversion between these two lighting models.
