@@ -1,8 +1,9 @@
 * [What is a Physically-based Rendering?](#what-is-a-physically-based-rendering)
 * [Why do we want it?](#why-do-we-want-it)
 * [Compatibility](#compatibility)
-* [Is this critical?](#is-this-critical)
+* [Is this critical to include in X3D?](#is-this-critical-to-include-in-x3d)
 * [Personal summary (Michalis)](#personal-summary-michalis)
+* [How does this affect my other proposals?](#how-does-this-affect-my-other-proposals)
 
 # What is a Physically-based Rendering?
 
