@@ -7,11 +7,11 @@ wishes have a solution in existing extensions (not just from Castle Game Engine)
 
 High priority:
 
-- [[Include CommonSurfaceShader in the official X3D specification]]
+1. [[Include CommonSurfaceShader in the official X3D specification]]
 
-- [[Include PhysicalMaterial and PhysicalEnvironmentLight in the official X3D specification]] (this also makes introducing CommonSurfaceShader somewhat less pressing)
+2. [[Include PhysicalMaterial and PhysicalEnvironmentLight in the official X3D specification]] (this also makes introducing CommonSurfaceShader somewhat less pressing)
 
-- [[Make RGB and grayscale textures treatment consistent]]
+3. [[Make RGB and grayscale textures treatment consistent]]
 
 Lower priority:
 
