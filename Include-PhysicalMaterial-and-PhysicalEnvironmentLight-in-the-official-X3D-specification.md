@@ -49,7 +49,7 @@ In the context of X3D, there is a paper _"A unified GLTF/X3D extension to bring 
 
 If we don't want to break backward compatibility, then the old `Material` node must still be kept in X3D specification, along with it's lighting equations. Using `PhysicalMaterial` instead of `Material` is just an option.
 
-It's not that weird having PBR and non-PBR.
+It's not that weird having both PBR and non-PBR lighting models possible.
 
 Unity3d has it too. Unity3d 5 still offers old (non-PBR) materials from Unity3d <= 4. It also does *not* convert non-PBR materials to PBR when importing a project (as there's no perfect conversion).
 
