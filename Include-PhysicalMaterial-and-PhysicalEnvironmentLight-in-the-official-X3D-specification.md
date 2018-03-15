@@ -1,12 +1,11 @@
-* [What is Physically-based Rendering?](#what-is-a-physically-based-rendering)
+* [What is Physically-based Rendering?](#what-is-physically-based-rendering)
 * [Useful resources to learn about PBR](#useful-resources-to-learn-about-pbr)
-  * [If you don't have time to read all the above references, then just read this](#if-you-dont-have-time-to-read-all-the-above-references-then-read-only-this)
+  * [If you don't have time to read all the above references, then read only this](#if-you-dont-have-time-to-read-all-the-above-references-then-read-only-this)
 * [Why do we want it?](#why-do-we-want-it)
 * [Compatibility](#compatibility)
 * [Is this critical to include in X3D?](#is-this-critical-to-include-in-x3d)
 * [Personal summary (Michalis)](#personal-summary-michalis)
 * [How does this affect my other proposals?](#how-does-this-affect-my-other-proposals)
-
 
 # What is Physically-based Rendering?
 
