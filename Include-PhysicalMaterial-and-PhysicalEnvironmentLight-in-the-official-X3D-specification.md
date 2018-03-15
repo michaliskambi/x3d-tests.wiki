@@ -37,7 +37,7 @@ If we don't want to break backward compatibility, then the old `Material` node m
 
 It's not that weird having PBR and non-PBR.
 
-Unity3d has it too. Unity3d 5.x still offers old (non-PBR) materials from Unity3d <= 4.x. It also does *not* convert non-PBR materials to PBR when importing a project (as there's no perfect conversion).
+Unity3d has it too. Unity3d 5 still offers old (non-PBR) materials from Unity3d <= 4. It also does *not* convert non-PBR materials to PBR when importing a project (as there's no perfect conversion).
 
 # Is this critical?
 
