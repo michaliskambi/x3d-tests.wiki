@@ -125,7 +125,7 @@ There are actually two ways to express PBR parameters, the
 1. metallic-roughness
 2. specular-glossiness
 
-The 2nd version (specular-glossiness) has parameters that resemble the Phong model a bit more, and *may* be easier to automatically upgrade (so Phong lighting model -> PBR with specular-glossiness parameters). But it seems that it  only means "easier to upgrade for a graphic artist", and not "so easy to upgrade that it can be done automatically".
+The 2nd version (specular-glossiness) has parameters that resemble the Phong model a bit more, and *may* be easier to upgrade (so Phong lighting model -> PBR with specular-glossiness parameters). But it seems that it  only means "easier to upgrade for a graphic artist", and not "so easy to upgrade that it can be done automatically".
 
 See e.g.
 
