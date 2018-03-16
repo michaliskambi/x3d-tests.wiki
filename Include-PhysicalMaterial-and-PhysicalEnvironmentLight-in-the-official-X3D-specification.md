@@ -84,17 +84,21 @@ That said, the old lighting model also still works, and is successfully used in 
 
 * The old model (non-PBR) must be kept anyway. It is normal to have both non-PBR and PBR possible.
 
+    I do not think that X3D 4.0 can break backward-compatibility, like glTF 2.0 did. We have more history, more data to preserve.
+
+    We should do it like Unity: need models can use PBR, but existing ones keep using non-PBR.
+
 * The new model (PBR) is well-researched and specified. We have glTF spec, we have spec how to do it in X3D.
 
 The new model (PBR) is the way of the future, but I think no-one will stop using X3D because it has non-PBR materials as of today (early 2018). **As long as we will make it clear that we plan to incorporate `PhysicalMaterial` in the near future.** I'm fine with deferring it for X3D 4.1 (not doing it for X3D 4.0), if we officially acknowledge that we want it in 4.1, and we have a proposition how it could look like: _"We plan to include `PhysicalMaterial` in X3D 4.1. In the meantime, this is how it will probably look like: "_ ... and point people to the paper  _"A unified GLTF/X3D extension to bring physically-based rendering to the web"_ linked above.
 
 This is sensible because:
 
-* X3D 4.0 is taking some time to develop. Let's not burden it more than necessary.
+* X3D 4.0 is taking time to be released. Let's not burden it more than necessary.
 * X3D 4.0 may include glTF support for meshes. It seems reasonable to integrate X3D with glTF incrementally: 
-    1. X3D 4.0 allows to use glTF for meshes (using `ExternalGeometry`, like X3DOM is already doing). 
-    2. X3D 4.1 allows to use glTF for lighting too (using `Inline`). 
-    This allows existing X3D implementors to also incrementally integrate with glTF. 
+    * X3D 4.0 allows to use glTF for meshes (using `ExternalGeometry`, like X3DOM is already doing). 
+    * X3D 4.1 allows to use glTF for lighting too (using `Inline`). 
+    * This allows existing X3D implementors to also incrementally integrate with glTF.
 
 # How does this affect my other proposals?
 
