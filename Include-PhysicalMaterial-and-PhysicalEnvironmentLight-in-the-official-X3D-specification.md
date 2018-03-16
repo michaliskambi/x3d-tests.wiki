@@ -53,7 +53,7 @@ They seem to be compatible with glTF 2.0 already, but a detailed analysis would 
 
 * Looks better.
     * Because it is more physically-accurate (although the mere usage of PBR equations doesn't make you physically-accurate, you still have to choose correct parameters for everything).
-    * Because "everything is shiny", which means that more things cast realistic reflections. Typically, you need for this environment textures (cubemaps), which in the simplest case could be `ImageCubeMapTexture` (although of course could be also `GeneratedCubeMapTexture`, if you want dynamic environment).
+    * Because "everything is shiny", which means that things have more realistic (and interesting) reflections. Typically, you need for this environment textures (cubemaps), which in the simplest case could be `ImageCubeMapTexture` (although of course could be also `GeneratedCubeMapTexture`, if you want dynamic environment).
 
 * Is a standard:
     * In glTF 2.
