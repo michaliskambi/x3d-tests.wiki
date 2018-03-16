@@ -91,7 +91,7 @@ The new model (PBR) is the way of the future, but I think no-one will stop using
 This is sensible because:
 
 * X3D 4.0 is taking some time to develop. Let's not burden it more than necessary.
-* X3D 4.0 may include glTF support for meshes. And it makes sense to integrate X3D with glTF incrementally: X3D 4.0 allows to use glTF for meshes (using `ExternalGeometry`). X3D 4.1 allows to use glTF for lighting too (using `Inline`).
+* X3D 4.0 may include glTF support for meshes. It seems reasonable to integrate X3D with glTF incrementally: X3D 4.0 allows to use glTF for meshes (using `ExternalGeometry`, like X3DOM is already doing). X3D 4.1 allows to use glTF for lighting too (using `Inline`). This allows existing X3D implementors to also incrementally integrate with glTF. 
 
 # How does this affect my other proposals?
 
