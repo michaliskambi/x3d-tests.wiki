@@ -7,7 +7,7 @@
 * [Is this critical to include in X3D?](#is-this-critical-to-include-in-x3d)
 * [Personal summary (Michalis)](#personal-summary-michalis)
 * [How does this affect my other proposals?](#how-does-this-affect-my-other-proposals)
-
+* [Metallic-roughness or specular-glossiness workflow?](#metallic-roughness-or-specular-glossiness-workflow)
 
 # What is Physically-based Rendering?
 
