@@ -86,7 +86,7 @@ That said, the old lighting model also still works, and is successfully used in 
 
     I do not think that X3D 4.0 can break backward-compatibility, like glTF 2.0 did. We have more history, more data to preserve.
 
-    We should do it like Unity: new models can use PBR, but existing ones keep using non-PBR.
+    We should do it like Unity: new models can use PBR (but do not have to). Existing models keep using non-PBR if you don't manually update them.
 
 * The new model (PBR) is well-researched and specified. We have glTF spec, we have spec how to do it in X3D.
 
