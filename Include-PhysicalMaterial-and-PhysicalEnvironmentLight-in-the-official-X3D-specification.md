@@ -102,18 +102,18 @@ This is sensible because:
 
 # How does this affect my other proposals?
 
-* The need for `CommonSurfaceShader` ([[Include CommonSurfaceShader in the official X3D specification]]) remains only partially relevant. Some features of `CommonSurfaceShader` extend the Phong lighting model, and have no relation to PBR model, so they are not really useful.
+* The need for `CommonSurfaceShader` (see [[Include CommonSurfaceShader in the official X3D specification]]) is no longer critical. (Assuming that we want to encourage everyone to switch to PBR eventually, like glTF does.) Many features of `CommonSurfaceShader` extend the Phong lighting model, and have no use for PBR model.
 
-    But some features (normalmaps, displacement) of `CommonSurfaceShader` are relevant, e.g. PBR still benefits from normalmaps. So we should "extract" these features and allow them in some new node (outside of `CommonSurfaceShader`, outside of `Material`, outside of `PhysicalMaterial`).
+    But note that some features of `CommonSurfaceShader` are useful for all lighting models: normalmaps, displacement maps. PBR still benefits from normalmaps, just like Phong lighting model. So we should "extract" these features and allow them in some new way (outside of `CommonSurfaceShader`, outside of `Material`, outside of `PhysicalMaterial`).
 
     So, 
 
-    1. Including PBR in the specification does mean that incorporating `CommonSurfaceShader` is less pressing. `PhysicalMaterial` does already incorporate mechanism to parameterize everything using textures (`albedoFactor`, `albedoMap`).
+    1. Including PBR in the specification does mean that incorporating `CommonSurfaceShader` is less critical, as `CommonSurfaceShader` is only an "upgraded non-PBR material". `PhysicalMaterial` already does incorporate mechanism to parametrize everything using textures (`albedoFactor`, `albedoMap`).
 
-    2. But we need to invent a way to add normalmaps for `PhysicalMaterial`, as the need for normalmaps is the same for old and new (non-PBR and PBR) lighting models, and X3D standard currently does not allow to reliably provide normalmaps (without writing your own shaders). `CommonSurfaceShader` was a solution for this, but only in case of non-PBR. If we want to include normalmaps for both non-PBR and PBR, we need to design a new solution for this, possibly a new field on Appearance like `Appearance.normalMap`, like this view3dscene/Castle Game Engine extension: https://castle-engine.io/x3d_implementation_texturing_extensions.php#section_ext_bump_mapping 
+    2. But we need to invent a way to add normalmaps (and maybe displacement maps) for `PhysicalMaterial`, as the need for normalmaps is the same for old and new (non-PBR and PBR) lighting models. X3D standard currently does not allow to reliably provide normalmaps (without writing your own shaders), which is a pity -- normalmaps are an absolute norm in modern 3D content creation. `CommonSurfaceShader` was a solution for this, but only in case of non-PBR. If we want to include normalmaps for both non-PBR and PBR, we need to design a new solution for this. For starters, I propose a new simple field on Appearance like `Appearance.normalMap`, like this view3dscene/Castle Game Engine extension: https://castle-engine.io/x3d_implementation_texturing_extensions.php#section_ext_bump_mapping 
 
 * The need to [[Make RGB and grayscale textures treatment consistent]] remains. 
 
-    1. Although the problem described there pertains only to old lighting model, it still remains, since the old lighting model stays. Existing browsers treat it inconsistently, let's make it consistent in X3D 4.0.
+    1. Although the problem described there (inconsistent RGB and grayscale texture treatment) applies only to the old lighting model, it still remains, since the old lighting model stays. Existing browsers treat it inconsistently, let's make it consistent in X3D 4.0.
 
-   2. We also want to make it consistent in PBR... But this should happen automatically. If we just use the same equations as glTF, we'll be fine.
+   2. Of course, let's not repeat the same mistake when designing PBR model. Let's make RGB and grayscale texture treatment consistent, from the start, in PBR workflow. If we just use the same equations as glTF, we'll be fine.
