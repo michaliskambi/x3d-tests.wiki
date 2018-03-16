@@ -117,3 +117,26 @@ This is sensible because:
     1. Although the problem described there (inconsistent RGB and grayscale texture treatment) applies only to the old lighting model, it still remains, since the old lighting model stays. Existing browsers treat it inconsistently, let's make it consistent in X3D 4.0.
 
    2. Of course, let's not repeat the same mistake when designing PBR model. Let's make RGB and grayscale texture treatment consistent, from the start, in PBR workflow. If we just use the same equations as glTF, we'll be fine.
+
+# Metallic-roughness or specular-glossiness workflow?
+
+There are actually two ways to express PBR parameters, the
+
+1. metallic-roughness
+2. specular-glossiness
+
+The 2nd version (specular-glossiness) has parameters that resemble the Phong model a bit more, and *may* be easier to automatically upgrade (so Phong lighting model -> PBR with specular-glossiness parameters). But it seems that it  only means "easier to upgrade for a graphic artist", and not "so easy to upgrade that it can be done automatically".
+
+See e.g.
+
+- https://jmonkeyengine.github.io/wiki/jme3/advanced/pbr_part1.html about the pros/cons of each model.
+- https://instantuv.org/wp-content/uploads/2017/03/pbr2016.pdf mentions both these approaches.
+- https://docs.unity3d.com/Manual/StandardShaderMaterialCharts.html shows both workflows in Unity PBR (standard) material.
+
+However, it seems to me that X3D should adopt the "metallic-roughness" model of PBR. Reasons:
+
+- This is what glTF did. That's the most important reason. glTF only uses the metallic-roughness version. So if we want easy and perfect interoperability with glTF 2.0 (and I think we should), then we need to also adopt the metallic-roughness version, or (like e.g. Unity3d) allow to choose between metallic-roughness and specular-glossiness .
+
+- Allowing both PBR models (metallic-roughness and specular-glossiness) means more complication in the spec. If the glTF decided that only metallic-roughness is enough, then it's likely also true for X3D.
+
+- Even though Unity allows to choose between these two approaches, they still do not convert non-PBR materials to PBR with specular-glossiness. This suggests that the automatic conversion is not possible, at least not in a way that would be acceptable to *all* the models in the wild.
