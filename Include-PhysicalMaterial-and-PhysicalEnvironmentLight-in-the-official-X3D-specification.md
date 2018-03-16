@@ -73,12 +73,12 @@ Unity3d has it too. Unity3d 5 still offers old (non-PBR) materials from Unity3d 
 
 Yes and no...
 
-It is standard in some popular technologies (glTF, Unity3d) nowadays.
+It is standard in some popular technologies (glTF, and at least two big proprietary game engines) nowadays.
 
-That said, the old lighting model also still works, and is used in applications (including games):
+That said, the old lighting model also still works, and is successfully used in existing applications (including games).
 
 * For applications that don't strive to have maximum realism, PBR is not really critical.
-* Unity3d 5.x still offers old (non-PBR) materials from Unity3d <= 4.x. It also does *not* convert non-PBR materials to PBR when importing a project (as there's no perfect conversion).
+* Unity3d 5 still offers old (non-PBR) materials from Unity3d <= 4. It also does *not* convert non-PBR materials to PBR when importing a project (as there's no perfect conversion). So the projects started in Unity 4 still use non-PBR materials, even if opened in Unity 5, unless you manually update all the materials (adjusting parameters) -- which is generally a substantial work for the graphic artist.
 
 # Personal summary (Michalis)
 
