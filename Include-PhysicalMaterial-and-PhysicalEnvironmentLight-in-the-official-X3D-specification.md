@@ -29,6 +29,8 @@ It's a different lighting model. Instead of using terms like "diffuse" and "spec
     * Mail from Leonard Daly to x3d-public about glTF materials, linking to even more useful resources: http://web3d.org/pipermail/x3d-public_web3d.org/2017-September/007470.html
     * Mails from Andreas Plesch about gltf and x3d: http://web3d.org/pipermail/x3d-public_web3d.org/2017-December/007921.html , http://web3d.org/pipermail/x3d-public_web3d.org/2017-December/007926.html
 
+## How to add PBR to X3D
+
 In the context of X3D, this paper proposes new X3D nodes `PhysicalMaterial` and `PhysicalEnvironmentLight`:  _"A unified GLTF/X3D extension to bring physically-based rendering to the web"_ (by Timo Sturm, Miguel Sousa, Maik Thöner, Max Limper) from the Web3D 2016 conference.
 
 * https://dl.acm.org/citation.cfm?id=2945293
