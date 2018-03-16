@@ -36,7 +36,7 @@ In the context of X3D, this paper proposes new X3D nodes `PhysicalMaterial` and 
 * The paper presents extensions to X3D and glTF 1.0.
 * Andreas Plesch posted the most relevant excerpt from the above paper (and added useful links about implementation): http://web3d.org/pipermail/x3d-public_web3d.org/2017-December/007892.html .
 
-_My proposal is to include in X3D the nodes `PhysicalMaterial` and `PhysicalEnvironmentLight` presented in the above paper. After eventually adjusting them to follow as-closely-as-possible what is currently accepted in the glTF 2.0 standard)._  (They seem to be compatible with glTF 2.0, but a closer look is nice. I hope to actually tackle this when implementing these nodes in view3dscene and Castle Game Engine.)
+**My proposal is to include in X3D the nodes `PhysicalMaterial` and `PhysicalEnvironmentLight` presented in the above paper. After eventually adjusting them to follow as-closely-as-possible what is currently accepted in the glTF 2.0 standard.** They seem to be compatible with glTF 2.0 already, but a detailed analysis would be good before we include them in X3D spec. I hope to actually tackle this when implementing these nodes in view3dscene and Castle Game Engine.
 
 ## If you don't have time to read all the above references, then read only this
 
