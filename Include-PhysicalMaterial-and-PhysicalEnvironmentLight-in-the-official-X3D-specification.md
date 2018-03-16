@@ -29,11 +29,12 @@ It's a different lighting model. Instead of using terms like "diffuse" and "spec
     * Mail from Leonard Daly to x3d-public about glTF materials, linking to even more useful resources: http://web3d.org/pipermail/x3d-public_web3d.org/2017-September/007470.html
     * Mails from Andreas Plesch about gltf and x3d: http://web3d.org/pipermail/x3d-public_web3d.org/2017-December/007921.html , http://web3d.org/pipermail/x3d-public_web3d.org/2017-December/007926.html
 
-In the context of X3D, this paper proposes pretty much exactly what we need:  _"A unified GLTF/X3D extension to bring physically-based rendering to the web"_ (by Timo Sturm, Miguel Sousa, Maik Thöner, Max Limper) from the Web3D 2016 conference.
+In the context of X3D, this paper proposes new X3D nodes `PhysicalMaterial` and `PhysicalEnvironmentLight`:  _"A unified GLTF/X3D extension to bring physically-based rendering to the web"_ (by Timo Sturm, Miguel Sousa, Maik Thöner, Max Limper) from the Web3D 2016 conference.
 
 * https://dl.acm.org/citation.cfm?id=2945293
 * https://instantuv.org/wp-content/uploads/2017/03/pbr2016.pdf
 * Andreas Plesch posted the most relevant excerpt from the above paper (and added useful links about implementation): http://web3d.org/pipermail/x3d-public_web3d.org/2017-December/007892.html .
+* The paper presents extensions to X3D and glTF 1.0. They seem to be compatible to what is currently accepted in glTF 2.0 standard. (Where they differ, I would suggest to follow glTF 2.0 standard more closely.)
 
 ## If you don't have time to read all the above references, then read only this
 
