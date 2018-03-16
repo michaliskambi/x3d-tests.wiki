@@ -63,7 +63,7 @@ They seem to be compatible with glTF 2.0 already, but a detailed analysis would 
 
 # Compatibility
 
-If we don't want to break backward compatibility, then the old `Material` node must still be kept in X3D specification, along with it's lighting equations. Using `PhysicalMaterial` instead of `Material` is just an option.
+If we don't want to break backward compatibility, then the old `Material` node must still be kept in X3D specification, along with it's lighting equations. Using `PhysicalMaterial` instead of `Material` is just an option for new models.
 
 It's not that weird having both PBR and non-PBR lighting models possible.
 
