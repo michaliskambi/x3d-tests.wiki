@@ -140,3 +140,7 @@ However, it seems to me that X3D should adopt the "metallic-roughness" model of 
 - Allowing both PBR models (metallic-roughness and specular-glossiness) means more complication in the spec. If the glTF decided that only metallic-roughness is enough, then it's likely also true for X3D.
 
 - Even though Unity allows to choose between these two approaches, they still do not convert non-PBR materials to PBR with specular-glossiness. This suggests that the automatic conversion is not possible, at least not in a way that would be acceptable to *all* the models in the wild.
+
+- Some more arguments are in https://jmonkeyengine.github.io/wiki/jme3/advanced/pbr_part1.html (see the "pros" / "cons" in "Metalness workflow" / "Specular workflow" there. To me, it seems that the metallic-roughness workflow is a winner: less texture space, easier color concept. The only advantage of specular-glossiness is that it allows easier upgrade for graphic artists, but since this upgrade cannot be automated anyway, this advantage is not big.
+
+    Also note that in X3D standard (if you don't consider `CommonSurfaceShader`, which is not a standard node), there is no way to specify specular maps in X3D. So upgrading from "Phong lighting model -> PBR metallic-roughness" may pose a similar difficulty as upgrading "Phong lighting model -> PBR specular-glossiness" for the artists. TODO: This is something that would be nice to check in practice, of course. I hope to check it once I implement PBR in view3dscene/Castle Game Engine.
