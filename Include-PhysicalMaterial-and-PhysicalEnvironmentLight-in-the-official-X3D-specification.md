@@ -77,6 +77,8 @@ Some details settled in our talk with Andreas Plesch on x3d-public (thank you!):
 
     Michalis: Are we sure we want 3 normalXxx fields inside PhysicalMaterial, not Appearance.material? Are we sure we want `normalSpace`, `normalBias` at all?
 
+* Note that all `xxxTexture` fields require also `xxxTextureCoordinatesId` in X3D, to be able to associate them with texture coordinates in geometry "texCoord" field (like `IndexedFaceSet.texCoord`). Authors can already use `MultiTextureCoordinate` provide multiple texture coordinates for a mesh.
+
 ## What to do with CommonSurfaceShader and Material?
 
 We should extract some features from `CommonSurfaceShader` to add them to `Material` node. Like `diffuseTexture`, `specularTexture`, `emissiveTexture`. This way we upgrade `Material` node (and not introduce a new node like `CommonSurfaceShader`). 
