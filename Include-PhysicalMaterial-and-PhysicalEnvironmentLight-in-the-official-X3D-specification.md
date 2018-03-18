@@ -109,7 +109,7 @@ Andreas recommends: Yes, texture needs to stay but the material textures probabl
 
 # Compatibility
 
-If we don't want to break backward compatibility, then the old `Material` node must still be kept in X3D specification, along with it's lighting equations. Using `PhysicalMaterial` instead of `Material` is just an option for new models.
+If we don't want to break backward compatibility, then the old `Material` node must still be kept in X3D specification, along with it's lighting equations. Using `PhysicalMaterial` instead of `Material` is just an option for new models. So `Apperance.material` is either `Material` or `PhysicalMaterial`.
 
 It's not that weird having both PBR and non-PBR lighting models possible.
 
