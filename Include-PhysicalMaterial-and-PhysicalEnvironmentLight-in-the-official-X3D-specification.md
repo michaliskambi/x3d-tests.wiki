@@ -1,6 +1,6 @@
 * [What is Physically-based Rendering?](#what-is-physically-based-rendering)
 * [Useful resources to learn about PBR](#useful-resources-to-learn-about-pbr)
-  * [How to add PBR to X3D](#how-to-add-pbr-to-x3d)
+  * [Paper presenting PBR in X3D](#how-to-add-pbr-to-x3d)
   * [If you don't have time to read all the above references, then read only this](#if-you-dont-have-time-to-read-all-the-above-references-then-read-only-this)
 * [Why do we want it?](#why-do-we-want-it)
 * [Compatibility](#compatibility)
@@ -31,7 +31,7 @@ It's a different lighting model. Instead of using terms like "diffuse" and "spec
     * Mail from Leonard Daly to x3d-public about glTF materials, linking to even more useful resources: http://web3d.org/pipermail/x3d-public_web3d.org/2017-September/007470.html
     * Mails from Andreas Plesch about gltf and x3d: http://web3d.org/pipermail/x3d-public_web3d.org/2017-December/007921.html , http://web3d.org/pipermail/x3d-public_web3d.org/2017-December/007926.html
 
-## How to add PBR to X3D
+## Paper presenting PBR in X3D
 
 In the context of X3D, this paper proposes new X3D nodes `PhysicalMaterial` and `PhysicalEnvironmentLight`:  _"A unified GLTF/X3D extension to bring physically-based rendering to the web"_ (by Timo Sturm, Miguel Sousa, Maik Thöner, Max Limper) from the Web3D 2016 conference.
 
@@ -40,11 +40,18 @@ In the context of X3D, this paper proposes new X3D nodes `PhysicalMaterial` and 
 * The paper presents extensions to X3D and glTF 1.0.
 * Andreas Plesch posted the most relevant excerpt from the above paper (and added useful links about implementation): http://web3d.org/pipermail/x3d-public_web3d.org/2017-December/007892.html .
 
-**My proposal is to simply include in X3D the nodes `PhysicalMaterial` and `PhysicalEnvironmentLight` presented in the above paper. After eventually adjusting them to follow as-closely-as-possible what is currently accepted in the glTF 2.0 standard.**
+## If you don't have time to read all the above references, then read only this
 
-They seem to be compatible with glTF 2.0 already, but a detailed analysis would be good before we include them in X3D 4.x spec. I hope to actually make this analysis when implementing these nodes in view3dscene and Castle Game Engine.
+* What is PBR: https://www.marmoset.co/posts/basic-theory-of-physically-based-rendering/ (and for nice examples what all these terms mean in practice, also https://www.marmoset.co/posts/physically-based-rendering-and-you-can-too/ )
+* A concise summary how PBR could look like in X3D: http://web3d.org/pipermail/x3d-public_web3d.org/2017-December/007892.html
 
-Thanks to Andreas Plesch, the following points where the paper deserves to be changed:
+# Exact proposal for X3D 4.x (4.0? 4.1?)
+
+**Summary: include in X3D the nodes `PhysicalMaterial` and `PhysicalEnvironmentLight` presented in the above paper. After adjusting them to follow as-closely-as-possible what is currently accepted in the glTF 2.0 standard.**
+
+Michalis: I hope to actually make this analysis when implementing these nodes in view3dscene and Castle Game Engine.
+
+Thanks to our talk with Andreas Plesch on x3d-public, the following points were identified the paper deserves to be changed:
 
 * `PhysicalMaterial` paper says that if a texture is present, like albedoMap, then it *replaces* the value of albedoFactor. Let's change it to *factor multiplies texture*. Why? 
     1. It is more useful this way,
@@ -53,7 +60,7 @@ Thanks to Andreas Plesch, the following points where the paper deserves to be ch
 
 * `PhysicalMaterial` paper has fields `xxxMap`. Change their names to `xxxTexture`, e.g. `albedoTexture`, because 1. It is consistent with `CommonSurfaceShader`, 2. It is consistent with glTF.
 
-* The following set of fields would be OK for `PhysicalMaterial` to consistent with glTF 2.0:
+* Andreas: The following set of fields would be OK for `PhysicalMaterial` to consistent with glTF 2.0:
 
     ```
     baseColorFactor/Texture (was albedo)
@@ -62,15 +69,26 @@ Thanks to Andreas Plesch, the following points where the paper deserves to be ch
     metallicRoughnessTexture (combined)
     emissiveFactor
     occlusionTexture
-    normalTexture # Michalis note: Are we sure we want this inside PhysicalMaterial, not Appearance.material?
-    normalSpace # not in glTF. Michalis note: Are we sure we need this?
-    normalBias # not in glTF. Michalis note: Are we sure we need this?
+    normalTexture
+    normalSpace # not in glTF
+    normalBias # not in glTF
     ```
 
-## If you don't have time to read all the above references, then read only this
+    Michalis: Are we sure we want 3 normalXxx fields inside PhysicalMaterial, not Appearance.material? Are we sure we want `normalSpace`, `normalBias` at all?
 
-* What is PBR: https://www.marmoset.co/posts/basic-theory-of-physically-based-rendering/ (and for nice examples what all these terms mean in practice, also https://www.marmoset.co/posts/physically-based-rendering-and-you-can-too/ )
-* A concise summary how PBR could look like in X3D: http://web3d.org/pipermail/x3d-public_web3d.org/2017-December/007892.html
+## What to do with CommonSurfaceShader and Material?
+
+We should extract some features from `CommonSurfaceShader` to add them to `Material` node. Like `diffuseTexture`, `specularTexture`, `emissiveTexture`. This way we upgrade `Material` node (and not introduce a new node like `CommonSurfaceShader`). 
+
+The `Material` node still indicates Phong shading.
+
+## What to do with the existing Appearance.texture field?
+
+For backward compatibility we should probably keep it (it's widely used). And specify that "Appearance.texture" is only an alternative way of providing "Material.diffuseTexture" or "PhysicalMaterial.albedoTexture" .
+
+In case material has texture (`Material.diffuseTexture` non-null, or `PhysicalMaterial.albedoTexture` non-null), what should take precedence?
+
+Andreas recommends: Yes, texture needs to stay but the material textures probably should take precedence if available. Michalis doesn't have an opinion, both choices seem OK, just make sure it's documented.
 
 # Why do we want it?
 
@@ -167,11 +185,3 @@ However, it seems to me that X3D should adopt the "metallic-roughness" model of 
 - Some more arguments are in https://jmonkeyengine.github.io/wiki/jme3/advanced/pbr_part1.html (see the "pros" / "cons" in "Metalness workflow" / "Specular workflow" there. To me, it seems that the metallic-roughness workflow is a winner: less texture space, easier color concept. The only advantage of specular-glossiness is that it allows easier upgrade for graphic artists, but since this upgrade cannot be automated anyway, this advantage is not big.
 
     Also note that in X3D standard (if you don't consider `CommonSurfaceShader`, which is not a standard node), there is no way to specify specular maps in X3D. So upgrading from "Phong lighting model -> PBR metallic-roughness" may pose a similar difficulty as upgrading "Phong lighting model -> PBR specular-glossiness" for the artists. TODO: This is something that would be nice to check in practice, of course. I hope to check it once I implement PBR in view3dscene/Castle Game Engine.
-
-# What to do with the existing Appearance.texture field?
-
-For backward compatibility we should probably keep it (it's widely used). And specify that "Appearance.texture" is only an alternative way of providing "Material.diffuseTexture" or "PhysicalMaterial.albedoTexture" .
-
-In case material has texture (`Material.diffuseTexture` non-null, or `PhysicalMaterial.albedoTexture` non-null), what should take precedence?
-
-Andreas recommends: Yes, texture needs to stay but the material textures probably should take precedence if available. Michalis doesn't have an opinion, both choices seem OK, just make sure it's documented.
