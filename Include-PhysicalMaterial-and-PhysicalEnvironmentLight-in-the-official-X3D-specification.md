@@ -61,7 +61,7 @@ Some details settled in our talk with Andreas Plesch on x3d-public (thank you!):
 
 * `PhysicalMaterial` paper has fields `xxxMap`. Change their names to `xxxTexture`, e.g. `albedoTexture`, because 1. It is consistent with `CommonSurfaceShader`, 2. It is consistent with glTF.
 
-* Andreas: The following set of fields would be OK for `PhysicalMaterial` to consistent with glTF 2.0:
+* Andreas: The following set of fields would make `PhysicalMaterial` consistent with glTF 2.0:
 
     ```
     baseColorFactor/Texture (was albedo)
