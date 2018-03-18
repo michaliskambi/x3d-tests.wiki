@@ -14,7 +14,9 @@
 
 # What is Physically-based Rendering?
 
-It's a different lighting model. Instead of using terms like "diffuse" and "specular" (Phong lighting model), it uses terms like "albedo", "roughness" and "reflectivity". There is no straight 1-1 correspondence or conversion between these two lighting models.
+It's a different lighting model. It uses terms like "albedo" (or, equivalent, "baseColor"), "metallic", "roughness". 
+
+In comparison, the current (non-PBR) Phong lighting model uses terms like "diffuse" and "specular". There is no simple 1-1 correspondence between these two lighting models. There is no automatic conversion possible -- equations are just different, neither is a generalization of the other.
 
 # Useful resources to learn about PBR 
 
@@ -50,20 +52,20 @@ In the context of X3D, this paper proposes new X3D nodes `PhysicalMaterial` and 
 
 # Exact proposal for X3D 4.x (4.0? 4.1?)
 
-**Summary: include in X3D the nodes `PhysicalMaterial` and `PhysicalEnvironmentLight` presented in the above paper. After adjusting them to follow as-closely-as-possible what is currently accepted in the glTF 2.0 standard.**
+**Summary: Let's include in X3D the nodes `PhysicalMaterial` and `PhysicalEnvironmentLight` presented in the paper [A unified GLTF/X3D extension to bring physically-based rendering to the web](https://instantuv.org/wp-content/uploads/2017/03/pbr2016.pdf). After adjusting them to follow as-closely-as-possible what is currently accepted in the glTF 2.0 standard.**
 
-Some details settled in our talk with Andreas Plesch on x3d-public (thank you!):
+Some details (changes from the paper) settled in our talk with Andreas Plesch on x3d-public (thank you!):
 
-* `PhysicalMaterial` paper says that if a texture is present, like albedoMap, then it *replaces* the value of albedoFactor. Let's change it to *factor multiplies texture*. Why? 
+* Paper says that if a texture is present in `PhysicalMaterial` (like `albedoMap`), then it *replaces* the value of `albedoFactor`. Let's change it to *texture is multiplied by the factor*. Why? 
     1. It is more useful this way,
-    2. It is consistent with how `CommonSurfaceShader` behaves and how normal Materials should behave (see [[Make RGB and grayscale textures treatment consistent]])
+    2. It is consistent with how `CommonSurfaceShader` behaves and how standard `Material` should behave (see [[Make RGB and grayscale textures treatment consistent]]), which is in turn consistent with how other software makes Phong lighting model available,
     3. It is consistent with glTF 2.0: https://github.com/KhronosGroup/glTF/tree/master/specification/2.0#metallic-roughness-material - mentions that factor is a multiplier if texture is present.
 
-* `PhysicalMaterial` paper has fields `xxxMap`. Change their names to `xxxTexture`, e.g. `albedoTexture`, because
+* `PhysicalMaterial` paper proposes fields named `xxxMap`. Let's change their names to `xxxTexture`, e.g. `albedoTexture`, because
     1. It is consistent with `CommonSurfaceShader`, 
     2. It is consistent with glTF.
 
-* Andreas: The following set of fields would make `PhysicalMaterial` consistent with glTF 2.0:
+* The following set of fields would make `PhysicalMaterial` consistent with glTF 2.0 (thank you to Andreas):
 
     ```
     baseColorFactor/Texture (was albedo)
@@ -77,9 +79,11 @@ Some details settled in our talk with Andreas Plesch on x3d-public (thank you!):
     normalBias # not in glTF
     ```
 
-    Michalis: Are we sure we want 3 normalXxx fields inside PhysicalMaterial, not Appearance.material? Are we sure we want `normalSpace`, `normalBias` at all?
+    Michalis wonders: 
+    * Are we sure we want 3 normalXxx fields inside PhysicalMaterial, not Appearance.material? 
+    * Are we sure we want `normalSpace`, `normalBias` at all?
 
-* Note that all `xxxTexture` fields require also `xxxTextureCoordinatesId` in X3D (default 0), to be able to associate them with texture coordinates in geometry "texCoord" field (like `IndexedFaceSet.texCoord`). This way: 
+* Note that all `xxxTexture` fields require also `xxxTextureCoordinatesId` in X3D (default 0), to be able to associate them with texture coordinates in geometry "texCoord" field (like `IndexedFaceSet.texCoord`). This convention is already used by [CommonSurfaceShader](https://castle-engine.io/x3d_implementation_texturing_extensions.php#section_ext_common_surface_shader). This way: 
     1. Authors can use `MultiTextureCoordinate` there, to provide multiple texture coordinates for a mesh. 
     2. Authors can share texture coordinates. E.g. if the normalmap has the same texture coordinates as diffuse texture (very common), then just leave `normalTextureCoordinatesId` = 0 and `diffuseTextureCoordinatesId` = 0.
 
@@ -87,15 +91,29 @@ Some details settled in our talk with Andreas Plesch on x3d-public (thank you!):
 
 We should extract some features from `CommonSurfaceShader` to add them to `Material` node. Like `diffuseTexture`, `specularTexture`, `emissiveTexture`. This way we upgrade `Material` node (and not introduce a new node like `CommonSurfaceShader`). 
 
-The `Material` node still indicates Phong shading.
+The presence of `Material` node still indicates Phong lighting model.
+
+If an author wants to PBR, (s)he places a `PhysicalMaterial` inside the `Appearance.material` slot.
 
 ## What to do with the existing Appearance.texture field?
 
-For backward compatibility we should probably keep it (it's widely used). And specify that "Appearance.texture" is only an alternative way of providing "Material.diffuseTexture" or "PhysicalMaterial.albedoTexture" .
+For backward compatibility, it should work, in an intuitive way. Once we add `PhysicalMaterial`, and extend `Material` as documented above, we can specify that _placing a node on `Appearance.texture` is only an alternative way of providing `Material.diffuseTexture` or "PhysicalMaterial.albedoTexture`_.
 
-In case material has texture (`Material.diffuseTexture` non-null, or `PhysicalMaterial.albedoTexture` non-null), what should take precedence?
+What to do in case material has a texture (`Material.diffuseTexture` non-null, or `PhysicalMaterial.albedoTexture` non-null), and `Appearance.texture` is non-null too? What should take precedence?
 
-Andreas recommends: Yes, texture needs to stay but the material textures probably should take precedence if available. Michalis doesn't have an opinion, both choices seem OK, just make sure it's documented.
+Andreas recommends: the material textures probably should take precedence if available. Michalis: Doesn't have an opinion, both possible choices seem OK for me, just make sure it's documented.
+
+## Where to specify normalmaps?
+
+I am leaning toward a simple solution right now:
+
+* `Appearance.normalMap` field (like this view3dscene/Castle Game Engine extension: https://castle-engine.io/x3d_implementation_texturing_extensions.php#section_ext_bump_mapping ), SFNode that can hold an image,
+* `Appearance.normalTextureCoordinatesId`, SFInt32 (see the explanation above about `xxxTextureCoordinatesId` for why it is needed and how it can be used).
+
+Note:
+
+* `CommonSurfaceShader` allows to specify normalmaps, but it also exposes fields related only to Phong shading model. So it does not satisfy our needs. Moreover, we want to merge most of the `CommonSurfaceShader` with `Material`, so `CommonSurfaceShader` would not be added to the spec.
+* The normalmaps have the same use for PBR, non-PBR (Phong) and in general are a concept not related to lighting model. The normal vectors describe "curvature" of the shape, feature useful for any lighting model, and normalmaps describe this "curvature" using a texture -- again, something useful for any lighting model.
 
 # Why do we want it?
 
@@ -107,7 +125,9 @@ Andreas recommends: Yes, texture needs to stay but the material textures probabl
     * In glTF 2.
     * In Unity3d 5. 
     * In Unreal Engine 4.
-    * Can be easily used in Blender too (although defaults still present Phong lighting model).
+
+* It can be easily used in other software too:
+    * Blender (although defaults still present Phong lighting model).
 
 # Compatibility
 
@@ -132,13 +152,13 @@ That said, the old lighting model also still works, and is successfully used in 
 
 * The old model (non-PBR) must be kept anyway. It is normal to have both non-PBR and PBR possible.
 
-    I do not think that X3D 4.0 can break backward-compatibility, like glTF 2.0 did. We have more history, more data to preserve.
+    I do not think that X3D 4.x can break backward-compatibility, like glTF 2.0 did. We have more history, more data to preserve.
 
-    We should do it like Unity: new models can use PBR (but do not have to). Existing models keep using non-PBR if you don't manually update them.
+    So we should do it like Unity: new models can use PBR (but do not have to). Existing models keep using non-PBR if you don't manually update them.
 
 * The new model (PBR) is well-researched and specified. We have glTF spec, we have spec how to do it in X3D.
 
-The new model (PBR) is the way of the future, but I think no-one will stop using X3D because it has non-PBR materials as of today (early 2018). **As long as we will make it clear that we plan to incorporate `PhysicalMaterial` in the near future.** I'm fine with deferring it for X3D 4.1 (not doing it for X3D 4.0), if we officially acknowledge that we want it in 4.1, and we have a proposition how it could look like: _"We plan to include `PhysicalMaterial` in X3D 4.1. In the meantime, this is how it will probably look like: "_ ... and point people to the paper  _"A unified GLTF/X3D extension to bring physically-based rendering to the web"_ linked above.
+The new model (PBR) is the way of the future, but I think no-one will stop using X3D because it has non-PBR materials as of today (early 2018). **As long as we will make it clear that we plan to incorporate `PhysicalMaterial` in the near future.** I'm fine with deferring it for X3D 4.1 (not doing it for X3D 4.0), if we officially acknowledge that we want it in 4.1, and we have a proposition how it could look like: _"We plan to include `PhysicalMaterial` in X3D 4.1. In the meantime, this is how it will probably look like: "_ ... and point people to the paper [A unified GLTF/X3D extension to bring physically-based rendering to the web](https://instantuv.org/wp-content/uploads/2017/03/pbr2016.pdf) (or maybe to this wiki page -- I'm trying to document here consensus reached on x3d-public).
 
 This is sensible because:
 
