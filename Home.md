@@ -9,7 +9,7 @@ High priority:
 
 * [[Include CommonSurfaceShader in the official X3D specification]]
 
-* [[Include PhysicalMaterial and PhysicalEnvironmentLight in the official X3D specification]] (makes the `CommonSurfaceShader` also less critical)
+* [[Include PhysicalMaterial and PhysicalEnvironmentLight in the official X3D specification]] (makes the `CommonSurfaceShader` also less critical; later revision of this page also describes how to effectively merge `CommonSurfaceShader` with existing `Material`, thus making `CommonSurfaceShader` no longer useful)
 
 * [[Make RGB and grayscale textures treatment consistent]]
 
