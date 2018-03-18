@@ -105,7 +105,7 @@ Andreas recommends: the material textures probably should take precedence if ava
 
 ## Where to specify normalmaps?
 
-I am leaning toward a simple solution right now:
+Michalis is leaning toward a simple solution right now:
 
 * `Appearance.normalMap` field (like this view3dscene/Castle Game Engine extension: https://castle-engine.io/x3d_implementation_texturing_extensions.php#section_ext_bump_mapping ), SFNode that can hold an image,
 * `Appearance.normalTextureCoordinatesId`, SFInt32, default 0 (see the explanation above about `xxxTextureCoordinatesId` for why it is needed and how it can be used).
