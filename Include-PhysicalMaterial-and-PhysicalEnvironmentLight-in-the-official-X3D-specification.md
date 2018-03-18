@@ -52,8 +52,6 @@ In the context of X3D, this paper proposes new X3D nodes `PhysicalMaterial` and 
 
 **Summary: include in X3D the nodes `PhysicalMaterial` and `PhysicalEnvironmentLight` presented in the above paper. After adjusting them to follow as-closely-as-possible what is currently accepted in the glTF 2.0 standard.**
 
-Michalis: I hope to actually make this analysis when implementing these nodes in view3dscene and Castle Game Engine.
-
 Thanks to our talk with Andreas Plesch on x3d-public, the following points were identified the paper deserves to be changed:
 
 * `PhysicalMaterial` paper says that if a texture is present, like albedoMap, then it *replaces* the value of albedoFactor. Let's change it to *factor multiplies texture*. Why? 
