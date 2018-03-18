@@ -59,7 +59,9 @@ Some details settled in our talk with Andreas Plesch on x3d-public (thank you!):
     2. It is consistent with how `CommonSurfaceShader` behaves and how normal Materials should behave (see [[Make RGB and grayscale textures treatment consistent]])
     3. It is consistent with glTF 2.0: https://github.com/KhronosGroup/glTF/tree/master/specification/2.0#metallic-roughness-material - mentions that factor is a multiplier if texture is present.
 
-* `PhysicalMaterial` paper has fields `xxxMap`. Change their names to `xxxTexture`, e.g. `albedoTexture`, because 1. It is consistent with `CommonSurfaceShader`, 2. It is consistent with glTF.
+* `PhysicalMaterial` paper has fields `xxxMap`. Change their names to `xxxTexture`, e.g. `albedoTexture`, because
+    1. It is consistent with `CommonSurfaceShader`, 
+    2. It is consistent with glTF.
 
 * Andreas: The following set of fields would make `PhysicalMaterial` consistent with glTF 2.0:
 
