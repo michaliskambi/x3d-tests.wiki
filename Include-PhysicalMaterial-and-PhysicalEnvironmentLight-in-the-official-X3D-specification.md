@@ -44,6 +44,29 @@ In the context of X3D, this paper proposes new X3D nodes `PhysicalMaterial` and 
 
 They seem to be compatible with glTF 2.0 already, but a detailed analysis would be good before we include them in X3D 4.x spec. I hope to actually make this analysis when implementing these nodes in view3dscene and Castle Game Engine.
 
+Thanks to Andreas Plesch, the following points where the paper deserves to be changed:
+
+* `PhysicalMaterial` paper says that if a texture is present, like albedoMap, then it *replaces* the value of albedoFactor. Let's change it to *factor multiplies texture*. Why? 
+    1. It is more useful this way,
+    2. It is consistent with how `CommonSurfaceShader` behaves and how normal Materials should behave (see [[Make RGB and grayscale textures treatment consistent]])
+    3. It is consistent with glTF 2.0: https://github.com/KhronosGroup/glTF/tree/master/specification/2.0#metallic-roughness-material - mentions that factor is a multiplier if texture is present.
+
+* `PhysicalMaterial` paper has fields `xxxMap`. Change their names to `xxxTexture`, e.g. `albedoTexture`, because 1. It is consistent with `CommonSurfaceShader`, 2. It is consistent with glTF.
+
+* The following set of fields would be OK for `PhysicalMaterial` to consistent with glTF 2.0:
+
+    ```
+    baseColorFactor/Texture (was albedo)
+    metallicFactor
+    roughnessFactor
+    metallicRoughnessTexture (combined)
+    emissiveFactor
+    occlusionTexture
+    normalTexture # Michalis note: Are we sure we want this inside PhysicalMaterial, not Appearance.material?
+    normalSpace # not in glTF. Michalis note: Are we sure we need this?
+    normalBias # not in glTF. Michalis note: Are we sure we need this?
+    ```
+
 ## If you don't have time to read all the above references, then read only this
 
 * What is PBR: https://www.marmoset.co/posts/basic-theory-of-physically-based-rendering/ (and for nice examples what all these terms mean in practice, also https://www.marmoset.co/posts/physically-based-rendering-and-you-can-too/ )
@@ -144,3 +167,11 @@ However, it seems to me that X3D should adopt the "metallic-roughness" model of 
 - Some more arguments are in https://jmonkeyengine.github.io/wiki/jme3/advanced/pbr_part1.html (see the "pros" / "cons" in "Metalness workflow" / "Specular workflow" there. To me, it seems that the metallic-roughness workflow is a winner: less texture space, easier color concept. The only advantage of specular-glossiness is that it allows easier upgrade for graphic artists, but since this upgrade cannot be automated anyway, this advantage is not big.
 
     Also note that in X3D standard (if you don't consider `CommonSurfaceShader`, which is not a standard node), there is no way to specify specular maps in X3D. So upgrading from "Phong lighting model -> PBR metallic-roughness" may pose a similar difficulty as upgrading "Phong lighting model -> PBR specular-glossiness" for the artists. TODO: This is something that would be nice to check in practice, of course. I hope to check it once I implement PBR in view3dscene/Castle Game Engine.
+
+# What to do with the existing Appearance.texture field?
+
+For backward compatibility we should probably keep it (it's widely used). And specify that "Appearance.texture" is only an alternative way of providing "Material.diffuseTexture" or "PhysicalMaterial.albedoTexture" .
+
+In case material has texture (`Material.diffuseTexture` non-null, or `PhysicalMaterial.albedoTexture` non-null), what should take precedence?
+
+Andreas recommends: Yes, texture needs to stay but the material textures probably should take precedence if available. Michalis doesn't have an opinion, both choices seem OK, just make sure it's documented.
