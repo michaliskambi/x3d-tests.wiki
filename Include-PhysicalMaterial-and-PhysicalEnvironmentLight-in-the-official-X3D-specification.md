@@ -98,9 +98,9 @@ If an author wants to PBR, (s)he places a `PhysicalMaterial` inside the `Appeara
 
 ## What to do with the existing Appearance.texture field?
 
-For backward compatibility, it should work, in an intuitive way. Once we add `PhysicalMaterial`, and extend `Material` as documented above, we can specify that _placing a node on `Appearance.texture` is only an alternative way of providing `Material.diffuseTexture` or "PhysicalMaterial.albedoTexture`_.
+For backward compatibility, it should work, in an intuitive way. Once we add `PhysicalMaterial`, and extend `Material` as documented above, we can specify that: *Placing a node on `Appearance.texture` is only an alternative way of providing `Material.diffuseTexture` or `PhysicalMaterial.baseColorTexture`*.
 
-What to do in case material has a texture (`Material.diffuseTexture` non-null, or `PhysicalMaterial.albedoTexture` non-null), and `Appearance.texture` is non-null too? What should take precedence?
+What to do in case material has a texture (`Material.diffuseTexture` non-null, or `PhysicalMaterial.baseColorTexture` non-null), and `Appearance.texture` is non-null too? What should take precedence?
 
 Andreas recommends: the material textures probably should take precedence if available. Michalis: Doesn't have an opinion, both possible choices seem OK for me, just make sure it's documented.
 
