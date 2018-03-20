@@ -104,6 +104,13 @@ What to do in case material has a texture (`Material.diffuseTexture` non-null, o
 
 Andreas recommends: the material textures probably should take precedence if available. Michalis: Doesn't have an opinion, both possible choices seem OK for me, just make sure it's documented.
 
+In the end, textures may be placed in:
+
+1. in `PhysicalMaterial` fields (like `baseColorTexture`), if you use PBR
+2. ‎in `Material` fields (like `diffuseTexture`), if you use non-PBR
+3. ‎as shader attribute, as in X3D 3, like in `ComposedShader`, if you use custom shaders
+4. in `Appearance.texture`, as an alternative for 1. or 2., providing backward-compatibility.
+
 ## Where to specify normalmaps?
 
 Michalis is leaning toward a simple solution right now:
@@ -116,6 +123,35 @@ Note:
 
 * `CommonSurfaceShader` allows to specify normalmaps, but it also exposes fields related only to Phong shading model. So it does not satisfy our needs. Moreover, we want to merge most of the `CommonSurfaceShader` with `Material`, so `CommonSurfaceShader` would not be added to the spec.
 * The normalmaps have the same use for PBR, non-PBR (Phong) and in general are a concept not related to lighting model. The normal vectors describe "curvature" of the shape, feature useful for any lighting model, and normalmaps describe this "curvature" using a texture -- again, something useful for any lighting model.
+
+## How does this relate to the existing X3D multi-texturing nodes?
+
+In short: For backward-compatibility, the existing multi-texturing nodes (`MultiTextureCoordinate`, `MultiTextureTransform`, `MultiTexture`) can stay as it is.
+
+Details:
+
+The `MultiTextureCoordinate` and `MultiTextureTransform` nodes can and should stay. No discussion here. They are very useful for new materials. See the notes about the fields `xxxTextureCoordinatesId` above.
+
+The `MultiTexture` node is more problematic.
+
+ * Some of `MultiTexture` node features are not really useful. E.g. `DOTPRODUCT3` and `ADDSIGNED2X` -- they seem to be an attempt to allow normalmaps, but using old-school concepts (following OpenGL fixed-function multi-texturing API), and not easily usable for authors (not synchronized with X3D lights). Instead of them, we propose a simpler (simpler to use, and simpler to implement) way to define normalmaps in previous sections (our proposition is inspired by `CommonSurfaceShader` and glTF too).
+ * Some of `MultiTexture` node features are poorly specified and inconsistently implemented (see my report on https://castle-engine.io/x3d_multi_texturing.php ). 
+ * That said, some of `MultiTexture` node features are useful: Mixing 2 textures into a single diffuse color. Or choosing `REPLACE` or `MODULATE` mode. 
+ * But `MultiTexture` node presents a burden to implement. E.g. glTF or Unity3d materials do not offer such flexibility, as far as I know. (Instead, they require using custom shaders to achieve such things.)
+
+Therefore: To preserve backward compatibility with X3D 3, we have to allow `MultiTexture` for `Appearance.texture` or `PhysicalMaterial.baseColorTexture` or `Material.diffuseTexture`.
+
+This provides compatibibility with X3D 3, where `MultiTexture` is used for `Appearance.texture`, which is in turn used for diffuse (see lighting equations).
+
+_Rejected idea discussion_: To only preserve backward compatibility, we could allow `MultiTexture` only for the Phong lighting model... But it seems an unnecessary complication to the spec, and not really making things easier for implementors. (If you implement `MultiTexture` mixing, you may as well implement it for both PBR and non-PBR materials?)
+
+_Rejected idea discussion_: I would *not* suggest to allow `MultiTexture` for other texture slots, like `specularTexture` (non-PBR) -- it would be a significant burden to implement.
+
+_Independently of PBR and the ideas on this page_:
+
+I would really like to see the X3D multi-texturing nodes fixed, see my report on https://castle-engine.io/x3d_multi_texturing.php .
+
+And / or have some parts of multi-texturing nodes deprecated. For starters, I would propose to only keep modes `REPLACE`, `MODULATE`, `ADD` for `MultiTexture.mode`, and deprecate the rest. And I would propose to deprecate whole `MultiTexture.function` field. 
 
 # Why do we want it?
 
