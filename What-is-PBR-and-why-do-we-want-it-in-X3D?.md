@@ -1,3 +1,4 @@
+Table of contents:
 * [What is Physically-based Rendering?](#what-is-physically-based-rendering)
 * [Useful resources to learn about PBR](#useful-resources-to-learn-about-pbr)
   * [Paper presenting PBR in X3D](#paper-presenting-pbr-in-x3d)
