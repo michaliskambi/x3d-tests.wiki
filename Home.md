@@ -7,9 +7,12 @@ wishes have a solution in existing extensions (not just from Castle Game Engine)
 
 High priority:
 
-* [[Include CommonSurfaceShader in the official X3D specification]]
+* [[Include PhysicalMaterial and PhysicalEnvironmentLight in the official X3D specification]]
+    * [[What is PBR and why do we want it in X3D?]]
+    * [[How to add PBR to X3D?]]
+    * Note that the ideas described on [[How to add PBR to X3D?]] deal also with the question "how to add `CommonSurfaceShader` features to the X3D specification". In a perfect world, we do not add the `CommonSurfaceShader` node itself, but we make it's features available through other fields (extending `Material` and `Appearance` with new fields).
 
-* [[Include PhysicalMaterial and PhysicalEnvironmentLight in the official X3D specification]] (makes the `CommonSurfaceShader` also less critical; later revision of this page also describes how to effectively merge `CommonSurfaceShader` with existing `Material`, thus making `CommonSurfaceShader` no longer useful)
+* No longer relevant: [[Include CommonSurfaceShader in the official X3D specification]]. This is a proposal when I was not thinking about PBR yet, and I only wanted to upgrade the existing Phong lighting model. Consider this proposal as no longer relevant: better do what I described in [[How to add PBR to X3D?]].
 
 * [[Make RGB and grayscale textures treatment consistent]]
 
