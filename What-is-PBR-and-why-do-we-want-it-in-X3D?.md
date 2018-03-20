@@ -106,7 +106,7 @@ This is sensible because:
 
 * The need for `CommonSurfaceShader` (see [[Include CommonSurfaceShader in the official X3D specification]]) is no longer critical. (Assuming that we want to encourage everyone to switch to PBR eventually, like glTF does.) Many features of `CommonSurfaceShader` extend the Phong lighting model, and have no use for PBR model.
 
-    But note that some features of `CommonSurfaceShader` are useful for all lighting models: normalmaps, displacement maps. PBR still benefits from normalmaps, just like Phong lighting model. So we should "extract" these features and allow them in some new way (outside of `CommonSurfaceShader`, outside of `Material`, outside of `PhysicalMaterial`).
+    But note that some features of `CommonSurfaceShader` are useful for all lighting models: normalmaps, displacement maps. PBR still benefits from normalmaps, just like Phong lighting model. So we should "extract" these features and allow them in some new way. So normalmaps should be specified outside of `CommonSurfaceShader`, outside of `Material`, outside of `PhysicalMaterial`. Displacement maps can probably be rejected for now from the X3D spec (only X3DOM implements them).
 
     The answer to this question is dealt with more detail in [[How to add PBR to X3D?]].
 
