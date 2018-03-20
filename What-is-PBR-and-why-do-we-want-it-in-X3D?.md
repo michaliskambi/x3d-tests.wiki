@@ -46,6 +46,7 @@ In the context of X3D, this paper proposes new X3D nodes `PhysicalMaterial` and 
 
 * What is PBR: https://www.marmoset.co/posts/basic-theory-of-physically-based-rendering/ (and for nice examples what all these terms mean in practice, also https://www.marmoset.co/posts/physically-based-rendering-and-you-can-too/ )
 * A concise summary how PBR could look like in X3D: http://web3d.org/pipermail/x3d-public_web3d.org/2017-December/007892.html
+* A detailed information [[How to add PBR to X3D?]]
 
 # Why do we want it?
 
