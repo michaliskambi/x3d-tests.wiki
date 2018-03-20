@@ -6,6 +6,7 @@
   * [What to do with CommonSurfaceShader and Material?](#what-to-do-with-commonsurfaceshader-and-material)
   * [What to do with the existing Appearance.texture field?](#what-to-do-with-the-existing-appearancetexture-field)
   * [Where to specify normalmaps?](#where-to-specify-normalmaps)
+  * [How does this relate to the existing X3D multi-texturing nodes?](#how-does-this-relate-to-the-existing-x3d-multi-texturing-nodes)
 * [Why do we want it?](#why-do-we-want-it)
 * [Compatibility](#compatibility)
 * [Is this critical to include in X3D?](#is-this-critical-to-include-in-x3d)
