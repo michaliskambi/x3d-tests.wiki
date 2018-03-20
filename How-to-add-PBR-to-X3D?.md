@@ -1,3 +1,11 @@
+Table of Contents:
+* [Introduction](#introduction)
+* [PhysicalMaterial fields, and other small changes with respect to the paper](#physicalmaterial-fields-and-other-small-changes-with-respect-to-the-paper)
+* [What to do with CommonSurfaceShader and Material?](#what-to-do-with-commonsurfaceshader-and-material)
+* [What to do with the existing Appearance.texture field?](#what-to-do-with-the-existing-appearancetexture-field)
+* [Where to specify normalmaps?](#where-to-specify-normalmaps)
+* [How does this relate to the existing X3D multi-texturing nodes?](#how-does-this-relate-to-the-existing-x3d-multi-texturing-nodes)
+
 # Introduction
 
 This page documents our proposition how to include PBR (Physically-Based Rendering) to the X3D standard. It's written by Michalis, incorporating a lot of information from our talk with Andreas Plesch on x3d-public (thank you!).
