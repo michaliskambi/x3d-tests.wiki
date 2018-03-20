@@ -108,11 +108,13 @@ This is sensible because:
 
     But note that some features of `CommonSurfaceShader` are useful for all lighting models: normalmaps, displacement maps. PBR still benefits from normalmaps, just like Phong lighting model. So we should "extract" these features and allow them in some new way (outside of `CommonSurfaceShader`, outside of `Material`, outside of `PhysicalMaterial`).
 
-    So, 
+    The answer to this question is dealt with more detail in [[How to add PBR to X3D?]].
 
-    1. Including PBR in the specification does mean that incorporating `CommonSurfaceShader` is less critical, as `CommonSurfaceShader` is only an "upgraded non-PBR material". `PhysicalMaterial` already does incorporate mechanism to parametrize everything using textures (`albedoFactor`, `albedoMap`).
+    Here, in summary:
 
-    2. But we need to invent a way to add normalmaps (and maybe displacement maps) for `PhysicalMaterial`, as the need for normalmaps is the same for old and new (non-PBR and PBR) lighting models. X3D standard currently does not allow to reliably provide normalmaps (without writing your own shaders), which is a pity -- normalmaps are an absolute norm in modern 3D content creation. `CommonSurfaceShader` was a solution for this, but only in case of non-PBR. If we want to include normalmaps for both non-PBR and PBR, we need to design a new solution for this. For starters, I propose a new simple field on Appearance like `Appearance.normalMap`, like this view3dscene/Castle Game Engine extension: https://castle-engine.io/x3d_implementation_texturing_extensions.php#section_ext_bump_mapping 
+    1. To upgrade the Phong lighting model, let's extract from `CommonSurfaceShader` useful concepts, like `diffuseTexture`, `specularTexture`, `emissiveTexture`, and add them to the normal `Material`. This will also make `Material` consistent with PBR's `PhysicalMaterial`, as `PhysicalMaterial` already does incorporate mechanism to parametrize everything using textures (`albedoFactor`, `albedoMap`).
+
+    2. We need to invent a way to add normalmaps (and maybe displacement maps) for `PhysicalMaterial`, as the need for normalmaps is the same for old and new (non-PBR and PBR) lighting models. X3D standard currently does not allow to reliably provide normalmaps (without writing your own shaders), which is a pity -- normalmaps are an absolute norm in modern 3D content creation. `CommonSurfaceShader` was a solution for this, but only in case of non-PBR. If we want to include normalmaps for both non-PBR and PBR, we need to design a new solution for this. For starters, I propose a new simple field on Appearance like `Appearance.normalMap`, like this view3dscene/Castle Game Engine extension: https://castle-engine.io/x3d_implementation_texturing_extensions.php#section_ext_bump_mapping 
 
 * The need to [[Make RGB and grayscale textures treatment consistent]] remains. 
 
