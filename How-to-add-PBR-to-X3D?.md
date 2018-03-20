@@ -1,0 +1,109 @@
+# Introduction
+
+This page documents our proposition how to include PBR (Physically-Based Rendering) to the X3D standard. It's written by Michalis, incorporating a lot of information from our talk with Andreas Plesch on x3d-public (thank you!).
+
+**Summary**: 
+
+* Let's include in X3D the nodes `PhysicalMaterial` and `PhysicalEnvironmentLight` presented in the paper [A unified GLTF/X3D extension to bring physically-based rendering to the web](https://instantuv.org/wp-content/uploads/2017/03/pbr2016.pdf) by Timo Sturm, Miguel Sousa, Maik Thöner, Max Limper. 
+* A concise summary of what this paper proposes for X3D: http://web3d.org/pipermail/x3d-public_web3d.org/2017-December/007892.html
+* We should adjust the paper concepts to follow as-closely-as-possible to what is currently accepted in the glTF 2.0 standard.
+* We should think how to extend the existing non-PBR `Material`, to keep it consistent, and what to do with normalmaps (useful for both PBR and non-PBR materials). Hence the discussion about PBR overlaps a bit with a discussion about "what to do with `CommonSurfaceShader` features".
+
+# PhysicalMaterial fields, and other small changes with respect to the paper
+
+* Paper says that if a texture is present in `PhysicalMaterial` (like `albedoMap`), then it *replaces* the value of `albedoFactor`. Let's change it to *texture is multiplied by the factor*. Why? 
+    1. It is more useful this way,
+    2. It is consistent with how `CommonSurfaceShader` behaves and how standard `Material` should behave (see [[Make RGB and grayscale textures treatment consistent]]), which is in turn consistent with how other software makes Phong lighting model available,
+    3. It is consistent with glTF 2.0: https://github.com/KhronosGroup/glTF/tree/master/specification/2.0#metallic-roughness-material - mentions that factor is a multiplier if texture is present.
+
+* `PhysicalMaterial` paper proposes fields named `xxxMap`. Let's change their names to `xxxTexture`, e.g. `albedoTexture`, because
+    1. It is consistent with `CommonSurfaceShader`, 
+    2. It is consistent with glTF.
+
+* The following set of fields would make `PhysicalMaterial` consistent with glTF 2.0 (thank you to Andreas):
+
+    ```
+    baseColorFactor/Texture (was albedo)
+    metallicFactor
+    roughnessFactor
+    metallicRoughnessTexture (combined)
+    emissiveFactor
+    occlusionTexture
+    normalTexture
+    normalSpace # not in glTF
+    normalBias # not in glTF
+    ```
+
+    Michalis wonders: 
+    * Are we sure we want 3 normalXxx fields inside PhysicalMaterial, not Appearance.material? 
+    * Are we sure we want `normalSpace`, `normalBias` at all?
+
+* Note that all `xxxTexture` fields require also `xxxTextureCoordinatesId` in X3D (default 0), to be able to associate them with texture coordinates in geometry "texCoord" field (like `IndexedFaceSet.texCoord`). This convention is already used by [CommonSurfaceShader](https://castle-engine.io/x3d_implementation_texturing_extensions.php#section_ext_common_surface_shader). This way: 
+    1. Authors can use `MultiTextureCoordinate` there, to provide multiple texture coordinates for a mesh. 
+    2. Authors can share texture coordinates. E.g. if the normalmap has the same texture coordinates as diffuse texture (very common), then just leave `normalTextureCoordinatesId` = 0 and `diffuseTextureCoordinatesId` = 0.
+
+# What to do with CommonSurfaceShader and Material?
+
+We should extract some features from `CommonSurfaceShader` to add them to `Material` node. Like `diffuseTexture`, `specularTexture`, `emissiveTexture`. This way we upgrade `Material` node (and not introduce a new node like `CommonSurfaceShader`). 
+
+The presence of `Material` node still indicates Phong lighting model.
+
+If an author wants to PBR, (s)he places a `PhysicalMaterial` inside the `Appearance.material` slot.
+
+# What to do with the existing Appearance.texture field?
+
+For backward compatibility, it should work, in an intuitive way. Once we add `PhysicalMaterial`, and extend `Material` as documented above, we can specify that: *Placing a node on `Appearance.texture` is only an alternative way of providing `Material.diffuseTexture` or `PhysicalMaterial.baseColorTexture`*.
+
+What to do in case material has a texture (`Material.diffuseTexture` non-null, or `PhysicalMaterial.baseColorTexture` non-null), and `Appearance.texture` is non-null too? What should take precedence?
+
+Andreas recommends: the material textures probably should take precedence if available. Michalis: Doesn't have an opinion, both possible choices seem OK for me, just make sure it's documented.
+
+In the end, textures may be placed in:
+
+1. in `PhysicalMaterial` fields (like `baseColorTexture`), if you use PBR
+2. ‎in `Material` fields (like `diffuseTexture`), if you use non-PBR
+3. ‎as shader attribute, as in X3D 3, like in `ComposedShader`, if you use custom shaders
+4. in `Appearance.texture`, as an alternative for 1. or 2., providing backward-compatibility.
+
+# Where to specify normalmaps?
+
+Michalis is leaning toward a simple solution right now:
+
+* `Appearance.normalMap` field (like this view3dscene/Castle Game Engine extension: https://castle-engine.io/x3d_implementation_texturing_extensions.php#section_ext_bump_mapping ), SFNode that can hold an image,
+* `Appearance.normalTextureCoordinatesId`, SFInt32, default 0 (see the explanation above about `xxxTextureCoordinatesId` for why it is needed and how it can be used).
+* And that's it. The rest of normalmap information from [CommonSurfaceShader](https://castle-engine.io/x3d_implementation_texturing_extensions.php#section_ext_common_surface_shader) does not seem needed -- `normalScale` can be always assumed (2,2,2), `normalBias` always (-1,-1,-1), `normalSpace` always `TANGENT`, `normalTextureChannelMask` always `rgb`. glTF assumes it too, and these seem an established standard now. (In case of requests, we can always add them in future X3D versions.)
+
+Note:
+
+* `CommonSurfaceShader` allows to specify normalmaps, but it also exposes fields related only to Phong shading model. So it does not satisfy our needs. Moreover, we want to merge most of the `CommonSurfaceShader` with `Material`, so `CommonSurfaceShader` would not be added to the spec.
+* The normalmaps have the same use for PBR, non-PBR (Phong) and in general are a concept not related to lighting model. The normal vectors describe "curvature" of the shape, feature useful for any lighting model, and normalmaps describe this "curvature" using a texture -- again, something useful for any lighting model.
+
+# How does this relate to the existing X3D multi-texturing nodes?
+
+In short: For backward-compatibility, the existing multi-texturing nodes (`MultiTextureCoordinate`, `MultiTextureTransform`, `MultiTexture`) can stay as it is.
+
+Details:
+
+The `MultiTextureCoordinate` and `MultiTextureTransform` nodes can and should stay. No discussion here. They are very useful for new materials. See the notes about the fields `xxxTextureCoordinatesId` above.
+
+The `MultiTexture` node is more problematic.
+
+ * Some of `MultiTexture` node features are not really useful. E.g. `DOTPRODUCT3` and `ADDSIGNED2X` -- they seem to be an attempt to allow normalmaps, but using old-school concepts (following OpenGL fixed-function multi-texturing API), and not easily usable for authors (not synchronized with X3D lights). Instead of them, we propose a simpler (simpler to use, and simpler to implement) way to define normalmaps in previous sections (our proposition is inspired by `CommonSurfaceShader` and glTF too).
+ * Some of `MultiTexture` node features are poorly specified and inconsistently implemented (see my report on https://castle-engine.io/x3d_multi_texturing.php ). 
+ * That said, some of `MultiTexture` node features are useful: Mixing 2 textures into a single diffuse color. Or choosing `REPLACE` or `MODULATE` mode. 
+ * But `MultiTexture` node presents a burden to implement. E.g. glTF or Unity3d materials do not offer such flexibility, as far as I know. (Instead, they require using custom shaders to achieve such things.)
+
+Therefore: To preserve backward compatibility with X3D 3, we have to allow `MultiTexture` for `Appearance.texture` or `PhysicalMaterial.baseColorTexture` or `Material.diffuseTexture`.
+
+This provides compatibibility with X3D 3, where `MultiTexture` is used for `Appearance.texture`, which is in turn used for diffuse (see lighting equations).
+
+_Rejected idea discussion_: To only preserve backward compatibility, we could allow `MultiTexture` only for the Phong lighting model... But it seems an unnecessary complication to the spec, and not really making things easier for implementors. (If you implement `MultiTexture` mixing, you may as well implement it for both PBR and non-PBR materials?)
+
+_Rejected idea discussion_: I would *not* suggest to allow `MultiTexture` for other texture slots, like `specularTexture` (non-PBR) -- it would be a significant burden to implement.
+
+_Independently of PBR and the ideas on this page_:
+
+I would really like to see the X3D multi-texturing nodes fixed, see my report on https://castle-engine.io/x3d_multi_texturing.php .
+
+And / or have some parts of multi-texturing nodes deprecated. For starters, I would propose to only keep modes `REPLACE`, `MODULATE`, `ADD` for `MultiTexture.mode`, and deprecate the rest. And I would propose to deprecate whole `MultiTexture.function` field. 
+
