@@ -18,7 +18,7 @@ In comparison, the current (non-PBR) Phong lighting model uses terms like "diffu
 
 # Metallic-roughness terms
 
-This image shows the meaning of "metallic" and "roughness" in an intuitive way. (For the exact mathematical equations, see the [glTF materials specification](https://github.com/KhronosGroup/glTF/tree/master/specification/2.0#materials).)
+This image visualizes the meaning of "metallic" and "roughness" terms. (For the exact mathematical equations, see the [glTF 2.0 materials specification](https://github.com/KhronosGroup/glTF/tree/master/specification/2.0#materials).)
 
 ![PBR metallic-roughness terms meaning](https://raw.githubusercontent.com/michaliskambi/x3d-tests/master/pbr/images/pbr-test.png)
 
