@@ -16,6 +16,16 @@ It's a different lighting model. It uses terms like "albedo" (or, equivalent, "b
 
 In comparison, the current (non-PBR) Phong lighting model uses terms like "diffuse" and "specular". There is no simple 1-1 correspondence between these two lighting models. There is no automatic conversion possible -- equations are just different, neither is a generalization of the other.
 
+# Metallic-roughness terms
+
+This image shows the meaning of "metallic" and "roughness" in an intuitive way. (For the exact mathematical equations, see the [glTF materials specification](https://github.com/KhronosGroup/glTF/tree/master/specification/2.0#materials).)
+
+![PBR metallic-roughness terms meaning](https://raw.githubusercontent.com/michaliskambi/x3d-tests/master/pbr/images/pbr-test.png)
+
+This image was made with an environment of uniform medium gray. [An interactive version of this is available](http://xseen.org/XSeen/tests/pbr-envMap.html), where you can change the environment map.
+
+This display was built using [XSeen](http://XSeen.org/), which is built on top of [THREE.js](https://threejs.org/). Thank you to Leonard Daly for creating this!
+
 # Useful resources to learn about PBR 
 
 * https://www.marmoset.co/posts/basic-theory-of-physically-based-rendering/
