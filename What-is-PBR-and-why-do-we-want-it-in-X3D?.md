@@ -1,5 +1,6 @@
 Table of Contents:
 * [What is Physically-based Rendering?](#what-is-physically-based-rendering)
+* [Metallic-roughness terms](#metallic-roughness-terms)
 * [Useful resources to learn about PBR](#useful-resources-to-learn-about-pbr)
   * [Paper presenting PBR in X3D](#paper-presenting-pbr-in-x3d)
   * [If you don't have time to read all the above references, then read only this](#if-you-dont-have-time-to-read-all-the-above-references-then-read-only-this)
