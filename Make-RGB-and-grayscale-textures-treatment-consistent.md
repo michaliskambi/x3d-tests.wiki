@@ -13,7 +13,7 @@ Table of Contents:
 
 # Summary
 
-The goal is to change the specification such that _"grayscale texture"_ is always treated the same as the _"RGB texture with the red, blue and green components equal, on all pixels"_.
+The goal is to change the specification such that _"grayscale texture"_ is always treated the same as the _"RGB texture with the red, green and blue components equal, on all pixels"_.
 
 Current X3D specification rule is more complicated, saying to use "modulate mode" (multiply with material) for grayscale textures, but "replace mode" (override material) for RGB textures. See https://castle-engine.io/x3d_multi_texturing.php#section_default_texture_mode . This rule is:
 
