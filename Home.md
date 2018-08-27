@@ -7,8 +7,6 @@ wishes have a solution in existing extensions (not just from Castle Game Engine)
 
 High priority:
 
-* Be able to express *everything* that can be expressed in glTF 2.0 using X3D nodes.
-
 * [[Include PhysicalMaterial and PhysicalEnvironmentLight in the official X3D specification]]
     * [[What is PBR and why do we want it in X3D?]]
     * [[How to add PBR to X3D?]]
@@ -17,6 +15,8 @@ High priority:
 * No longer relevant: [[Include CommonSurfaceShader in the official X3D specification]]. This is a proposal when I was not thinking about PBR yet, and I only wanted to upgrade the existing Phong lighting model. Consider this proposal as no longer relevant: better do what I described in [[How to add PBR to X3D?]].
 
 * [[Make RGB and grayscale textures treatment consistent]]
+
+* I want to be able to express *everything* that can be expressed in glTF 2.0 using X3D nodes. glTF is quite great, it was designed by Khronos -- people who know what features a modern 3D format should have. It also already has much better Blender exporter (that supports animations) than X3D. I strongly believe it should be possible in the future to convert glTF -> X3D node graph without losing any information. This requires adding PBR materials (see above) to X3D, and binary meshes to X3D.
 
 Lower priority:
 
