@@ -7,6 +7,8 @@ wishes have a solution in existing extensions (not just from Castle Game Engine)
 
 High priority:
 
+* Be able to express *everything* that can be expressed in glTF 2.0 using X3D nodes.
+
 * [[Include PhysicalMaterial and PhysicalEnvironmentLight in the official X3D specification]]
     * [[What is PBR and why do we want it in X3D?]]
     * [[How to add PBR to X3D?]]
