@@ -126,7 +126,7 @@ are conclusive:
 - backslashes are NOT used for escaping inside SFString
 - backslashes are used for escaping inside MFString
 
-This confirms my suggestions during today's Web3d teleconference.
+This confirms my suggestions during today's Web3D teleconference.
 SFString and MFString in XML encoding do *not* treat the backslash the
 same way (at least in current implementations). So if we want to fix
 the specification such that it matches the current implementations ->
@@ -140,7 +140,7 @@ https://github.com/michaliskambi/x3d-tests/tree/master/backslashes_in_xml_encodi
 
 Longer version:
 
-During the talk today at Web3d Teleconference, we discussed the use of
+During the talk today at Web3D Teleconference, we discussed the use of
 backslashes inside X3D XML MFString and SFString.
 
 Background:
