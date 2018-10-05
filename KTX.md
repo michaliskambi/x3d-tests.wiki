@@ -38,3 +38,6 @@ Viewers:
 # glTF relation
 
 KTX in glTF? https://github.com/KhronosGroup/glTF/issues/835
+
+# License
+* https://www.khronos.org/opengles/sdk/tools/KTX/doc/libktx/licensing.html
