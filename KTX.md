@@ -37,7 +37,11 @@ Viewers:
 
 # glTF relation
 
-KTX in glTF? https://github.com/KhronosGroup/glTF/issues/835
+KTX in glTF? 
+
+- Currently glTF doesn't mention KTX, only PNG and JPG.
+- But they are working on it: https://github.com/KhronosGroup/glTF/issues/835 . The arguments there (cubemap support etc.) are similar to our arguments above for X3D.
 
 # License
-* https://www.khronos.org/opengles/sdk/tools/KTX/doc/libktx/licensing.html
+
+* For libktx: https://www.khronos.org/opengles/sdk/tools/KTX/doc/libktx/licensing.html . Note: libktx is an open-source library from Khronos (optional, but certainly not required, to read KTX -- it's easy to read KTX without it, CGE does it, Michalis did it in three.js too). This is not a license relating to KTX specification.
