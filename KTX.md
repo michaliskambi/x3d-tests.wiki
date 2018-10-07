@@ -32,7 +32,7 @@ Castle Game Engine documentation for DDS and KTX (contains various CGE implement
 * https://castle-engine.io/x3d_implementation_texturing.php#section_ktx
 
 Viewers:
-* A number of viewers and converters is linked at https://www.khronos.org/opengles/sdk/tools/KTX/ (section "Working with KTX Files")
+* A number of viewers and converters are linked at https://www.khronos.org/opengles/sdk/tools/KTX/ (section "Working with KTX Files")
 * I also have glViewImage, https://castle-engine.io/glviewimage.php , a viewer for various image formats (including KTX and DDS) handled by Castle Game Engine
 
 # glTF relation
