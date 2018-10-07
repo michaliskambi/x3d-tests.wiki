@@ -10,7 +10,7 @@ KTX is a Khronos standard, and it's really good for providing textures for moder
 
 Features supported by both DDS and KTX:
 
-* Supports GPU texture compression (S3TC, PVRTVC...)
+* Supports GPU texture compression (S3TC, PVRTVC...). Note that there are various GPU compression algorithms (S3TC aka DXT*, PVRTC*, ATITC*, ETC*). Content creators using KTX or DDS with GPU texture compression must be aware that not all compression formats are available on all platforms, so it is wise to always provide an uncompressed texture version as an alternative to the compressed one, to work on all platforms.
 * Supports 2D textures, 3D textures, cubemaps (6x 2D texture)
 * Supports mipmaps (that is, mipmap information can be stored directly in the texture file; this usually results in better quality mipmaps than when you generate mipmaps at runtime)
 * Texture arrays (something more flexible than 3D texture, since the number of slices doesn't have to be power of two)
