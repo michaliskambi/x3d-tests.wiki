@@ -17,7 +17,7 @@ Features supported by both DDS and KTX:
 
 Features only in KTX:
 
-* 1D textures (useful to provide precalculated values to shaders)
+* 1D textures (useful e.g. to provide precalculated values of some function to shaders; e.g. the results of "sin(x)" could be expressed as a grayscale texture of size 1x256, and thus an approximate "sin(x)" can be implemented by a simple texture lookup (with some trivial mapping applied to adjust the input and output domain))
 * KTX may be top-to-bottom or bottom-to-top. Thus, it is friendly to both Direct3D (that expects top-to-bottom data) and OpenGL (that expects bottom-to-top). In contrast, DDS only supports top-to-bottom, which means that you need to do tricks to make it supported in OpenGL (in case of CGE: we invent on CPU non-compressed textures, and we expect the compressed textures to be already inverted; IOW, in each case, we effectively invert them twice in the pipeline).
 * KTX is a proper standard, with open specification developed by a coordination of various people at Khronos. In contrast, DDS "specification" is "whatever Microsoft is doing" ( https://en.wikipedia.org/wiki/DirectDraw_Surface , X3D bibliography http://www.web3d.org/documents/specifications/19775-1/V3.3/index.html just links to https://docs.microsoft.com/pl-pl/windows/desktop/direct3ddds/dx-graphics-dds-reference ).
 
