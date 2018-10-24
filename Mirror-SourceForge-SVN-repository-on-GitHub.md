@@ -1,6 +1,6 @@
 # What do we do?
 
-The goal is to make an automated mirror of the (Web3D SVN repository on SourceForge)[https://sourceforge.net/p/x3d/code/] on GitHub. More precisely, the subdirectory of it called `www.web3d.org` (so we leave out the `legacy` subdirectory), on https://sourceforge.net/p/x3d/code/HEAD/tree/www.web3d.org/ .
+We create on GitHub an automated mirror of the [Web3D SVN repository from SourceForge](https://sourceforge.net/p/x3d/code/). More precisely, mirror the subdirectory of SVN called `www.web3d.org` (so we omit the `legacy` subdirectory from SourceForge), visible on https://sourceforge.net/p/x3d/code/HEAD/tree/www.web3d.org/ .
 
 The resulting mirror will be public on GitHub (just like it is public on SourceForge already). It will be available under the `https://github.com/x3d/www.web3d.org/` address. Web3D already has https://github.com/x3d/ organization for public GitHub projects.
 
@@ -10,18 +10,25 @@ The repository on GitHub will remain read-only for now. The commits will still b
 
 Even when GitHub serves only as a read-only mirror, we still get some advantages of GitHub (over SourceForge):
 
-    - GitHub is more popular and respected than SourceForge now, in my eyes, and talking with other devs.
-    - Khronos, X3DOM, X_ITE, view3dscene/Castle Game Engine, and many other big projects are already on GitHub.
-    - We have more ways to access the repository on GitHub (you can download it using GIT client, SVN client, or just as a ZIP).
-    - We can search in repo using GitHub, we can integrate with GitHub tools for Continuous Integration.
+- GitHub is more popular and respected than SourceForge now, in my eyes, and talking with other devs.
 
-The long-term proposition (of Michalis) is to actually use GitHub for development. That is, commit to GitHub using GIT, pull requests and so on. Then the repository on SourceForge can change to a read-only mirror of the GitHub contents. And the we get the *big* benefit of GitHub, and the reason why it became so popular:
+- [Khronos](https://github.com/KhronosGroup), [X3DOM](https://github.com/x3dom/x3dom), [X_ITE](https://github.com/create3000/x_ite), [Castle Game Engine and view3dscene](https://github.com/castle-engine/), and many other big projects are already on GitHub.
+
+- We have more ways to access the repository on GitHub (you can download it using GIT client, SVN client, or just as a ZIP).
+
+- We can search in repo using GitHub, we can integrate with GitHub tools for Continuous Integration.
+
+The long-term proposition (of Michalis) is to actually use GitHub for development. That is, commit to GitHub using GIT, use pull requests, and so on. In this sense, the current mirror may be treated as a "demo" for the existing Web3D committers, to see how it would all look like on GitHub.
+
+At that (potential future) time, the repository on SourceForge would change to be a read-only mirror of the GitHub contents. 
+
+And then we get the **big benefit of GitHub**, and the reason why it became so popular:
 
 - We could use GitHub _"pull requests"_, which are a great way to contribute code to projects, much better than sending SVN/GIT patches IMHO. "Pull requests" allow external contributors (that do not have write access to the main repo) to contribute non-trivial changes comforably, by making commits in their own fork. It's a new workflow, and it really makes a huge difference in my opinion -- both in my experience as contributor to projects, and in my experience as author of open-source projects that looks for contributions from other people.
 
-    I seriously encourage everyone to familiarize with the "pull request", if you've never done it yet. (Read about it)[https://yangsu.github.io/pull-request-tutorial/] ([GitHub docs](https://help.github.com/articles/about-pull-requests/)), search the Internet, and finally: actually try it out. You're welcome to create testing pull requests to my X3D test files on https://github.com/michaliskambi/x3d-tests/ . You're also free to create your own repositories on GitHub for test purposes.
+    I very encourage everyone to familiarize with the "pull request", if you've never done it yet. [Read about it](https://yangsu.github.io/pull-request-tutorial/), [GitHub docs](https://help.github.com/articles/about-pull-requests/), search the Internet, and finally: actually try it out. You're welcome to create testing pull requests to my X3D test files on https://github.com/michaliskambi/x3d-tests/ . You're also free to create your own repositories on GitHub for test purposes.
 
-- Along with "pull requests" on GitHub, we get (GitHub proposed edits)[https://help.github.com/articles/editing-files-in-another-user-s-repository/] (which are really just a fancy way to make pull requests without leaving your WWW browser), GitHub web editor (commit directly using your browser, for people who have commit access to repo), (GitHub reviews during pull request)[https://help.github.com/articles/about-pull-request-reviews/].
+- Along with "pull requests" on GitHub, we get [GitHub proposed edits](https://help.github.com/articles/editing-files-in-another-user-s-repository/) (which are really just a fancy way to make pull requests without leaving your WWW browser), GitHub web editor (commit directly using your browser, for people who have commit access to repo), [GitHub reviews during pull request](https://help.github.com/articles/about-pull-request-reviews/) (which allow to put comments at commits or inline, allow to define a set of reviewers whose input is requested, allow to communicate which changes are required before acceptance and which are neutral comments etc.).
 
 # Details about the synchronization
 
