@@ -28,7 +28,13 @@ And then we get the **big benefit of GitHub**, and the reason why it became so p
 
     I very encourage everyone to familiarize with the "pull request", if you've never done it yet. [Read about it](https://yangsu.github.io/pull-request-tutorial/), [GitHub docs](https://help.github.com/articles/about-pull-requests/), search the Internet, and finally: actually try it out. You're welcome to create testing pull requests to my X3D test files on https://github.com/michaliskambi/x3d-tests/ . You're also free to create your own repositories on GitHub for test purposes.
 
-- Along with "pull requests" on GitHub, we get [GitHub proposed edits](https://help.github.com/articles/editing-files-in-another-user-s-repository/) (which are really just a fancy way to make pull requests without leaving your WWW browser), GitHub web editor (commit directly using your browser, for people who have commit access to repo), [GitHub reviews during pull request](https://help.github.com/articles/about-pull-request-reviews/) (which allow to put comments at commits or inline, allow to define a set of reviewers whose input is requested, allow to communicate which changes are required before acceptance and which are neutral comments etc.).
+- And we get other GitHub tools, mostly build on top of the "pull request" mechanics:
+
+    - [GitHub proposed edits](https://help.github.com/articles/editing-files-in-another-user-s-repository/) (which are really just a fancy way to make pull requests without leaving your WWW browser), 
+
+    - GitHub web editor (commit directly using your browser, for people who have commit access to repo), 
+
+    - [GitHub reviews during pull request](https://help.github.com/articles/about-pull-request-reviews/) (which allow to put comments at commits or inline, allow to define a set of reviewers whose input is requested, allow to communicate which changes are required before acceptance and which are neutral comments etc.).
 
 # Details about the synchronization
 
