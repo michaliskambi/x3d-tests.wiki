@@ -6,11 +6,11 @@ The resulting mirror will be public on GitHub (just like it is public on SourceF
 
 The repository on GitHub will remain read-only for now. The commits will still be done to SourceForge SVN. 
 
-# Why?
+# Why? What are the immediate benefits?
 
 Even when GitHub serves only as a read-only mirror, we still get some advantages of GitHub (over SourceForge):
 
-- GitHub is more popular and respected than SourceForge now, in my eyes, and talking with other devs.
+- GitHub seems more popular and respected than SourceForge now.
 
 - [Khronos](https://github.com/KhronosGroup), [X3DOM](https://github.com/x3dom/x3dom), [X_ITE](https://github.com/create3000/x_ite), [Castle Game Engine and view3dscene](https://github.com/castle-engine/), and many other big projects are already on GitHub.
 
@@ -18,7 +18,9 @@ Even when GitHub serves only as a read-only mirror, we still get some advantages
 
 - We can search in repo using GitHub, we can integrate with GitHub tools for Continuous Integration.
 
-The long-term proposition (of Michalis) is to actually use GitHub for development. That is, commit to GitHub using GIT, use pull requests, and so on. In this sense, the current mirror may be treated as a "demo" for the existing Web3D committers, to see how it would all look like on GitHub.
+# What are the long-term benefits?
+
+In the long-run, the "read-only mirror on GitHub" is only a 1st step in what Michalis is proposing. My long-term proposition is to actually use GitHub for development. That is, commit to GitHub using GIT, use pull requests, and so on. In this sense, the discussed "read-only mirror on GitHub" is only a "demo" for the existing Web3D committers, to see how it would all look like on GitHub.
 
 At that (potential future) time, the repository on SourceForge would change to be a read-only mirror of the GitHub contents. 
 
@@ -38,11 +40,15 @@ And then we get the **big benefit of GitHub**, and the reason why it became so p
 
 # Details about the synchronization
 
-They commits will be synchronized using an automated script using https://github.com/michaliskambi/sync2git , which in turn uses `git2svn`, which is a reliable way to synchronize commits between SVN and GIT. The `sync2git` script is a simple cron job, running on http://michalis.ii.uni.wroc.pl/ server (it's just private Michalis server, that I maintain for various private and Castle Game Engine-related stuff). (It's a simple shell script, and could be set up / moved to any Linux server in the future.)
+The commits will be synchronized using an automated script https://github.com/michaliskambi/sync2git , which in turn uses `git2svn`, which is a reliable way to synchronize commits between SVN and GIT. The `sync2git` script run as a simple cron job. Michalis would run it on his own https://michalis.ii.uni.wroc.pl/ server (it's just private Michalis server, that I maintain for various private and Castle Game Engine-related stuff). It's a simple shell script, and could be set up / moved to any Linux server in the future.
 
 The `sync2git` script observes SourceForge SVN (as anonymous user), and when it sees a change -- commits it to GitHub (so it has write access to GitHub GIT).
 
-At the first run, all the SourceForge SVN files and commits are synchronized with GitHub GIT. All the history and authors is preserved, you can browse historical versions, you can run "git blame" etc.
+At the first run, all the SourceForge SVN commits are synchronized with GitHub GIT. All the history and authors is preserved, you can browse historical versions, you can run "git blame" etc. The resulting GitHub repository has exactly the same contents (files) as the SourceForge repository.
+
+- Note that SVN "ignore properties" are translated into GIT `.gitignore` files. They serve the same purpose. 
+
+- Note that SVN and GIT have a bit different ideas how to represent a "tag" and a "branch". But this difference doesn't matter, since you never used tags or branches in the current SVN repository.
 
 Any new commits to SourceForge SVN will be automatically synchronized (with max 15-minute delay) to GitHub too.
 
@@ -52,16 +58,24 @@ Note that we also synchronize the commit authors. So e.g. this commit by Don: ht
 * I'll send the contents of this file (for all people that contributed to SVN repo) once the synchronization is done, so you can double-check it. 
 * If I put the wrong email address there, the commits you did on SourceForge will not be associated with your GitHub account. But that's trivially fixable (including historic commits). Just send to Michalis (`michalis.kambi@gmail.com`) your 1. SourceForge username 2. email address of your GitHub account, and I'll add it to the configuration, rerun the import script, and all your commits (past and future) will be associated with your account.
 
-# How it's going to be done
+# Who/when is going to do this?
 
-Michalis is going to do it once Don accepts. 
+Michalis is going to do it once everyone (including Don :) ) accepts. 
 
 It's really a quick job. I estimate it ~30 minutes of human work. Then waiting between an hour / couple of hours until the automated script finishes 1st synchronization. For technical details what I'm going to do, see [sync2git](https://github.com/michaliskambi/sync2git) docs.
 
 I'm going to maintain the sync2git script, and I'm going to maintain the GitHub mirror -- if someone submits an issue, or a pull request, I can redirect him to the Web3D "spec comment" form.
 
-# Michalis dreams
+# Risks?
 
-In the future, I dream that this approach (public repository on GitHub, accepting pull requests) is used not only for the Web3D code. I dream that it is used for all Web3D work, including specifications. I dream that the X3D specification is open, and (you can submit pull request)[https://github.com/michaliskambi/x3d-tests/wiki/Allow-to-propose-the-specification-improvements-publicly%2C-using-something-like-GitHub-pull-requests] to it. Khronos is doing it for their specifications, see links. Every open-source software works like this.
+None, in my eyes. 
 
-But that is something for much further discussion, of course:) Let's start here.
+The SourceForge SVN is read-only for the sync2git/git2svn operation. We just create a new repository on GitHub.
+
+If you do not find the result useful, you can simply ignore the GitHub repo. It is synchronized automatically with SourceForge SVN. Michalis will watch the GitHub repo for any user submissions (issues, pull requests) and redirect them to Web3D "spec comment" form.
+
+If we decide we don't want this, the repo can be simply removed. If we decide we want to configure it differently, the repo can be recreated using different sync2git/git2svn settings. The "authoritative" repo remains on SourceForge (at least for now).
+
+# The end
+
+I openly admit that my dreams go further :) See the wiki page [allow to propose the specification improvements publicly, using something like GitHub pull requests](https://github.com/michaliskambi/x3d-tests/wiki/Allow-to-propose-the-specification-improvements-publicly%2C-using-something-like-GitHub-pull-requests). But that's a discussion for another day, for more distant future :)
