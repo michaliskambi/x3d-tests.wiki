@@ -62,7 +62,7 @@ Note that we also synchronize the commit authors. So e.g. this commit by Don: ht
 
 Michalis is going to do it once everyone (including Don :) ) accepts. 
 
-It's really a quick job. I estimate it ~30 minutes of human work. Then waiting between an hour / couple of hours until the automated script finishes 1st synchronization. For technical details what I'm going to do, see [sync2git](https://github.com/michaliskambi/sync2git) docs.
+It's really a quick job. I estimate it will take me ~30 minutes of human work. (Yes, much quicker than writing, or reading, this document :) ). After this, an automated script finishes the 1st synchronization, which may take a couple of hours. For technical details what I'm going to do, see [sync2git](https://github.com/michaliskambi/sync2git) docs.
 
 I'm going to maintain the sync2git script, and I'm going to maintain the GitHub mirror -- if someone submits an issue, or a pull request, I can redirect him to the Web3D "spec comment" form.
 
