@@ -32,8 +32,22 @@ I know that there are concerns that _"making the X3D specifications completely o
 
 [Khronos glTF 2.0 specification](https://github.com/KhronosGroup/glTF/) is developed today in more open fashion than X3D (everything open on GitHub), and it has various advantages over X3D (PBR, binary encoding that is GPU-friendly), and has better support from tools (e.g. Blender's glTF exporter supports animations, while Blender's X3D exporter doesn't).
 
-X3D, in turn, has a number of advantages over glTF (it defines a scene graph, it supports sensors, interactions, scripts; in general X3D is more focused on describing "3D interactive world", not only "3D asset interchange format"). That is why I'm using X3D, after all.
+X3D, in turn, has a number of advantages over glTF (it defines a scene graph, it supports sensors, interactions, scripts; in general X3D is more focused on describing "3D interactive world", not only "3D asset interchange format").
 
-By glTF has a number of benefits over X3D, and we know it. That is why my [Castle Game Engine](https://castle-engine.io/planned_features.php) will also be integrated with glTF (although by converting it to X3D scene graph). That is why we think about aligning X3D more closely with glTF feature set, and allow to reference glTF scenes from X3D.
+What should a potential new developer choose as their "preferred" 3D format? If you look at the landscape of 3D formats _that have an open specification *and* a rich set of features_, you only have:
 
-For some use-cases, having both X3D and glTF (e.g. glTF models references inside a larger X3D file) makes sense. But for simple use-cases, it doesn't make sense to invest into implementing 2 non-trivial 3D formats. It is better to implement a single 3D format. And people today are often choosing to adopt glTF for this purpose, not X3D. And I believe that the "more open" nature of glTF plays a factor here, as it also boosts the glTF specification quality.
+1. glTF
+2. X3D
+3. Collada
+
+[Collada didn't get much activity after 2008](https://en.wikipedia.org/wiki/COLLADA). Khronos (who was one part behind Collada, the other part being Sony) is obviously more interested in glTF now. So we can easily cross Collada from that list.
+
+Between X3D and glTF, Michalis short opinion is: *If you only want to "interchange" 3D models, glTF is now better. If you want a "scene graph", X3D is now better.*
+
+In [Castle Game Engine](https://castle-engine.io/planned_features.php) I plan to get both benefits, by loading glTF 2.0 into X3D scene graph (augmented with some nodes for PBR and binary meshes). In next X3D specification, we openly consider ways to reference glTF meshes from X3D. _But this means that a potential "X3D adopter (on the developer side)" needs to implement two 3D formats to get all the benefits: X3D and glTF._
+
+Most people who wonder "what should be the preferred 3D format in my application" will probably choose to _focus their implementation on a single 3D format_. And most of them will choose glTF 2.0 now, because it already has various features that are only in the "planning stage" for X3D. This trend, tn turn, diminishes the number of potential adopters of X3D, potential people who would improve X3D spec, or who would improve X3D tools (like exporters from 3D modeling software to X3D).
+
+So by "X3D should stay competitive" I mean that X3D should get more features that "align" it with glTF, like PBR. We already plan to add PBR, and everyone agrees we want it. But the question remains: "how to extend X3D specification efficiently (preserving high quality of the specification, but also not spending 10 years on it)". I believe that the answer is:
+- opening the specification more to public contributions, 
+- and adopting, for the X3D specification development, the same processes that are used for open-source software.
