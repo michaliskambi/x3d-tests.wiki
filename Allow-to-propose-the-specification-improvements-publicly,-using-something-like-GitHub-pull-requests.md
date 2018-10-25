@@ -16,11 +16,14 @@ Examples where this works:
 - https://github.com/KhronosGroup/WebCL
 - https://github.com/mozilla/webxr-api
 
-I believe that GitHub "pull requests" are much better way to collaborate than the current Web3D "spec comment" form (backed by closed Mantis and closed Web3D repo).
-
 I dream that something like this would be possible with X3D specification. Technically, it is trivial to achieve -- just open (for public view) the existing GitHub repository with Web3D specifications.
 
-In the long-run, it will definitely result in a better X3D specification. And this, in turn, will bring more members to Web3D consortium.
+I believe that GitHub "pull requests" (or simpler "issues") are much better way to collaborate than the current Web3D "spec comment" form (backed by closed Mantis and closed Web3D repo). 
+
+- GitHub "issues" are a nice simple bugtracker. 
+- GitHub "pull requests" are like an issue, with additional attached "proposed modification" that can be comfortably created, discussed and applied.
+
+In the long-run, it will result in a better X3D specification. And this, in turn, will bring more members to Web3D consortium.
 
 I know that there are concerns that _"making the X3D specifications completely open will diminish the membership benefits"_. (Right now, only members have access to the draft spec.) But I believe that:
 
@@ -42,12 +45,14 @@ What should a potential new developer choose as their "preferred" 3D format? If 
 
 [Collada didn't get much activity after 2008](https://en.wikipedia.org/wiki/COLLADA). Khronos (who was one part behind Collada, the other part being Sony) is obviously more interested in glTF now. So we can easily cross Collada from that list.
 
-Between X3D and glTF, Michalis short opinion is: *If you only want to "interchange" 3D models, glTF is now better. If you want a "scene graph", X3D is now better.*
+Between X3D and glTF, Michalis short opinion is: *If you only want to "interchange" 3D models, glTF is now better. If you want a "scene graph", X3D is better.*
 
-In [Castle Game Engine](https://castle-engine.io/planned_features.php) I plan to get both benefits, by loading glTF 2.0 into X3D scene graph (augmented with some nodes for PBR and binary meshes). In next X3D specification, we openly consider ways to reference glTF meshes from X3D. _But this means that a potential "X3D adopter (on the developer side)" needs to implement two 3D formats to get all the benefits: X3D and glTF._
+In [Castle Game Engine](https://castle-engine.io/planned_features.php) I plan to get both benefits, by loading glTF 2.0 into X3D scene graph (augmented with some nodes for PBR and binary meshes). In next X3D specification, we openly consider ways to reference glTF meshes from X3D. But this means that a potential "X3D adopter (on the developer side)" needs to implement two 3D formats to get all the benefits: X3D and glTF.
 
 Most people who wonder "what should be the preferred 3D format in my application" will probably choose to _focus their implementation on a single 3D format_. And most of them will choose glTF 2.0 now, because it already has various features that are only in the "planning stage" for X3D. This trend, tn turn, diminishes the number of potential adopters of X3D, potential people who would improve X3D spec, or who would improve X3D tools (like exporters from 3D modeling software to X3D).
 
-So by "X3D should stay competitive" I mean that X3D should get more features that "align" it with glTF, like PBR. We already plan to add PBR, and everyone agrees we want it. But the question remains: "how to extend X3D specification efficiently (preserving high quality of the specification, but also not spending 10 years on it)". I believe that the answer is:
+So by "X3D should stay competitive" I mean that X3D has to get more features that "align" it with glTF, like PBR. If not, X3D usage will drop and eventually vanish.
+
+We already plan to add PBR, and everyone agrees we want it. But the question remains: "how to extend X3D specification efficiently (preserving high quality of the specification, but also not spending 10 years on it)". I believe that the answer is:
 - opening the specification more to public contributions, 
 - and adopting, for the X3D specification development, the same processes that are used for open-source software.
