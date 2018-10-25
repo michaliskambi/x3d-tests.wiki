@@ -16,4 +16,14 @@ Examples where this works:
 - https://github.com/KhronosGroup/WebCL
 - https://github.com/mozilla/webxr-api
 
-I dream that something like this would be possible with X3D specification. Technically, it should be really easy to set up --- upload the specifications sources (publicly) on GitHub. (Or GitLab or other alternatives.). Of course I'm not aware of any legal hurdles on the way to this, so I realize that internally it may not be so easy... But, since Khronos is doing it for their specs, surely it's possible?
+I believe that GitHub "pull requests" are much better way to collaborate than the current Web3D "spec comment" form (backed by closed Mantis and closed Web3D repo).
+
+I dream that something like this would be possible with X3D specification. Technically, it is trivial to achieve -- just open (for public view) the existing GitHub repository with Web3D specifications.
+
+In the long-run, it will definitely result in a better X3D specification. And this, in turn, will bring more members to Web3D consortium.
+
+I know that there are concerns that _"making the X3D specifications completely open will diminish the membership benefits"_. (Right now, only members have access to the draft spec.) But I believe that:
+
+1. This would be more than "made up", by having better X3D specification, attracting more contributors to X3D, and effectively having more "potential members". Some of those "potential members" will become members, even if the benefits of membership are smaller than today.
+
+2. X3D needs to do this at some point, to stay competitive. [Khronos glTF 2.0 specification](https://github.com/KhronosGroup/glTF/) is already developed in much more open fashion (everything open on GitHub), and it has various advantages over X3D (PBR, binary encoding that is GPU-friendly), and has better support from tools (e.g. Blender's glTF exporter supports animations, while Blender's X3D exporter doesn't).
