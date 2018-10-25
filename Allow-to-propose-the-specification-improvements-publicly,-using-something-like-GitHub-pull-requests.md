@@ -28,6 +28,12 @@ I know that there are concerns that _"making the X3D specifications completely o
 
 2. X3D needs to do this at some point anyway, to stay competitive.
 
-    To be direct: [Khronos glTF 2.0 specification](https://github.com/KhronosGroup/glTF/) is already developed in much more open fashion (everything open on GitHub), and it has various advantages over X3D (PBR, binary encoding that is GPU-friendly), and has better support from tools (e.g. Blender's glTF exporter supports animations, while Blender's X3D exporter doesn't).
+# What do I mean by "X3D needs to stay competitive"?
 
-    X3D, in turn, has a number of advantages over glTF (it defines a scene graph, it supports sensors, interactions, scripts --- in general X3D is more focused on describing "3D interactive world", not only "3D asset interchange format"). That is why I'm using X3D, after all. But we need to realize that a number of potential X3D adopters, today, are choosing to adopt glTF instead. And I believe that the "more open" nature of glTF plays a factor here, as it also boosts the glTF specification quality.
+[Khronos glTF 2.0 specification](https://github.com/KhronosGroup/glTF/) is developed today in more open fashion than X3D (everything open on GitHub), and it has various advantages over X3D (PBR, binary encoding that is GPU-friendly), and has better support from tools (e.g. Blender's glTF exporter supports animations, while Blender's X3D exporter doesn't).
+
+X3D, in turn, has a number of advantages over glTF (it defines a scene graph, it supports sensors, interactions, scripts; in general X3D is more focused on describing "3D interactive world", not only "3D asset interchange format"). That is why I'm using X3D, after all.
+
+By glTF has a number of benefits over X3D, and we know it. That is why my [Castle Game Engine](https://castle-engine.io/planned_features.php) will also be integrated with glTF (although by converting it to X3D scene graph). That is why we think about aligning X3D more closely with glTF feature set, and allow to reference glTF scenes from X3D.
+
+For some use-cases, having both X3D and glTF (e.g. glTF models references inside a larger X3D file) makes sense. But for simple use-cases, it doesn't make sense to invest into implementing 2 non-trivial 3D formats. It is better to implement a single 3D format. And people today are often choosing to adopt glTF for this purpose, not X3D. And I believe that the "more open" nature of glTF plays a factor here, as it also boosts the glTF specification quality.
