@@ -24,6 +24,10 @@ In the long-run, it will definitely result in a better X3D specification. And th
 
 I know that there are concerns that _"making the X3D specifications completely open will diminish the membership benefits"_. (Right now, only members have access to the draft spec.) But I believe that:
 
-1. This would be more than "made up", by having better X3D specification, attracting more contributors to X3D, and effectively having more "potential members". Some of those "potential members" will become members, even if the benefits of membership are smaller than today.
+1. This would be more than "made up", by having better X3D specification, attracting more contributors to X3D, and effectively having more _"potential members"_. Some of those _"potential members"_ will become _members_, even if the benefits of membership will be smaller than they are today.
 
-2. X3D needs to do this at some point, to stay competitive. [Khronos glTF 2.0 specification](https://github.com/KhronosGroup/glTF/) is already developed in much more open fashion (everything open on GitHub), and it has various advantages over X3D (PBR, binary encoding that is GPU-friendly), and has better support from tools (e.g. Blender's glTF exporter supports animations, while Blender's X3D exporter doesn't).
+2. X3D needs to do this at some point anyway, to stay competitive.
+
+    To be direct: [Khronos glTF 2.0 specification](https://github.com/KhronosGroup/glTF/) is already developed in much more open fashion (everything open on GitHub), and it has various advantages over X3D (PBR, binary encoding that is GPU-friendly), and has better support from tools (e.g. Blender's glTF exporter supports animations, while Blender's X3D exporter doesn't).
+
+    X3D, in turn, has a number of advantages over glTF (it defines a scene graph, it supports sensors, interactions, scripts --- in general X3D is more focused on describing "3D interactive world", not only "3D asset interchange format"). That is why I'm using X3D, after all. But we need to realize that a number of potential X3D adopters, today, are choosing to adopt glTF instead. And I believe that the "more open" nature of glTF plays a factor here, as it also boosts the glTF specification quality.
