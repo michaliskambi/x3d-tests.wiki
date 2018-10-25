@@ -78,4 +78,4 @@ If we decide we don't want this, the repo can be simply removed. If we decide we
 
 # The end?
 
-I openly admit that my dreams go further :) See the wiki page [allow to propose the specification improvements publicly, using something like GitHub pull requests](https://github.com/michaliskambi/x3d-tests/wiki/Allow-to-propose-the-specification-improvements-publicly%2C-using-something-like-GitHub-pull-requests). But that's a discussion for another day, for more distant future :)
+I openly admit that my dreams go further :) See the wiki page [allow to propose the specification improvements publicly, using something like GitHub pull requests](https://github.com/michaliskambi/x3d-tests/wiki/Allow-to-propose-the-specification-improvements-publicly%2C-using-something-like-GitHub-pull-requests). But that's a discussion for another day, for a more distant future :)
