@@ -12,8 +12,6 @@ High priority:
     * [[How to add PBR to X3D?]]
     * Note that the ideas described on [[How to add PBR to X3D?]] deal also with the question "how to add `CommonSurfaceShader` features to the X3D specification". In a perfect world, we do not add the `CommonSurfaceShader` node itself, but we make it's features available through other fields (extending `Material` and `Appearance` with new fields).
 
-* No longer relevant: [[Include CommonSurfaceShader in the official X3D specification]]. This is a proposal when I was not thinking about PBR yet, and I only wanted to upgrade the existing Phong lighting model. Consider this proposal as no longer relevant: better do what I described in [[How to add PBR to X3D?]].
-
 * [[Make RGB and grayscale textures treatment consistent]]
 
 * I want to be able to express *everything* that can be expressed in glTF 2.0 using X3D nodes. glTF is quite great, it was designed by Khronos -- people who know what features a modern 3D format should have. It also already has much better Blender exporter (that supports animations) than X3D. I strongly believe it should be possible in the future to convert glTF -> X3D node graph without losing any information. This requires adding PBR materials (see above) to X3D, and binary meshes to X3D.
@@ -28,7 +26,13 @@ Lower priority:
 
 The "lower priority" doesn't mean that they are less important (both shadows and binary meshes are _incredibly important_ for a modern game engine), but it means that including them in the official X3D standard is not _very_ important. It is only _moderately important_ :) For now, we can live with these features being only extensions (not yet available in the X3D standard).
 
-Lowest priority: Consider also other [extensions from Castle Game Engine that could be generally useful in the X3D standard](http://web3d.org/pipermail/x3d-public_web3d.org/2017-April/006345.html).
+Lowest priority: 
+
+* Consider also other [extensions from Castle Game Engine that could be generally useful in the X3D standard](http://web3d.org/pipermail/x3d-public_web3d.org/2017-April/006345.html).
+
+No longer relevant: 
+
+* [[Include CommonSurfaceShader in the official X3D specification]]. This is a proposal when I was not thinking about PBR yet, and I only wanted to upgrade the existing Phong lighting model. Consider this proposal as no longer relevant: better do what I described in [[How to add PBR to X3D?]].
 
 # Other X3D specification problems
 
