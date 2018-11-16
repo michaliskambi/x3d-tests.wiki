@@ -5,7 +5,7 @@ This wiki collects some Michalis Kamburelis thoughts about the [X3D standard for
 This is a wish-list of larger things that I would like to see in the X3D standard. Some of these
 wishes have a solution in existing extensions (not just from Castle Game Engine). I emphasize that this is from the point of view of a game engine, biased by my own views.
 
-High priority:
+**High priority:**
 
 * [[Include PhysicalMaterial and PhysicalEnvironmentLight in the official X3D specification]]
     * [[What is PBR and why do we want it in X3D?]]
@@ -14,9 +14,9 @@ High priority:
 
 * [[Make RGB and grayscale textures treatment consistent]]
 
-* I want to be able to express *everything* that can be expressed in glTF 2.0 using X3D nodes. glTF is quite great, it was designed by Khronos -- people who know what features a modern 3D format should have. It also already has much better Blender exporter (that supports animations) than X3D. I strongly believe it should be possible in the future to convert glTF -> X3D node graph without losing any information. This requires adding PBR materials (see above) to X3D, and binary meshes to X3D.
+**Lower priority:**
 
-Lower priority:
+* I want to be able to express *everything* that can be expressed in glTF 2.0 using X3D nodes. glTF is quite great, it was designed by Khronos -- people who know what features a modern 3D format should have. It also already has much better Blender exporter (that supports animations) than X3D. I strongly believe it should be possible in the future to convert glTF -> X3D node graph without losing any information. This requires adding PBR materials (see above) to X3D, and binary meshes to X3D.
 
 - [[Shadows]]
 
@@ -24,15 +24,15 @@ Lower priority:
 
 - [[KTX]]
 
-The "lower priority" doesn't mean that they are less important (both shadows and binary meshes are _incredibly important_ for a modern game engine), but it means that including them in the official X3D standard is not _very_ important. It is only _moderately important_ :) For now, we can live with these features being only extensions (not yet available in the X3D standard).
+The "lower priority" doesn't necessarily mean that something is not important (e.g. shadows and binary meshes are _very important_ for a modern game engine). But not everything urgently needs to be in X3D specification. E.g. _Castle Game Engine_ has our own extensions to define shadows, and that's somewhat OK. Sure, it would be better to have cross-browser way to "talk" about shadows in X3D, but lack of it is not a _big_ problem in practice.
 
-Lowest priority: 
+**Lowest priority:**
 
 * Consider also other [extensions from Castle Game Engine that could be generally useful in the X3D standard](http://web3d.org/pipermail/x3d-public_web3d.org/2017-April/006345.html).
 
-No longer relevant: 
+**No longer relevant:**
 
-* [[Include CommonSurfaceShader in the official X3D specification]]. This is a proposal when I was not thinking about PBR yet, and I only wanted to upgrade the existing Phong lighting model. Consider this proposal as no longer relevant: better do what I described in [[How to add PBR to X3D?]].
+* [[Include CommonSurfaceShader in the official X3D specification]]. This was my proposal when I was not thinking about PBR yet, and I only wanted to upgrade the existing Phong lighting model. Consider this proposal as obsolte. Better focus on what I described in [[How to add PBR to X3D?]].
 
 # Other X3D specification problems
 
