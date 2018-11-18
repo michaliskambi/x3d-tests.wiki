@@ -43,7 +43,7 @@ This page documents our proposition how to include PBR (Physically-Based Renderi
     ```
 
     Michalis wonders: 
-    * Are we sure we want 3 normalXxx fields inside PhysicalMaterial, not Appearance.material? 
+    * Are we sure we want 3 normalXxx fields inside `PhysicalMaterial`, not `Appearance`? Normalmaps make equal sense in all lighting models (Phong, PBR).
     * Are we sure we want `normalSpace`, `normalBias` at all?
 
 * Note that all `xxxTexture` fields require also `xxxTextureCoordinatesId` in X3D (default 0), to be able to associate them with texture coordinates in geometry "texCoord" field (like `IndexedFaceSet.texCoord`). This convention is already used by [CommonSurfaceShader](https://castle-engine.io/x3d_implementation_texturing_extensions.php#section_ext_common_surface_shader). This way: 
