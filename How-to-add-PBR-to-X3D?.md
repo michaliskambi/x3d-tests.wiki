@@ -50,6 +50,15 @@ This page documents our proposition how to include PBR (Physically-Based Renderi
     1. Authors can use `MultiTextureCoordinate` there, to provide multiple texture coordinates for a mesh. 
     2. Authors can share texture coordinates. E.g. if the normalmap has the same texture coordinates as diffuse texture (very common), then just leave `normalTextureCoordinatesId` = 0 and `diffuseTextureCoordinatesId` = 0.
 
+# How does the PhysicalEnvironmentLight map to glTF 2.0 light?
+
+(Thanks go to Andreas Plesch for this information, posted mail on x3d-public.)
+
+* glTF itself does not define lights. A proposed material commons extension defines lights but is in limbo.
+* While not included in glTF, image based lighting (IBL) is often used in glTF viewers. 
+* So EnvironmentLight X3D node was proposed.
+* There is now another extension: https://github.com/KhronosGroup/glTF/tree/master/extensions/2.0/Khronos/KHR_lights_punctual . It defines point, directional and spot lights, largely compatible with X3D lights but has a different recommended attenuation law, and required non-rendering/culling beyond the max. distance. The extension is supported by the glTF blender exporter. There is no ambient light.
+
 # What to do with CommonSurfaceShader and Material?
 
 We should extract some features from `CommonSurfaceShader` to add them to `Material` node. Like `diffuseTexture`, `specularTexture`, `emissiveTexture`. This way we upgrade `Material` node (and not introduce a new node like `CommonSurfaceShader`). 
