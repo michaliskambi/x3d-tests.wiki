@@ -1,6 +1,8 @@
 Table of Contents:
+
 * [Introduction](#introduction)
 * [PhysicalMaterial fields, and other small changes with respect to the paper](#physicalmaterial-fields-and-other-small-changes-with-respect-to-the-paper)
+* [What about lights?](#what-about-lights)
 * [What to do with CommonSurfaceShader and Material?](#what-to-do-with-commonsurfaceshader-and-material)
 * [What to do with the existing Appearance.texture field?](#what-to-do-with-the-existing-appearancetexture-field)
 * [Where to specify normalmaps?](#where-to-specify-normalmaps)
