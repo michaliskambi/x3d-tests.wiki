@@ -18,6 +18,8 @@ wishes have a solution in existing extensions (not just from Castle Game Engine)
 
 * I want to be able to express *everything* that can be expressed in glTF 2.0 using X3D nodes. glTF is quite great, it was designed by Khronos -- people who know what features a modern 3D format should have. It also already has much better Blender exporter (that supports animations) than X3D. I strongly believe it should be possible in the future to convert glTF -> X3D node graph without losing any information. This requires adding PBR materials (see above) to X3D, and binary meshes to X3D.
 
+    See [[glTF Inline in X3D]]
+
 - [[Shadows]]
 
 - [[Binary meshes]]
