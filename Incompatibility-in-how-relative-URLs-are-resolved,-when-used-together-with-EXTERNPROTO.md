@@ -153,6 +153,8 @@ So the PROTO author cannot reliably use relative URLs to refer to resources rela
 
 We added in view3dscene a special new flag [RebaseRelativeUrlsInProtos](https://michalis.ii.uni.wroc.pl/cge-www-preview/apidoc/html/X3DNodes.html#RebaseRelativeUrlsInPrototypes) to make it (partially) compatible with BS Contact in this regard. By default, view3dscene (past and future) is compatible 100% with Instant Player and X_ITE in this regard.
 
+See also https://github.com/michaliskambi/x3d-tests/issues/3 for tests on more X3D browsers.
+
 # A solution for X3D authors that works in all browsers intutively
 
 How to specify a relative URL inside a `parent_scene.x3dv` in a way that works in both browsers?
