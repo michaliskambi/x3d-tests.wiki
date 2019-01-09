@@ -56,15 +56,19 @@ This page documents our proposition how to include PBR (Physically-Based Renderi
 
 Lights in glTF:
 
-* glTF itself does not define lights. A proposed material commons extension defines lights but is in limbo.
-* While not included in glTF, image based lighting (IBL) is often used in glTF viewers.
-* So EnvironmentLight X3D node was proposed. 
-* There is now another extension: https://github.com/KhronosGroup/glTF/tree/master/extensions/2.0/Khronos/KHR_lights_punctual . It defines point, directional and spot lights, largely compatible with X3D lights but has a different recommended attenuation law, and required non-rendering/culling beyond the max. distance. The extension is supported by the glTF blender exporter. There is no ambient light. 
-* *(Thanks go to Andreas Plesch for this information, posted mail on x3d-public.)*
+* glTF specification does not define lights.
+* Image based lighting (IBL) is often used in glTF viewers.
+* `EnvironmentLight` X3D node is sensible (paper by Timo proposes `PhysicalEnvironmentLight`, but possibly we can strive for more general).
+* There is an extension:
+
+    * https://github.com/KhronosGroup/glTF/tree/master/extensions/2.0/Khronos/KHR_lights_punctual . It defines point, directional and spot lights, largely compatible with X3D lights but has a different recommended attenuation law, and required non-rendering/culling beyond the max. distance. The extension is supported by the glTF blender exporter. There is no ambient light. *(Thanks go to Andreas Plesch for this information, posted mail on x3d-public.)*
+
+    * https://github.com/KhronosGroup/glTF/tree/master/extensions/2.0/Vendor/EXT_lights_image_based . This defines image-based lights. Yeah, basically some numbers and a cubemap (which we can already express in X3D). 
 
 What do we do in X3D?
 
 * It would be best if lights from https://github.com/KhronosGroup/glTF/tree/master/extensions/2.0/Khronos/KHR_lights_punctual would be compatible with existing X3D lights. This means that we can have (the same!) lights shining on both Phong `Material` shapes, and PBR `PhysicalMaterial` shapes. Don agrees that it's important that *the same* light nodes work for both light models.
+
 * And `EnvironmentLight`, where light is specified as a cubemap, can be just another light type. Again, if it would work for both Phong `Material` shapes, and PBR `PhysicalMaterial` shapes -- this would be perfect.
 
 # What to do with CommonSurfaceShader and Material?
