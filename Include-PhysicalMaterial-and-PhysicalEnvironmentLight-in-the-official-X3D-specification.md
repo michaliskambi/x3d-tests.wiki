@@ -1,0 +1,1 @@
+New location of this page: [[Include PBR (PhysicalMaterial and related concepts) in the official X3D specification]]
