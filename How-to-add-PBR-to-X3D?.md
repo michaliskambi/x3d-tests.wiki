@@ -19,7 +19,7 @@ This page documents our proposition how to include PBR (Physically-Based Renderi
 * We should adjust the paper concepts to follow as-closely-as-possible to what is currently accepted in the glTF 2.0 standard.
 * The existing `Material` should stay backward-compatible and indicate Phong (not PBR) lighting model. It should be extended to allow specifying most factors as a texture too (similar to how `CommonSurfaceShader` does it).
 * Let's add to `Appearance` a way to configure normalmaps, similar to  CGE [Appearance.normalMap extension](https://castle-engine.io/x3d_implementation_texturing_extensions.php#section_ext_bump_mapping). Normalmaps make sense for both Phong and PBR lighting models, so they should be specified outside of `Material` or `PhysicalMaterial`.
-* The discussion about PBR necessarily overlaps a bit with the discussion about "what to do with `CommonSurfaceShader` features". IMHO: We don't need to `CommonSurfaceShader` in X3D, we should instead extend `Material` and `Appearance` as described above, and add `PhysicalMaterial` that is an alternative to `Material`.
+* The discussion about PBR necessarily overlaps a bit with the discussion about "what to do with `CommonSurfaceShader` features". IMHO: We don't need `CommonSurfaceShader` in X3D anymore, we should instead extend `Material` and `Appearance` as described above, and add `PhysicalMaterial` that is an alternative to `Material`. This way we obtain the `CommonSurfaceShader` features, but we keep Phong `Material` backward-compatible, and we have two consistent alternative material nodes: `Material` and `PhysicalMaterial`.
 
 # PhysicalMaterial fields, and other small changes with respect to the paper
 
