@@ -7,7 +7,7 @@ Note that older X3D _binary encoding_ is not a full solution to this:
 
 X3DOM: For users, they present `ExternalGeometry` and Shape Resource Containers, see https://doc.x3dom.org/author/Geometry3D/ExternalGeometry.html . 
 
-Internally, they present a new node, `BufferGeometry`.
+Internally, they present a new node, `BufferView` (previously: `BufferGometryView`).
 
 # Example how does glTF mesh translates to BufferGeometry in X3D
 
