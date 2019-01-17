@@ -1,9 +1,14 @@
-Simply reusing existing glTF standard is the right course of action here, IMHO.
+Reusing existing glTF 2.0 standard ideas is the right course of action here, IMHO:
 
-Note that older X3D _binary encoding_ is not a full solution to this:
+- binary buffers, that can be read fast from file,
+- and are develivered in a straightforward fashion to GPU.
+- No need to intepret the binary data on the browser/player side. It's just a binary blob that we read from file and send to GPU.
 
-* The goal is fast delivery to GPU, with interleaved data. We do not (only) desire fast parsing and better compression.
-* And X3D _binary encoding_ is unfortunately not popular enough. E.g. Blender exporter cannot generate such models.
+Older X3D _binary encoding_ is not a full solution to this:
+
+* X3D binary encoding gives us fast parsing and better compression. But that's not our only desire.
+* The goal is fast delivery to GPU, with interleaved data. As far as I know, X3D binary encoding doesn't provide this.
+* As a practical note: X3D _binary encoding_ is unfortunately not popular enough. E.g. Blender exporter cannot generate such models, I don't think anyone ever made a Blender exporter that supports X3D binary encoding. In contrast, glTF export (with binary buffers) is provider by Blender exporters from Khronos (both for Blender <= 2.79 and Blender >=  2.80).
 
 X3DOM: For users, they present `ExternalGeometry` and Shape Resource Containers, see https://doc.x3dom.org/author/Geometry3D/ExternalGeometry.html . 
 
