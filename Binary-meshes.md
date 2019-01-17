@@ -17,7 +17,7 @@ It may be instructive to see an example of how currently
 x3dom is adding glTF to the X3D scene graph. Here is how a glTF of a
 single triangle becomes an X3D child of the inline node:
 
-```
+```xml
 <inline url="https://raw.githubusercontent.com/cx20/gltf-test/master/tutorialModels/SimpleMaterial/glTF/SimpleMaterial.gltf"
 namespacename="gltf" mapdeftoid="true">
   <transform id="gltf__NODE0" def="NODE0">
@@ -52,7 +52,7 @@ bytelength="36" id="gltf__1"></buffergeometryview>
 
 and here is the glTF json :
 
-```
+```json
 {  "scenes" : [
     {  "nodes" : [ 0 ] }
   ],
@@ -129,7 +129,7 @@ https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Models/master/2.0/Box
 
 has a simple animation of translation. It gets translated to this:
 
-```
+```xml
 <transform id="gltf__NODE3" def="NODE3">
 ...
 </transform>
@@ -140,9 +140,11 @@ has a simple animation of translation. It gets translated to this:
     </transform>
   </transform>
 </transform>
+
 <timesensor loop="true" cycleinterval="3.708329916000366"
 def="clockANI0" enabled="true" first="true"
 id="gltf__clockANI0"></timesensor>
+
 <orientationinterpolator def="interANI0CH0" key="sampler.input.array"
 keyvalue="sampler.output.array" buffer="BoxAnimated0.bin"
 id="gltf__interANI0CH0">
@@ -157,10 +159,13 @@ bytelength="24" id="gltf__2"></buffergeometryview>
   <buffergeometryview target="undefined" byteoffset="0"
 bytelength="32" id="gltf__3"></buffergeometryview>
 </orientationinterpolator>
+
 <route fromfield="fraction_changed" fromnode="clockANI0"
 tofield="set_fraction" tonode="interANI0CH0"></route>
+
 <route fromfield="value_changed" fromnode="interANI0CH0"
 tofield="set_rotation" tonode="NODE2"></route>
+
 <positioninterpolator def="interANI0CH1" key="sampler.input.array"
 keyvalue="sampler.output.array" buffer="BoxAnimated0.bin"
 id="gltf__interANI0CH1">
@@ -175,8 +180,10 @@ bytelength="24" id="gltf__2"></buffergeometryview>
   <buffergeometryview target="undefined" byteoffset="32"
 bytelength="48" id="gltf__4"></buffergeometryview>
 </positioninterpolator>
+
 <route fromfield="fraction_changed" fromnode="clockANI0"
 tofield="set_fraction" tonode="interANI0CH1"></route>
+
 <route fromfield="value_changed" fromnode="interANI0CH1"
 tofield="set_translation" tonode="NODE0"></route>
 ```
