@@ -44,6 +44,7 @@ This display was built using [XSeen](http://XSeen.org/), which is built on top o
 * Links from x3d-public mailing list:
     * Mail from Leonard Daly to x3d-public about glTF materials, linking to even more useful resources: http://web3d.org/pipermail/x3d-public_web3d.org/2017-September/007470.html
     * Mails from Andreas Plesch about gltf and x3d: http://web3d.org/pipermail/x3d-public_web3d.org/2017-December/007921.html , http://web3d.org/pipermail/x3d-public_web3d.org/2017-December/007926.html
+* http://www.pbr-book.org/
 
 ## Paper presenting PBR in X3D
 
