@@ -1,6 +1,17 @@
 The changes described in this page are grouped in "waves". Each "wave" is something that should be applied completely on the specification, as only when the complete "wave" is applied the specification remains consistent, that is: new features and old features make sense 100%.
 
-I will try to keep this page concise and precise. A discussion of alternative ideas, and why the ideas below were chosen, is on a separate page [[How to add PBR to X3D?]].
+I will try to keep this page concise and precise. A discussion of alternative ideas, and why the ideas below 
+were chosen, is on a separate page [[How to add PBR to X3D?]].
+
+Table Of Contens:
+
+* [1st wave: enhancements to materials](#1st-wave-enhancements-to-materials)
+  * [New abstact node X3DOneSidedMaterialNode](#new-abstact-node-x3donesidedmaterialnode)
+  * [Enhanced Material node](#enhanced-material-node)
+  * [New PhysicalMaterial node](#new-physicalmaterial-node)
+* [2nd wave: allow 2-sided materials to benefit from 1st wave enhancements](#2nd-wave-allow-2-sided-materials-to-benefit-from-1st-wave-enhancements)
+  * [New GenericTwoSidedMaterial](#new-generictwosidedmaterial)
+* [3rd wave: enhancements to lights](#3rd-wave-enhancements-to-lights)
 
 # 1st wave: enhancements to materials
 
