@@ -35,19 +35,25 @@ X3DOneSidedMaterialNode : X3DMaterialNode {
 }
 ```
 
-`normalTexture` provides normals over a surface. They normals are provided in *tangent space*. XYZ of each normal is calculated in the fragment shader from texture RGB, like `normal.xyz = texture.rgb * vec3(2,2,2) - vec3(1,1,1)`. That is, red color component is linearly mapped from [0..1] to [-1..1] range and represents X axis of the normal vector, and analogously green/blue color components are mapped to Y/Z.
+`normalTexture` provides normals over a surface. 
 
-Hint: A normalmap texture is typically blueish, since most of the normals on a more-or-less smooth surface revolve around (0,0,1), thus the texture colors revolve around (0.5,0.5,1).
+* Each normal is a 3D vector (direction). XYZ of each normal can be calculated (usually in the fragment shader) from texture RGB color, using an equation `normal.xyz = texture.rgb * vec3(2,2,2) - vec3(1,1,1)`. That is, red color component is linearly mapped from [0..1] to [-1..1] range and represents the X axis of the normal vector. Analogously green component is mapped to Y, and blue component is mapped to Z.
 
-The normals are specified in a tangent space, where (0,0,1) vector is pointing perfectly outward (orthogonally) from a polygon.
+* The normals are provided in the *tangent space*. In tangent space, (0,0,1) vector is pointing perfectly outward (orthogonally) from a polygon. The vectors (1,0,0) and (0,1,0) point along the surface, in the direction determined by how the normalmap texture coordinates are applied. (TODO: explain this better.)
 
-Authors should provide `normalTexture` alpha as opaque (for max cross-browser compatibility), unless author wishes to use some browser-specific extension. That is, the texture file should either have no alpha channel, and have it filled with value = 1.0. Browsers shall either ignore this alpha channel, or use it for browser-specific enhancements.
+* Note (this may help clarify some doubts about the above statements): A correct normalmap texture is typically blueish, since most of the normals on a more-or-less smooth surface revolve around (0,0,1), thus the texture colors revolve around (0.5,0.5,1).
+
+* Note that the per-vertex or per-face normal vectors (as provided in the `Normal` node) do not matter, when a normalmap is provided. (TODO: I'm 75% sure of it, but double-recheck it in currrent CGE implementation, that matches also Blender behaviour, and recheck what glTF spec says about it.)
+
+Authors should provide `normalTexture` alpha channel as opaque (for max cross-browser compatibility), unless author wishes to use some browser-specific extension. That is, the texture file should either have no alpha channel, and have it filled with value = 1.0. Browsers shall either ignore this alpha channel, or use it for browser-specific enhancements.
 
 Some browsers may allow special enhancements here:
 
 - CGE allows to use `normalTexture` alpha for a height map, and adds `heightScale` (or something similar, TODO, for now it's `Appearance.heightMapScale`, see https://castle-engine.io/x3d_implementation_texturing_extensions.php#section_ext_bump_mapping ), to perform parallax bump mapping.
 
-- X3DOM can add here `displacementTexture` and friends (`displacementXxx`), see https://castle-engine.io/x3d_implementation_texturing_extensions.php#section_ext_bump_mapping 
+- X3DOM can add here `displacementTexture` and friends (`displacementXxx`) to this abstract node, see https://castle-engine.io/x3d_implementation_texturing_extensions.php#section_ext_bump_mapping 
+
+- Generally, stuff that isn't related to lighting model (Phong or PBR) goes here.
 
 ## Enhanced Material node
 
@@ -69,13 +75,23 @@ Material : X3DOneSidedMaterialNode {
 }
 ```
 
-The RGB channels of `diffuseTexture`, `specularTexture` and `emissiveTexture` are multiplied by the corresponding `diffuseColor`, `specularColor`, `emissiveColor` before being used in the current lighting calculation. (Material node still follows the existing Phong lighting calculation as specified in X3D.)
+The RGB channels of `diffuseTexture`, `specularTexture` and `emissiveTexture` are multiplied by the corresponding `diffuseColor`, `specularColor`, `emissiveColor` before being used in the current lighting calculation. 
 
-The alpha channel of a `diffuseTexture` is multiplied by the _Material alpha_, where _alpha_ is just another   term for "opacity" and equals `1.0 - transparency`. (Thus the `diffuseTexture` is actually `diffuseAlphaTexture`, but calling it as such would seem to only bring confusion. This is consistent with glTF that says it's `baseColorTexture` alpha is just used for the final alpha used for rendering.)
+The `shininessTexture` intensity is multiplied with the `shininess` factor of `Material` (once it's normalized to [0..1] range). Authors should either provide a grayscale texture file for `shininessTexture`, or RGB file with all 3 components (red, green, blue) equal
 
-Authors should provide `normalTexture` alpha as opaque (for max cross-browser compatibility), unless author wishes to use some browser-specific extension. That is, the texture file should either have no alpha channel, and have it filled with value = 1.0. Browsers shall either ignore this alpha channel, or use it for browser-specific enhancements.
+* Note that the `Material` node still follows the existing Phong lighting calculation as specified in X3D. The above parameters just allow to provide these values in more detailed fashion, e.g. this way the material may be partially shiny, partially matte.
 
-The alpha channel of the remaining textures should be provided as opaque, and browsers shall ignore it, in short. For a full description, see the above `normalTexture` alpha description.
+The alpha channel of a `diffuseTexture` is multiplied by the _Material alpha_, where _alpha_ is just another   term for "opacity" and equals `1.0 - transparency`. 
+
+* Note: The `diffuseTexture` is actually `diffuseAlphaTexture`, CommonSurfaceShader even has a name `multiDiffuseAlphaTexture` for it. But calling it as such seems to be more confusing than helpful. 
+
+* This is consistent with glTF that says it's `baseColorTexture` alpha is just used for the final alpha used for rendering. `PhysicalMaterial.baseTexture` will be consistent with `Material.diffuseTexture` in this regard.
+
+The alpha channel of the other textures (`specularTexture`, `emissiveTexture`, `shininessTexture`): 
+
+* This follows the same pattern as `normalTexture` alpha documented above.
+
+* Authors should provide alpha as opaque (for max cross-browser compatibility), unless author wishes to use some browser-specific extension. That is, the texture file should either have no alpha channel, and have it filled with value = 1.0. Browsers shall either ignore this alpha channel, or use it for browser-specific enhancements.
 
 ## New PhysicalMaterial node
 
@@ -84,6 +100,8 @@ PhysicalMaterial : X3DOneSidedMaterialNode {
   # Note that it descends from X3DOneSidedMaterialNode, so contains also new normalXxx fields
 
   # New fields
+  SFColor [in,out] baseColor 1 1 1 # Allowed range: [0,1]
+  SFFloat [in,out] transparency 0 # Allowed range:  [0,1]
   SFNode [in,out] baseTexture NULL # Allowed: X3DTextureNode
   SFInt32 [in,out] baseTextureCoordinatesId 0
   # TODO: And so on, for the rest of glTF PBR material fields.
@@ -92,11 +110,13 @@ PhysicalMaterial : X3DOneSidedMaterialNode {
 
 The `PhysicalMaterial` configures the parameters to calculate lighting using physical-based equations. The exact equations follow current glTF 2.0 specification.
 
+`baseTexture` RGB channel is multiplied with the `baseColor`, and `baseTexture` alpha channel is multiplied with the opacity (`1.0 - transparency`). This is consistent with behaviour `diffuseColor`, `diffuseTexture` and `transparency` on `Material`.
+
 # 2nd wave: allow 2-sided materials to benefit from 1st wave enhancements
 
 ## New GenericTwoSidedMaterial
 
-TODO: A better name?
+TODO: A better name? "Generic" prefix seems not precise enough.
 
 ```
 GenericTwoSidedMaterial : X3DMaterialNode {
@@ -126,12 +146,11 @@ EnvironmentLight : X3DChildNode {
 
   # New fields
   SFNode [in,out] image # Allowed values: X3DEnvironmentTextureNode
-  # TODO: more fields
 }
 ```
 
 TODO: Add the rest of necessary fields from https://github.com/KhronosGroup/glTF/tree/master/extensions/2.0/Vendor/EXT_lights_image_based
 
-TODO: or maybe it can derive from X3DLightNode, and reuse it's `color`, `on` and so on?
+TODO: Maybe it can derive from X3DLightNode, and reuse it's `color`, `on` and so on? We definitely want at least an `on` field here, for consistency with existing X3D light sources.
 
 The environment light (just like all other light sources) affects all shapes, whether using Phong lighting model (`Material` node) or PBR (`PhysicalMaterial` node).
