@@ -11,6 +11,7 @@ wishes have a solution in existing extensions (not just from Castle Game Engine)
     * [[What is PBR and why do we want it in X3D?]]
     * [[How to add PBR to X3D?]]
     * Note that the ideas described on [[How to add PBR to X3D?]] deal also with the question "how to add `CommonSurfaceShader` features to the X3D specification". In a perfect world, we do not add the `CommonSurfaceShader` node itself, but we make it's features available through other fields (extending `Material` and `Appearance` with new fields).
+    * [[Specification changes, to include PBR and related features]]
 
 * [[Make RGB and grayscale textures treatment consistent]]
 
