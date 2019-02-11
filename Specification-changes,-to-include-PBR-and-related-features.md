@@ -81,6 +81,8 @@ PhysicalMaterial : X3DOneSidedMaterialNode {
 
 The `PhysicalMaterial` configures the parameters to calculate lighting using physical-based equations. The exact equations follow current glTF 2.0 specification.
 
+# 2nd wave: allow 2-sided materials to benefit from 1st wave enhancements
+
 ## New GenericTwoSidedMaterial
 
 TODO: A better name?
@@ -104,7 +106,7 @@ In other words, both `front` and `back` should point to a material node of the s
 
 A `GenericTwoSidedMaterial` with both `front` and `back` equal `NULL` behaves exactly like a `NULL` value provided to `Appearance.material`. In other words, shape is unlit.
 
-# 2nd wave: enhancements to lights
+# 3rd wave: enhancements to lights
 
 This adds a new light source type (extending the "Lighting" component http://www.web3d.org/documents/specifications/19775-1/V3.3/Part01/components/lighting.html#DirectionalLight ), that uses a cubemap to define environment light (using `X3DEnvironmentTextureNode` defined by the "Cube map environmental texturing" component).
 
