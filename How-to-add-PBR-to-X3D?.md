@@ -98,7 +98,7 @@ In the end, textures may be placed in:
 
 # Where to specify normalmaps?
 
-Michalis is leaning toward a simple solution right now:
+Older idea (rejected now): Michalis is leaning toward a simple solution right now:
 
 * `Appearance.normalMap` field (like this view3dscene/Castle Game Engine extension: https://castle-engine.io/x3d_implementation_texturing_extensions.php#section_ext_bump_mapping ), SFNode that can hold an image,
 * `Appearance.normalTextureCoordinatesId`, SFInt32, default 0 (see the explanation above about `xxxTextureCoordinatesId` for why it is needed and how it can be used).
@@ -109,6 +109,13 @@ Note:
 
 * `CommonSurfaceShader` allows to specify normalmaps, but it also exposes fields related only to Phong shading model. So it does not satisfy our needs. Moreover, we want to merge most of the `CommonSurfaceShader` with `Material`, so `CommonSurfaceShader` would not be added to the spec.
 * The normalmaps have the same use for PBR, non-PBR (Phong) and in general are a concept not related to lighting model. The normal vectors describe "curvature" of the shape, feature useful for any lighting model, and normalmaps describe this "curvature" using a texture -- again, something useful for any lighting model.
+
+New idea (after discussing with Andreas Plesch):
+
+* For better reuse, normal map should be specified at X3DOneSidedMaterialNode and derive both Material and PhysicalMaterial from it. This node defines common properties useful for a material calculation, but independent of the lighting model (Phong or physical).
+
+    This satisfies more common reuse scenarios. When you reuse `Material` (with textures, like diffuse and specular) or `PhysicalMaterial` (with textures, like base texture) you typically want to reuse *all* related textures, including the normal map.
+
 
 # How does this relate to the existing X3D multi-texturing nodes?
 
