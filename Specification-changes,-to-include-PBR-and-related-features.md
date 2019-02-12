@@ -22,7 +22,16 @@ This enhances "Shape" component ( http://www.web3d.org/documents/specifications/
 - Phong Material enhancements, that allows to vary all Phong material parameters (diffuse, specular, emissive...) across a surface. (This enhancements makes `CommonSurfaceShader` no longer useful, we effectively take some of [CommonSurfaceShader](https://castle-engine.io/x3d_implementation_texturing_extensions.php#section_ext_common_surface_shader) ideas and add them to the existing `Material`).
 - Keep backward-compatibility of course, so old models using existing nodes and materials will keep working as-is, using Phong lighting model. Authors can (but don't have to) gradually use new features, adding new textures to existing materials, and/or converting Phong `Material` to `PhysicalMaterial` (there is no automatic conversion possible, this has to be done by a human, as the results are inevitably different).
 
-## New abstact node X3DOneSidedMaterialNode
+## New abstract node X3DSingleTextureNode
+
+This is the abstract type that intuitively means "any texture except MultiTexture".
+
+Descends from `X3DTextureNode`.
+
+Becomes an ancestor of all the nodes that currently descend from `X3DTextureNode`, *except* `MultiTexture`. So `MultiTexture` still descends directly from `X3DTextureNode`, not from `X3DSingleTextureNode`.
+
+
+## New abstract node X3DOneSidedMaterialNode
 
 ```
 X3DOneSidedMaterialNode : X3DMaterialNode {
@@ -30,7 +39,7 @@ X3DOneSidedMaterialNode : X3DMaterialNode {
   SFNode [in,out] metadata NULL [X3DMetadataObject
 
   # new features
-  SFNode [in,out] normalTexture NULL # Allowed: X3DTextureNode
+  SFNode [in,out] normalTexture NULL # Allowed: X3DSingleTextureNode
   SFInt32 [in,out] normalTextureCoordinatesId 0
 }
 ```
@@ -64,13 +73,13 @@ Material : X3DOneSidedMaterialNode {
   # Note that it descends from X3DOneSidedMaterialNode, so contains also new normalXxx fields
 
   # New fields
-  SFNode [in,out] diffuseTexture NULL # Allowed: X3DTextureNode
+  SFNode [in,out] diffuseTexture NULL # Allowed: X3DSingleTextureNode
   SFInt32 [in,out] diffuseTextureCoordinatesId 0
-  SFNode [in,out] specularTexture NULL # Allowed: X3DTextureNode
+  SFNode [in,out] specularTexture NULL # Allowed: X3DSingleTextureNode
   SFInt32 [in,out] specularTextureCoordinatesId 0
-  SFNode [in,out] emissiveTexture NULL # Allowed: X3DTextureNode
+  SFNode [in,out] emissiveTexture NULL # Allowed: X3DSingleTextureNode
   SFInt32 [in,out] emissiveTextureCoordinatesId 0
-  SFNode [in,out] shininessTexture NULL # Allowed: X3DTextureNode
+  SFNode [in,out] shininessTexture NULL # Allowed: X3DSingleTextureNode
   SFInt32 [in,out] shininessTextureCoordinatesId 0 
 }
 ```
@@ -102,7 +111,7 @@ PhysicalMaterial : X3DOneSidedMaterialNode {
   # New fields
   SFColor [in,out] baseColor 1 1 1 # Allowed range: [0,1]
   SFFloat [in,out] transparency 0 # Allowed range:  [0,1]
-  SFNode [in,out] baseTexture NULL # Allowed: X3DTextureNode
+  SFNode [in,out] baseTexture NULL # Allowed: X3DSingleTextureNode
   SFInt32 [in,out] baseTextureCoordinatesId 0
   # TODO: And so on, for the rest of glTF PBR material fields.
 }
