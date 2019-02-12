@@ -98,24 +98,26 @@ In the end, textures may be placed in:
 
 # Where to specify normalmaps?
 
-Older idea (rejected now): Michalis is leaning toward a simple solution right now:
+* They need to be specified for both `Material` and `PhysicalMaterial`.
 
-* `Appearance.normalMap` field (like this view3dscene/Castle Game Engine extension: https://castle-engine.io/x3d_implementation_texturing_extensions.php#section_ext_bump_mapping ), SFNode that can hold an image,
-* `Appearance.normalTextureCoordinatesId`, SFInt32, default 0 (see the explanation above about `xxxTextureCoordinatesId` for why it is needed and how it can be used).
+* Initial idea (rejected now): follow CGE `Appearance.normalMap`:
+
+    * `Appearance.normalMap` field (like this view3dscene/Castle Game Engine extension: https://castle-engine.io/x3d_implementation_texturing_extensions.php#section_ext_bump_mapping ), SFNode that can hold an image,
+    * `Appearance.normalTextureCoordinatesId`, SFInt32, default 0 (see the explanation above about `xxxTextureCoordinatesId` for why it is needed and how it can be used).
+
+* New idea (current now): introduce X3DOneSidedMaterialNode with `normalMap` and `normalTextureCoordinatesId`. 
+
+    This satisfies more common reuse scenarios. When you reuse `Material` (with textures, like diffuse and specular) or `PhysicalMaterial` (with textures, like base texture) you typically want to reuse *all* related textures, including the normal map.
+ 
 * And that's it. The rest of normalmap information from [CommonSurfaceShader](https://castle-engine.io/x3d_implementation_texturing_extensions.php#section_ext_common_surface_shader) does not seem needed -- `normalScale` can be always assumed (2,2,2), `normalBias` always (-1,-1,-1), `normalSpace` always `TANGENT`, `normalTextureChannelMask` always `rgb`. glTF assumes it too, and these seem an established standard now. (In case of requests, we can always add them in future X3D versions.)
+
 * Note that glTF materials also place normalMap outside of the `pbrMetallicRoughness` block, since normalmap makes sense for any lighting model.
 
 Note:
 
 * `CommonSurfaceShader` allows to specify normalmaps, but it also exposes fields related only to Phong shading model. So it does not satisfy our needs. Moreover, we want to merge most of the `CommonSurfaceShader` with `Material`, so `CommonSurfaceShader` would not be added to the spec.
+
 * The normalmaps have the same use for PBR, non-PBR (Phong) and in general are a concept not related to lighting model. The normal vectors describe "curvature" of the shape, feature useful for any lighting model, and normalmaps describe this "curvature" using a texture -- again, something useful for any lighting model.
-
-New idea (after discussing with Andreas Plesch):
-
-* For better reuse, normal map should be specified at X3DOneSidedMaterialNode and derive both Material and PhysicalMaterial from it. This node defines common properties useful for a material calculation, but independent of the lighting model (Phong or physical).
-
-    This satisfies more common reuse scenarios. When you reuse `Material` (with textures, like diffuse and specular) or `PhysicalMaterial` (with textures, like base texture) you typically want to reuse *all* related textures, including the normal map.
-
 
 # How does this relate to the existing X3D multi-texturing nodes?
 
