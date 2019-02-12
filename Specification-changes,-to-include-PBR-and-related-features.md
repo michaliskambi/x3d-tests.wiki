@@ -33,6 +33,8 @@ Becomes an ancestor of all the nodes that currently descend from `X3DTextureNode
 
 ## New abstract node X3DOneSidedMaterialNode
 
+This node defines common properties useful for a material calculation, but independent of the lighting model (Phong or physical). Right now, this means: normal maps.
+
 ```
 X3DOneSidedMaterialNode : X3DMaterialNode {
   # inherited from X3DNode
