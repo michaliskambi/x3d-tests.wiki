@@ -24,9 +24,9 @@ Descends from `X3DTextureNode`.
 
 Becomes an ancestor of all the nodes that currently descend from `X3DTextureNode`, *except* `MultiTexture`. So `MultiTexture` still descends directly from `X3DTextureNode`, not from `X3DSingleTextureNode`.
 
-## Enhancements to [X3DTextureCoordinateNode](http://www.web3d.org/documents/specifications/19775-1/V3.3/Part01/components/texturing.html#X3DTextureCoordinateNode) and [X3DTextureTransformNode](http://www.web3d.org/documents/specifications/19775-1/V3.3/Part01/components/texturing.html#X3DTextureTransformNode)
+## Adding "channel" to [X3DTextureCoordinateNode](http://www.web3d.org/documents/specifications/19775-1/V3.3/Part01/components/texturing.html#X3DTextureCoordinateNode) and [X3DTextureTransformNode](http://www.web3d.org/documents/specifications/19775-1/V3.3/Part01/components/texturing.html#X3DTextureTransformNode)
 
-We add a field `channel` to both abstract nodes:
+We add a field `channel` to two abstract nodes:
 
 ```
 X3DTextureCoordinateNode : X3DGeometricPropertyNode { 
@@ -48,10 +48,6 @@ X3DTextureTransformNode : X3DAppearanceChildNode {
 
 The new `channel` field will be used to refer to this texture coordinate/transform node when providing texture maps inside a material. It is used by many `xxxTextureCoordinateChannel` fields presented further on this page.
 
-Each texture (diffuse, specular, normal, base...) may refer to a texture coordinate.
-
-Multiple textures may refer to the same texture coordinate.
-
 All the texture coordinate nodes present inside one geometry `texCoord` field should have a different `channel`. This requirement doesn't apply to `MultiTextureCoordinate` node or nodes within `MultiTextureCoordinate.texCoord`.
 
 Likewise, all the texture transform nodes present inside the `Appearance.textureTransform` field should have a different `channel`. This requirement doesn't apply to `MultiTextureTransform` node or nodes within `MultiTextureTransform.textureTransform`.
@@ -59,6 +55,18 @@ Likewise, all the texture transform nodes present inside the `Appearance.texture
 *Implementation notes*: Specifying large numbers for `channel` field shall be allowed, and have no negative effect on performance. An X3D author may decide to use channel numbers 1, 2, 3 on one shape, and 100000010, 100000020, 100000030 on another shape. And X3D author may even decide to make *all* `channel` numbers across the entire X3D scene unique (although (s)he is not required to do so, we only require uniqueness within each geometry).
 
 A typical implementation will create a map (aka key-value map, aka dictionary) that maps "channel number -> texture coordinate node" in each geometry node. And a 2nd map that maps "channel number -> texture transform node" in each `Appearance`.
+
+**Choosing a texture coordinate channel:**
+
+Every field `SFInt32 xxxTextureCoordinateChannel` below specifies which texture coordinates are to be used by the texture `SFNode xxxTexture` in the same node. 
+
+Every texture (diffuse, specular, normal, base...) may refer to a texture coordinate. Multiple textures may refer to the same texture coordinate.
+
+The precise description how it works:
+
+* If `xxxTextureCoordinateChannel` is >= 0, it must refer to an existing texture coordinate within the geometry `texCoord`, by matching it's `channel` field. Moreover, the texture coordinates may be transformed, if the `channel` field matches one of the `Appearance.textureTransform` nodes. 
+
+* If `xxxTextureCoordinateChannel` is -1, then a default texture coordinates (with no transformation) should be used to apply this texture. The "default texture coordinates" are described at each geometry node, e.g. `IndexedFaceSet`, `Box`, `Sphere` all have a different algorithms for default texture coordinates.
 
 ## New abstract node X3DOneSidedMaterialNode
 
@@ -87,11 +95,7 @@ X3DOneSidedMaterialNode : X3DMaterialNode {
 
 Authors should provide `normalTexture` alpha channel as opaque (for max cross-browser compatibility), unless author wishes to use some browser-specific extension. That is, the texture file should either have no alpha channel, and have it filled with value = 1.0. Browsers shall either ignore this alpha channel, or use it for browser-specific enhancements.
 
-The `normalTextureCoordinateChannel` specifies which texture coordinates are to be used by this texture. 
-* If >= 0, it must refer to an existing texture coordinate within the geometry `texCoord`, by matching it's `channel` field. Moreover, the texture coordinates may be transformed, if the `channel` field matches one of `Appearance.textureTransform` nodes. 
-* If it is -1, then a default texture coordinates (with no transformation) should be used to apply this texture. The "default texture coordinates" are described in at each geometry node, e.g. `IndexedFaceSet`, `Box`, `Sphere` all have a different algorithms for default texture coordinates.
-  
-  Note that some geometry nodes do not have `texCoord` field. Primitives (`Box`, `Sphere`) do not have it. They could not accept explicit coordinates (like `TextureCoordinate`, `TextureCoordinate3D`, `TextureCoordinate4D`) anyway, since the topology of the resulting mesh (representing sphere or box) is something internally defined by each X3D browser. But they could accept implicit coordinates (like `TextureCoordinateGenerator`, or CGE `ProjectedTextureCoordinate`). In the future we may think about introducing 
+The `normalTextureCoordinateChannel` specifies which texture coordinates are to be used by this texture. See the description of "Choosing a texture coordinate channel" in the section above about `channel` field inside `X3DTextureCoordinateNode` and `X3DTransformCoordinateNode`.
 
 *Possible room for implementation-specific extensions*: Some browsers may allow special enhancements here:
 
@@ -111,15 +115,15 @@ Material : X3DOneSidedMaterialNode {
 
   # New fields
   SFNode [in,out] ambientTexture NULL # Allowed: X3DSingleTextureNode
-  SFInt32 [in,out] ambientTextureCoordinatesId 0
+  SFInt32 [in,out] ambientTextureCoordinateChannel 0
   SFNode [in,out] diffuseTexture NULL # Allowed: X3DSingleTextureNode
-  SFInt32 [in,out] diffuseTextureCoordinatesId 0
+  SFInt32 [in,out] diffuseTextureCoordinateChannel 0
   SFNode [in,out] specularTexture NULL # Allowed: X3DSingleTextureNode
-  SFInt32 [in,out] specularTextureCoordinatesId 0
+  SFInt32 [in,out] specularTextureCoordinateChannel 0
   SFNode [in,out] emissiveTexture NULL # Allowed: X3DSingleTextureNode
-  SFInt32 [in,out] emissiveTextureCoordinatesId 0
+  SFInt32 [in,out] emissiveTextureCoordinateChannel 0
   SFNode [in,out] shininessTexture NULL # Allowed: X3DSingleTextureNode
-  SFInt32 [in,out] shininessTextureCoordinatesId 0 
+  SFInt32 [in,out] shininessTextureCoordinateChannel 0
 }
 ```
 
