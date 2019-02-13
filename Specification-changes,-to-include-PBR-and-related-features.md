@@ -1,10 +1,10 @@
-*The changes described in this page are grouped in _"waves of changes"_*.
+**The changes described in this page are grouped in _"waves of changes"_**.
 
 - Each "wave" is something that should be applied completely on the specification, as only when the complete "wave" is applied the specification remains consistent, that is: new features and old features make sense 100% and everything connects with each other.
 
 - "Waves" may also serve as a guideline (as iterations) for implementations. It makes sense to implement 1st wave, test it, then implement 2nd wave, and so on. It's not the only possible approach (you can e.g. implement `PhysicalMaterial` earlier, and enhance Phong `Material` later), so it's just a guideline, not a rule :)
 
-*Credits* go to everyone with whom _Michalis_ was speaking about PBR. In particular, _Andreas Plesch_ contributed to this a lot, many things below are Andreas' propositions or were born in the discussion between Michalis and Andreas on the _x3d-public mailing list_.
+**Credits** go to everyone with whom _Michalis_ was speaking about PBR. In particular, _Andreas Plesch_ contributed to this a lot, many things below are Andreas' propositions or were born in the discussion between Michalis and Andreas on the _x3d-public mailing list_.
 
 I will try to keep this page concise and precise, to resemble the actual specification text. A more in-depth discussion of alternative ideas, and why the ideas below were chosen, is on a separate page [[How to add PBR to X3D?]].
 
