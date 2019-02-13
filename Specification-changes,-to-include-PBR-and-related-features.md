@@ -6,6 +6,8 @@
 
 **Credits** go to everyone with whom _Michalis_ was speaking about PBR. In particular, _Andreas Plesch_ contributed to this a lot, many things below are Andreas' propositions or were born in the discussion between Michalis and Andreas on the _x3d-public mailing list_.
 
+**Examples** are in https://github.com/michaliskambi/x3d-tests/tree/master/pbr . Not much now -- there will be more.
+
 I will try to keep this page concise and precise, to resemble the actual specification text. A more in-depth discussion of alternative ideas, and why the ideas below were chosen, is on a separate page [[How to add PBR to X3D?]].
 
 Table of Contents:
