@@ -138,7 +138,7 @@ Therefore: To preserve backward compatibility with X3D 3, we have to allow `Mult
 
 In this case `diffuseTextureCoordinateChannel` does not matter. We are in "compatibility mode, only to handle X3D 3 models seamlessly". The geometry `texCoord` should be treated following the X3D 3 multi-texturing specification, you will most likely want it to be `MultiTextureCoordinate` if the `Appearance.texture` is `MultiTexture`.
 
-This provides compatibibility with X3D 3, where `MultiTexture` is used for `Appearance.texture`, which is in turn used for diffuse (see lighting equations). (Although `MultiTexture.source` contradicts it, saying that some slots may affect the "diffuse", but some the "specular" calculation, but that's something to be ignored -- I'm not aware of any browser implementing it.)
+This provides compatibibility with X3D 3, where `MultiTexture` is used for `Appearance.texture`, which is in turn used for diffuse (see lighting equations).
 
 _Rejected idea discussion_: To only preserve backward compatibility, we could allow `MultiTexture` only for the Phong lighting model... But it seems an unnecessary complication to the spec, and not really making things easier for implementors. (If you implement `MultiTexture` mixing, you may as well implement it for both PBR and non-PBR materials?)
 
