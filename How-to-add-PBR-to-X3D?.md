@@ -165,3 +165,40 @@ CGE has an extension that bridges this gap: https://castle-engine.io/x3d_impleme
 Idea A is to use the same approach as `CommonSurfaceShader` in InstantReality and CGE: define additional fields `SFInt32 xxxTextureCoordinateId` near each `SFNode xxxTexture` field. These fields would refer to an index of the texture coordinate within the `MultiTextureCoordinate` children.
 
 Idea B is to define a `SFInt32 channel` field inside each texture coordinate node, and make geometry `texCoord` fields MFNode (they are SFNode now). Next, define additional fields `SFInt32 xxxTextureCoordinateChannel` near each `SFNode xxxTexture` field. These fields would refer to the texture coordinate within the geometry `texCoord` with matching `channel`.
+
+Reasoning and arguments after each idea (A vs B):
+
+- Using existing MultiTextureCoordinate/Transform (A) means less changes in the spec.
+
+- Using existing MultiTextureCoordinate/Transform (A) means also less work for implementations. CGE and InstantReality already have `MultiTexture`, and `CommonSurfaceShader` that refers to `MultiTextureCoordinate` index. FreeWRL and BS Contact already have at least `MultiTexture` and `MultiTextureCoordinate`. As for X3DOM implementation, it would have to change either way -- it seems it supports neither `MultiTextureCoordinate/Transform` , nor does it support `channel`s in a way we need (with any number, and outside of `X3DTextureNode`).
+
+    Of course, the needs of X3D authors have in general a priority over the "ease of implementation". If the new mechanism is just much better, then it should be done. So the "ease of implementation" isn't an argument with much weight, it is only an observation.
+
+- Using channels (B) means that the order of TextureCoordinate nodes doesn't matter (nice!).
+
+- Using channels means that one has to watch to never use the same channel on a single Shape (so we have another source of problem).
+
+- In glTF you can also specify "TEXCOORD_0" two times (that would be equivalent to using "TextureCoordinate { channel 0 ... }" two times inside a single X3D Shape). It's obviously a bug in the model, and glTF spec implies it by saying that "primitive.attributes" is "A dictionary object, where each key corresponds to mesh attribute semantic..." . 
+
+    So glTF is in a similar situation as "channels idea".
+
+- The question comes down to: Is it really much easier to
+
+    (In B:)
+
+    - add a new `TextureCoordinate` to geometry `texCoord`,
+    - set `TextureCoordinate.channel` to 666,
+    - refer to it by `Material.specularTextureCoordinateChannel = 666`
+
+    as opposed to:
+
+    (In A:)
+
+    - if `texCoord` is now non-NULL but not `MultiTextureCoordinate`, then convert it to MultiTextureCoordinate` with a single child,
+    - add a new `TextureCoordinate` to `MultiTextureCoordinate.texCoord`,
+    - remember the `newIndex := MultiTextureCoordinate.count - 1`,
+    - refer to it by `Material.specularTextureCoordinateIndex = newIndex`
+
+    In the 2nd case, there may be a need to convert from a `TextureCoordinate` -> `MultiTextureCoordinate` with a single node. (CGE does it in 2 places in code already.)
+
+    This would be more complicated if by default `diffuseTextureCoordinateIndex` was 0 (then sometimes you would need to add `TextureCoordinateGenerator [ "BOUNDS" ]` following CGE extension https://castle-engine.io/x3d_implementation_texturing_extensions.php#section_ext_tex_coord_bounds ). But actually by default `diffuseTextureCoordinateIndex` can be `-1`, and this problem doesn't exist.
