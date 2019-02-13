@@ -183,7 +183,7 @@ In this case, the values of `Material.diffuseTextureCoordinateChannel` or `Physi
 
 * In this case geometry `texCoord` will probably be a single node, `MultiTextureCoordinate`, and `Appearance.textureTransform` will probably be a single node (or nothing), `MultiTextureTransform`. 
 
-* The result of multi-texture mixing (multiplying, adding, and more) shall be calculated and used for a "diffuse" factor in the lighting equations.
+* The result of multi-texture mixing (multiplying, adding, and more) shall be calculated and used for a "diffuse" factor in the lighting equations, in case of Phong lighting. This is 100% backward-compatible.
 
 # 2nd wave: Add physical-based rendering (PBR) material
 
@@ -201,7 +201,7 @@ PhysicalMaterial : X3DOneSidedMaterialNode {
   SFColor [in,out] baseColor 1 1 1 # Allowed range: [0,1]
   SFFloat [in,out] transparency 0 # Allowed range:  [0,1]
   SFNode [in,out] baseTexture NULL # Allowed: X3DSingleTextureNode
-  SFInt32 [in,out] baseTextureCoordinatesId 0
+  SFInt32 [in,out] baseTextureCoordinateChannel -1
   # TODO: And so on, for the rest of glTF PBR material fields.
 }
 ```
