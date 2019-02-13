@@ -150,3 +150,18 @@ I would really like to see the X3D multi-texturing nodes fixed, see my report on
 
 And / or have some parts of multi-texturing nodes deprecated. For starters, I would propose to only keep modes `REPLACE`, `MODULATE`, `ADD` for `MultiTexture.mode`, and deprecate the rest. And I would propose to deprecate whole `MultiTexture.function` field. 
 
+# Not all geometry nodes have a texCoord field, is this a problem?
+
+It's not a problem. At least, it's not a new problem -- it's a missing feature, but it's also missing in the current X3D 3.
+
+More detailed answer:
+
+Some geometry nodes do not have `texCoord` field. Primitives (`Box`, `Sphere`) do not have it. They could not accept explicit coordinates (like `TextureCoordinate`, `TextureCoordinate3D`, `TextureCoordinate4D`) anyway, since the topology of the resulting mesh (representing sphere or box) is something internally defined by each X3D browser. But they could accept implicit coordinates (like `TextureCoordinateGenerator`, or CGE `ProjectedTextureCoordinate`).
+
+CGE has an extension that bridges this gap: https://castle-engine.io/x3d_implementation_texturing_extensions.php#section_ext_tex_coord . In the future, we may think to just define `texCoord` on all geometry nodes, and merely specify a limitation that *some nodes only accept implicit texture coordinates*.
+
+# Textures in materials require access to (possibly) multiple texture coordinates on a mesh. Do we use MultiTextureCoordinate for it, or something else?
+
+Idea A is to use the same approach as `CommonSurfaceShader` in InstantReality and CGE: define additional fields `SFInt32 xxxTextureCoordinateId` near each `SFNode xxxTexture` field. These fields would refer to an index of the texture coordinate within the `MultiTextureCoordinate` children.
+
+Idea B is to define a `SFInt32 channel` field inside each texture coordinate node, and make geometry `texCoord` fields MFNode (they are SFNode now). Next, define additional fields `SFInt32 xxxTextureCoordinateChannel` near each `SFNode xxxTexture` field. These fields would refer to the texture coordinate within the geometry `texCoord` with matching `channel`.
