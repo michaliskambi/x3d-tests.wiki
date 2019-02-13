@@ -1,24 +1,18 @@
-The changes described in this page are grouped in "waves". Each "wave" is something that should be applied completely on the specification, as only when the complete "wave" is applied the specification remains consistent, that is: new features and old features make sense 100%.
+*The changes described in this page are grouped in _"waves of changes"_*.
 
-I will try to keep this page concise and precise. A discussion of alternative ideas, and why the ideas below 
-were chosen, is on a separate page [[How to add PBR to X3D?]].
+- Each "wave" is something that should be applied completely on the specification, as only when the complete "wave" is applied the specification remains consistent, that is: new features and old features make sense 100% and everything connects with each other.
 
-Table Of Contens:
+- "Waves" may also serve as a guideline (as iterations) for implementations. It makes sense to implement 1st wave, test it, then implement 2nd wave, and so on. It's not the only possible approach (you can e.g. implement `PhysicalMaterial` earlier, and enhance Phong `Material` later), so it's just a guideline, not a rule :)
 
-* [1st wave: enhancements to materials](#1st-wave-enhancements-to-materials)
-  * [New abstact node X3DOneSidedMaterialNode](#new-abstact-node-x3donesidedmaterialnode)
-  * [Enhanced Material node](#enhanced-material-node)
-  * [New PhysicalMaterial node](#new-physicalmaterial-node)
-* [2nd wave: allow 2-sided materials to benefit from 1st wave enhancements](#2nd-wave-allow-2-sided-materials-to-benefit-from-1st-wave-enhancements)
-  * [New GenericTwoSidedMaterial](#new-generictwosidedmaterial)
-* [3rd wave: enhancements to lights](#3rd-wave-enhancements-to-lights)
+*Credits* go to everyone with whom _Michalis_ was speaking about PBR. In particular, _Andreas Plesch_ contributed to this a lot, many things below are Andreas' propositions or were born in the discussion between Michalis and Andreas on the _x3d-public mailing list_.
 
-# 1st wave: enhancements to materials
+I will try to keep this page concise and precise, to resemble the actual specification text. A more in-depth discussion of alternative ideas, and why the ideas below were chosen, is on a separate page [[How to add PBR to X3D?]].
 
-This enhances "Shape" component ( http://www.web3d.org/documents/specifications/19775-1/V3.3/Part01/components/shape.html ) with new material features. The enhancements bring:
+# 1st wave: enhancements to materials and texturing
+
+This enhances "Shape" component ( http://www.web3d.org/documents/specifications/19775-1/V3.3/Part01/components/shape.html ) and "Texturing" with new  features. The enhancements bring:
 
 - Normalmaps, as important feature for all material calculation in 20th century (for both PBR and Phong lighting models).
-- PBR (physical-based rendering) in a way that is constent to the existing Phong lighting model, and that allows to convert glTF materials to X3D in straightforward fashion.
 - Phong Material enhancements, that allows to vary all Phong material parameters (diffuse, specular, emissive...) across a surface. (This enhancements makes `CommonSurfaceShader` no longer useful, we effectively take some of [CommonSurfaceShader](https://castle-engine.io/x3d_implementation_texturing_extensions.php#section_ext_common_surface_shader) ideas and add them to the existing `Material`).
 - Keep backward-compatibility of course, so old models using existing nodes and materials will keep working as-is, using Phong lighting model. Authors can (but don't have to) gradually use new features, adding new textures to existing materials, and/or converting Phong `Material` to `PhysicalMaterial` (there is no automatic conversion possible, this has to be done by a human, as the results are inevitably different).
 
@@ -30,6 +24,41 @@ Descends from `X3DTextureNode`.
 
 Becomes an ancestor of all the nodes that currently descend from `X3DTextureNode`, *except* `MultiTexture`. So `MultiTexture` still descends directly from `X3DTextureNode`, not from `X3DSingleTextureNode`.
 
+## Enhancements to [X3DTextureCoordinateNode](http://www.web3d.org/documents/specifications/19775-1/V3.3/Part01/components/texturing.html#X3DTextureCoordinateNode) and [X3DTextureTransformNode](http://www.web3d.org/documents/specifications/19775-1/V3.3/Part01/components/texturing.html#X3DTextureTransformNode)
+
+We add a field `channel` to both abstract nodes:
+
+```
+X3DTextureCoordinateNode : X3DGeometricPropertyNode { 
+  # inherited from X3DNode
+  SFNode [in,out] metadata NULL [X3DMetadataObject]
+
+  # new features
+  SFInt32 [] channel 0 # Allowed values: anything >= 0
+}
+
+X3DTextureTransformNode : X3DAppearanceChildNode { 
+  # inherited from X3DNode
+  SFNode [in,out] metadata NULL [X3DMetadataObject]
+
+  # new features
+  SFNode [in,out] metadata NULL [X3DMetadataObject]
+}
+```
+
+The new `channel` field will be used to refer to this texture coordinate/transform node when providing texture maps inside a material. It is used by many `xxxTextureCoordinateChannel` fields presented further on this page.
+
+Each texture (diffuse, specular, normal, base...) may refer to a texture coordinate.
+
+Multiple textures may refer to the same texture coordinate.
+
+All the texture coordinate nodes present inside one geometry `texCoord` field should have a different `channel`. This requirement doesn't apply to `MultiTextureCoordinate` node or nodes within `MultiTextureCoordinate.texCoord`.
+
+Likewise, all the texture transform nodes present inside the `Appearance.textureTransform` field should have a different `channel`. This requirement doesn't apply to `MultiTextureTransform` node or nodes within `MultiTextureTransform.textureTransform`.
+
+*Implementation notes*: Specifying large numbers for `channel` field shall be allowed, and have no negative effect on performance. An X3D author may decide to use channel numbers 1, 2, 3 on one shape, and 100000010, 100000020, 100000030 on another shape. And X3D author may even decide to make *all* `channel` numbers across the entire X3D scene unique (although (s)he is not required to do so, we only require uniqueness within each geometry).
+
+A typical implementation will create a map (aka key-value map, aka dictionary) that maps "channel number -> texture coordinate node" in each geometry node. And a 2nd map that maps "channel number -> texture transform node" in each `Appearance`.
 
 ## New abstract node X3DOneSidedMaterialNode
 
@@ -42,7 +71,7 @@ X3DOneSidedMaterialNode : X3DMaterialNode {
 
   # new features
   SFNode [in,out] normalTexture NULL # Allowed: X3DSingleTextureNode
-  SFInt32 [in,out] normalTextureCoordinatesId 0
+  SFInt32 [in,out] normalTextureCoordinateChannel -1
 }
 ```
 
@@ -58,9 +87,15 @@ X3DOneSidedMaterialNode : X3DMaterialNode {
 
 Authors should provide `normalTexture` alpha channel as opaque (for max cross-browser compatibility), unless author wishes to use some browser-specific extension. That is, the texture file should either have no alpha channel, and have it filled with value = 1.0. Browsers shall either ignore this alpha channel, or use it for browser-specific enhancements.
 
-Some browsers may allow special enhancements here:
+The `normalTextureCoordinateChannel` specifies which texture coordinates are to be used by this texture. 
+* If >= 0, it must refer to an existing texture coordinate within the geometry `texCoord`, by matching it's `channel` field. Moreover, the texture coordinates may be transformed, if the `channel` field matches one of `Appearance.textureTransform` nodes. 
+* If it is -1, then a default texture coordinates (with no transformation) should be used to apply this texture. The "default texture coordinates" are described in at each geometry node, e.g. `IndexedFaceSet`, `Box`, `Sphere` all have a different algorithms for default texture coordinates.
+  
+  Note that some geometry nodes do not have `texCoord` field. Primitives (`Box`, `Sphere`) do not have it. They could not accept explicit coordinates (like `TextureCoordinate`, `TextureCoordinate3D`, `TextureCoordinate4D`) anyway, since the topology of the resulting mesh (representing sphere or box) is something internally defined by each X3D browser. But they could accept implicit coordinates (like `TextureCoordinateGenerator`, or CGE `ProjectedTextureCoordinate`). In the future we may think about introducing 
 
-- CGE allows to use `normalTexture` alpha for a height map, and adds `heightScale` (or something similar, TODO, for now it's `Appearance.heightMapScale`, see https://castle-engine.io/x3d_implementation_texturing_extensions.php#section_ext_bump_mapping ), to perform parallax bump mapping.
+*Possible room for implementation-specific extensions*: Some browsers may allow special enhancements here:
+
+- CGE allows to use `normalTexture` alpha for a height map, and will adds `SFFloat heightScale` (for now it's in `Appearance.heightMapScale`, see https://castle-engine.io/x3d_implementation_texturing_extensions.php#section_ext_bump_mapping ), to perform parallax bump mapping.
 
 - X3DOM can add here `displacementTexture` and friends (`displacementXxx`) to this abstract node, see https://castle-engine.io/x3d_implementation_texturing_extensions.php#section_ext_bump_mapping 
 
@@ -75,6 +110,8 @@ Material : X3DOneSidedMaterialNode {
   # Note that it descends from X3DOneSidedMaterialNode, so contains also new normalXxx fields
 
   # New fields
+  SFNode [in,out] ambientTexture NULL # Allowed: X3DSingleTextureNode
+  SFInt32 [in,out] ambientTextureCoordinatesId 0
   SFNode [in,out] diffuseTexture NULL # Allowed: X3DSingleTextureNode
   SFInt32 [in,out] diffuseTextureCoordinatesId 0
   SFNode [in,out] specularTexture NULL # Allowed: X3DSingleTextureNode
@@ -88,7 +125,7 @@ Material : X3DOneSidedMaterialNode {
 
 The RGB channels of `diffuseTexture`, `specularTexture` and `emissiveTexture` are multiplied by the corresponding `diffuseColor`, `specularColor`, `emissiveColor` before being used in the current lighting calculation. 
 
-The `shininessTexture` intensity is multiplied with the `shininess` factor of `Material` (once it's normalized to [0..1] range). Authors should either provide a grayscale texture file for `shininessTexture`, or RGB file with all 3 components (red, green, blue) equal
+The `shininessTexture` and `ambientTexture` are treated as intensity (grayscale) textures. Their intensity is multiplied with the (accordingly) `shininess` (once it's normalized to [0..1] range) or `ambientIntensity` factor of the `Material`. Authors should either provide a grayscale texture file for these textures, or an RGB texture with all 3 components (red, green, blue) equal.
 
 * Note that the `Material` node still follows the existing Phong lighting calculation as specified in X3D. The above parameters just allow to provide these values in more detailed fashion, e.g. this way the material may be partially shiny, partially matte.
 
@@ -98,11 +135,57 @@ The alpha channel of a `diffuseTexture` is multiplied by the _Material alpha_, w
 
 * This is consistent with glTF that says it's `baseColorTexture` alpha is just used for the final alpha used for rendering. `PhysicalMaterial.baseTexture` will be consistent with `Material.diffuseTexture` in this regard.
 
-The alpha channel of the other textures (`specularTexture`, `emissiveTexture`, `shininessTexture`): 
+The alpha channel of the other textures (`ambientTexture`, `specularTexture`, `emissiveTexture`, `shininessTexture`): 
 
 * This follows the same pattern as `normalTexture` alpha documented above.
 
 * Authors should provide alpha as opaque (for max cross-browser compatibility), unless author wishes to use some browser-specific extension. That is, the texture file should either have no alpha channel, and have it filled with value = 1.0. Browsers shall either ignore this alpha channel, or use it for browser-specific enhancements.
+
+## Clarify what happens with Apperance.texture and MultiTextureXxx nodes
+
+New models, whenever possible, are advised to provide textures only using the existing texture "slots" inside the material (models using custom shaders may also continue to provide textures to shaders, as SFNode/MFNode fields inside shader nodes -- no change here). But we are aware that new approach doesn't cover 100% of existing use-cases (this is especially true in case you used `MultiTexture`), so you are not forced to do so.
+
+A. If a texture is specified inside the `Apperance.texture`, but `Apperance.material` is `Material`, and the existing `Material.diffuseTexture` is not NULL, then `Apperance.texture` is ignored.
+
+B. If a texture is specified inside the `Apperance.texture`, but `Apperance.material` is `PhysicalMaterial`, and the existing `PhysicalMaterial.baseTexture` is not NULL, then `Apperance.texture` is ignored again.
+
+C. If a texture is specified inside the `Apperance.texture`, it shall provide:
+
+1. the same function as `Material.diffuseTexture` (if the `Apperance.material` is `Material`, and the existing `Material.diffuseTexture` is NULL),
+2. or `PhysicalMaterial.baseTexture` (if the `Apperance.material` is `PhysicalMaterial`, coming in 2nd wave, and the existing `PhysicalMaterial.baseTexture` is NULL),
+3. or be applied on an unlit material (if the `Apperance.material` is NULL).
+
+Note AD 1 - Using the texture for "diffuse" follows the "Lighting" equations in X3D 3, so backward-compatibility is preserved.
+
+Note AD 3 - The "unlit material" behaves exactly the same as `Appearance.material` = NULL case in the current specification. It can be equivalently expressed as a `Material` node that is "pure emissive".
+
+```
+Material {
+  ambientIntensity 0
+  diffuseColor 0 0 0
+  specularColor 0 0 0
+  emissiveColor 1 1 1
+  # the rest of the fields are equal to their default values
+}
+```
+
+*Future note*: We may think about explicit `UnlitMaterial` node. glTF has it as an extension: https://github.com/KhronosGroup/glTF/tree/master/extensions/2.0/Khronos/KHR_materials_unlit . 
+
+*Implementation notes:* CGE right now auto-detects when a regular `Material` is "pure emissive" (has zero ambientIntensity, diffuse, specular) to optimize materials that satisfy these conditions, and in some cases (e.g. unlit 2D games) this makes a huge difference in efficiency.
+
+In this case, the values of `Material.diffuseTextureCoordinateChannel` or `PhysicalMaterial.baseTextureCoordinateChannel` are ignored, and treated like 0. This allows full backward-compatibility.
+
+*Note that the above text also "works" when the Appearance.texture is MultiTexture.* 
+
+* In this case geometry `texCoord` will probably be a single node, `MultiTextureCoordinate`, and `Appearance.textureTransform` will probably be a single node (or nothing), `MultiTextureTransform`. 
+
+* The result of multi-texture mixing (multiplying, adding, and more) shall be calculated and used for a "diffuse" factor in the lighting equations.
+
+# 2nd wave: Add physical-based rendering (PBR) material
+
+This adds a new feature (to "Shape" component):
+
+- PBR (physical-based rendering) in a way that is constent to the existing Phong lighting model, and that allows to convert glTF materials to X3D in straightforward fashion.
 
 ## New PhysicalMaterial node
 
@@ -123,7 +206,7 @@ The `PhysicalMaterial` configures the parameters to calculate lighting using phy
 
 `baseTexture` RGB channel is multiplied with the `baseColor`, and `baseTexture` alpha channel is multiplied with the opacity (`1.0 - transparency`). This is consistent with behaviour `diffuseColor`, `diffuseTexture` and `transparency` on `Material`.
 
-# 2nd wave: allow 2-sided materials to benefit from 1st wave enhancements
+# 3rd wave: allow 2-sided materials to benefit from previous waves enhancements
 
 ## New GenericTwoSidedMaterial
 
@@ -148,7 +231,7 @@ In other words, both `front` and `back` should point to a material node of the s
 
 A `GenericTwoSidedMaterial` with both `front` and `back` equal `NULL` behaves exactly like a `NULL` value provided to `Appearance.material`. In other words, shape is unlit.
 
-# 3rd wave: enhancements to lights
+# 4th wave: environment lights
 
 This adds a new light source type (extending the "Lighting" component http://www.web3d.org/documents/specifications/19775-1/V3.3/Part01/components/lighting.html#DirectionalLight ), that uses a cubemap to define environment light (using `X3DEnvironmentTextureNode` defined by the "Cube map environmental texturing" component).
 
