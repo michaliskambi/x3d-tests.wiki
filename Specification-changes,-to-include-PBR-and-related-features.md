@@ -155,8 +155,8 @@ B. If a texture is specified inside the `Apperance.texture`, but `Apperance.mate
 
 C. If a texture is specified inside the `Apperance.texture`, it shall provide:
 
-1. the same function as `Material.diffuseTexture` (if the `Apperance.material` is `Material`, and the existing `Material.diffuseTexture` is NULL),
-2. or `PhysicalMaterial.baseTexture` (if the `Apperance.material` is `PhysicalMaterial`, coming in 2nd wave, and the existing `PhysicalMaterial.baseTexture` is NULL),
+1. the same function as `Material.diffuseTexture` (if the `Apperance.material` is `Material`),
+2. or `PhysicalMaterial.baseTexture` (if the `Apperance.material` is `PhysicalMaterial`, coming in 2nd wave),
 3. or be applied on an unlit material (if the `Apperance.material` is NULL).
 
 Note AD 1 - Using the texture for "diffuse" follows the "Lighting" equations in X3D 3, so backward-compatibility is preserved.
