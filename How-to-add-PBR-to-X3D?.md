@@ -7,6 +7,9 @@ Table of Contents:
 * [What to do with the existing Appearance.texture field?](#what-to-do-with-the-existing-appearancetexture-field)
 * [Where to specify normalmaps?](#where-to-specify-normalmaps)
 * [How does this relate to the existing X3D multi-texturing nodes?](#how-does-this-relate-to-the-existing-x3d-multi-texturing-nodes)
+* [Not all geometry nodes have a texCoord field, is this a problem?](#not-all-geometry-nodes-have-a-texcoord-field-is-this-a-problem)
+* [Textures in materials require access to (possibly) multiple texture coordinates on a mesh. Do we use MultiTextureCoordinate for it, or something else?](#textures-in-materials-require-access-to-possibly-multiple-texture-coordinates-on-a-mesh-do-we-use-multitexturecoordinate-for-it-or-something-else)
+
 
 # Introduction
 
