@@ -8,6 +8,20 @@
 
 I will try to keep this page concise and precise, to resemble the actual specification text. A more in-depth discussion of alternative ideas, and why the ideas below were chosen, is on a separate page [[How to add PBR to X3D?]].
 
+Table of Contents:
+
+* [1st wave: enhancements to materials and texturing](#1st-wave-enhancements-to-materials-and-texturing)
+  * [New abstract node X3DSingleTextureNode](#new-abstract-node-x3dsingletexturenode)
+  * [Adding "channel" to X3DTextureCoordinateNode and X3DTextureTransformNode](#adding-channel-to-x3dtexturecoordinatenode-and-x3dtexturetransformnode)
+  * [New abstract node X3DOneSidedMaterialNode](#new-abstract-node-x3donesidedmaterialnode)
+  * [Enhanced Material node](#enhanced-material-node)
+  * [Clarify what happens with Apperance.texture and MultiTextureXxx nodes](#clarify-what-happens-with-apperancetexture-and-multitexturexxx-nodes)
+* [2nd wave: Add physical-based rendering (PBR) material](#2nd-wave-add-physical-based-rendering-pbr-material)
+  * [New PhysicalMaterial node](#new-physicalmaterial-node)
+* [3rd wave: allow 2-sided materials to benefit from previous waves enhancements](#3rd-wave-allow-2-sided-materials-to-benefit-from-previous-waves-enhancements)
+  * [New GenericTwoSidedMaterial](#new-generictwosidedmaterial)
+* [4th wave: environment lights](#4th-wave-environment-lights)
+
 # 1st wave: enhancements to materials and texturing
 
 This enhances "Shape" component ( http://www.web3d.org/documents/specifications/19775-1/V3.3/Part01/components/shape.html ) and "Texturing" with new  features. The enhancements bring:
