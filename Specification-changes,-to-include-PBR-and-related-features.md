@@ -42,7 +42,7 @@ X3DTextureTransformNode : X3DAppearanceChildNode {
   SFNode [in,out] metadata NULL [X3DMetadataObject]
 
   # new features
-  SFNode [in,out] metadata NULL [X3DMetadataObject]
+  SFInt32 [] channel 0 # Allowed values: anything >= 0
 }
 ```
 
