@@ -107,7 +107,7 @@ X3DOneSidedMaterialNode : X3DMaterialNode {
 
 * Note (this may help clarify some doubts about the above statements): A correct normalmap texture is typically blueish, since most of the normals on a more-or-less smooth surface revolve around (0,0,1), thus the texture colors revolve around (0.5,0.5,1).
 
-* Note that the per-vertex or per-face normal vectors (as provided in the `Normal` node) do not matter, when a normalmap is provided. (TODO: I'm 75% sure of it, but double-recheck it in currrent CGE implementation, that matches also Blender behaviour, and recheck what glTF spec says about it.)
+* Note that the per-vertex or per-face normal vectors (as provided in the `Normal` node) do not matter, when a normalmap is provided. (TODO: I'm 75% sure of it, but triple-check this sentence looking at my and other implementations, and what Blender normalmap baking expects, and recheck what glTF spec says about it.)
 
 Authors should provide `normalTexture` alpha channel as opaque (for max cross-browser compatibility), unless author wishes to use some browser-specific extension. That is, the texture file should either have no alpha channel, and have it filled with value = 1.0. Browsers shall either ignore this alpha channel, or use it for browser-specific enhancements.
 
