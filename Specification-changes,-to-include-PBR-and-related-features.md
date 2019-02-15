@@ -107,7 +107,9 @@ X3DOneSidedMaterialNode : X3DMaterialNode {
 
 * Note (this may help clarify some doubts about the above statements): A correct normalmap texture is typically blueish, since most of the normals on a more-or-less smooth surface revolve around (0,0,1), thus the texture colors revolve around (0.5,0.5,1).
 
-* Note that the per-vertex or per-face normal vectors (as provided in the `Normal` node) do not matter, when a normalmap is provided. (TODO: I'm 75% sure of it, but triple-check this sentence looking at my and other implementations, and what Blender normalmap baking expects, and recheck what glTF spec says about it.)
+* Note that the per-vertex or per-face normal vectors (as provided in the `Normal` node) still matter, even when normalmap is used. The normalmap is expressed in "tangent space", in which the (0,0,1) vector is equivalent to the normal vector provided per-face or per-vertex. 
+
+- In the future we may add to the standard a way to provide explicit "tangent" vector. Then implementation has both "tangent" and "normal" vector explicitly given, and can calculate "bitangent" vector by a cross-product. The "tangent", "bitangent" and "normal" vectors together define the 3 axes on the "tangent space". Right now, the implementation should simply calculate tangent vectors using a standard algorithm (various tools advise or follow the "MikkTSpace algorithm", see glTF: https://github.com/KhronosGroup/glTF/tree/master/specification/2.0 , Blender: https://archive.blender.org/wiki/index.php/Dev:Shading/Tangent_Space_Normal_Maps/ ).
 
 Authors should provide `normalTexture` alpha channel as opaque (for max cross-browser compatibility), unless author wishes to use some browser-specific extension. That is, the texture file should either have no alpha channel, and have it filled with value = 1.0. Browsers shall either ignore this alpha channel, or use it for browser-specific enhancements.
 
