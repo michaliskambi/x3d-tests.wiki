@@ -17,7 +17,7 @@ Table of Contents:
   * [Adding "channel" to X3DTextureCoordinateNode and X3DTextureTransformNode](#adding-channel-to-x3dtexturecoordinatenode-and-x3dtexturetransformnode)
   * [New abstract node X3DOneSidedMaterialNode](#new-abstract-node-x3donesidedmaterialnode)
   * [Enhanced Material node](#enhanced-material-node)
-  * [Clarify what happens with Apperance.texture and MultiTextureXxx nodes](#clarify-what-happens-with-apperancetexture-and-multitexturexxx-nodes)
+  * [Clarify what happens with Appearance.texture and MultiTextureXxx nodes](#clarify-what-happens-with-apperancetexture-and-multitexturexxx-nodes)
 * [2nd wave: Add physical-based rendering (PBR) material](#2nd-wave-add-physical-based-rendering-pbr-material)
   * [New PhysicalMaterial node](#new-physicalmaterial-node)
 * [3rd wave: allow 2-sided materials to benefit from previous waves enhancements](#3rd-wave-allow-2-sided-materials-to-benefit-from-previous-waves-enhancements)
@@ -161,19 +161,19 @@ The alpha channel of the other textures (`ambientTexture`, `specularTexture`, `e
 
 * Authors should provide alpha as opaque (for max cross-browser compatibility), unless author wishes to use some browser-specific extension. That is, the texture file should either have no alpha channel, and have it filled with value = 1.0. Browsers shall either ignore this alpha channel, or use it for browser-specific enhancements.
 
-## Clarify what happens with Apperance.texture and MultiTextureXxx nodes
+## Clarify what happens with Appearance.texture and MultiTextureXxx nodes
 
 New models, whenever possible, are advised to provide textures only using the existing texture "slots" inside the material (models using custom shaders may also continue to provide textures to shaders, as SFNode/MFNode fields inside shader nodes -- no change here). But we are aware that new approach doesn't cover 100% of existing use-cases (this is especially true in case you used `MultiTexture`), so you are not forced to do so.
 
-A. If a texture is specified inside the `Apperance.texture`, but `Apperance.material` is `Material`, and the existing `Material.diffuseTexture` is not NULL, then `Apperance.texture` is ignored.
+A. If a texture is specified inside the `Appearance.texture`, but `Appearance.material` is `Material`, and the existing `Material.diffuseTexture` is not NULL, then `Appearance.texture` is ignored.
 
-B. If a texture is specified inside the `Apperance.texture`, but `Apperance.material` is `PhysicalMaterial`, and the existing `PhysicalMaterial.baseTexture` is not NULL, then `Apperance.texture` is ignored again.
+B. If a texture is specified inside the `Appearance.texture`, but `Appearance.material` is `PhysicalMaterial`, and the existing `PhysicalMaterial.baseTexture` is not NULL, then `Appearance.texture` is ignored again.
 
-C. If a texture is specified inside the `Apperance.texture`, it shall provide:
+C. If a texture is specified inside the `Appearance.texture`, it shall provide:
 
-1. the same function as `Material.diffuseTexture` (if the `Apperance.material` is `Material`),
-2. or `PhysicalMaterial.baseTexture` (if the `Apperance.material` is `PhysicalMaterial`, coming in 2nd wave),
-3. or be applied on an unlit material (if the `Apperance.material` is NULL).
+1. the same function as `Material.diffuseTexture` (if the `Appearance.material` is `Material`),
+2. or `PhysicalMaterial.baseTexture` (if the `Appearance.material` is `PhysicalMaterial`, coming in 2nd wave),
+3. or be applied on an unlit material (if the `Appearance.material` is NULL).
 
 Note AD 1 - Using the texture for "diffuse" follows the "Lighting" equations in X3D 3, so backward-compatibility is preserved.
 
