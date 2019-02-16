@@ -205,3 +205,7 @@ Reasoning and arguments after each idea (A vs B):
     In the 2nd case, there may be a need to convert from a `TextureCoordinate` -> `MultiTextureCoordinate` with a single node. (CGE does it in 2 places in code already.)
 
     This would be more complicated if by default `diffuseTextureCoordinateIndex` was 0 (then sometimes you would need to add `TextureCoordinateGenerator [ "BOUNDS" ]` following CGE extension https://castle-engine.io/x3d_implementation_texturing_extensions.php#section_ext_tex_coord_bounds ). But actually by default `diffuseTextureCoordinateIndex` can be `-1`, and this problem doesn't exist.
+
+- What about the backward compatibility, in particular the "hard case" when `Appearance.texture` contains `MultiTexture` and `texCoord` contains `MultiTextureCoordinate`? Both approaches make sense.
+
+- What about future mapping from glTF `BufferGeometry`? Both approaches make sense. Inside `BufferGeometry`, we can have `bufferType="TEXCOORD_<number>"` or `bufferType="TEXCOORD" texCoordChannel/Id="<number>"`. Whether `<number>` is an index to MultiTextureCoordinate or channel id -- both approaches make sense.
