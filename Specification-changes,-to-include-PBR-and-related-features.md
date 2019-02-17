@@ -164,6 +164,10 @@ The `shininessTexture` and `ambientTexture` are treated as intensity (grayscale)
 
 * Note that the `Material` node still follows the existing Phong lighting calculation as specified in X3D. The above parameters just allow to provide these values in more detailed fashion, e.g. this way the material may be partially shiny, partially matte.
 
+* Note that the `ambientIntensity` is multiplied with `diffuseColor`, according to the existing X3D 3 spec. After our modifications, both of them can be affected by textures. This means that the final equation for `ambient` term in lighting model is `vec3(ambientIntensity) * ambientTexture.rgb * diffuseColor * diffuseTexture.rgb`. 
+
+    An obvious optimization in the shader implementation is it calculate `diffuse = diffuseColor * diffuseTexture.rgb` once, before the rest of the lighting equation, then calculate `ambient = ambientIntensity * ambientTexture.rgb * diffuse`.
+
 The alpha channel of a `diffuseTexture` is multiplied by the _Material alpha_, where _alpha_ is just another   term for "opacity" and equals `1.0 - transparency`. 
 
 * Note: The `diffuseTexture` is actually `diffuseAlphaTexture`, CommonSurfaceShader even has a name `multiDiffuseAlphaTexture` for it. But calling it as such seems to be more confusing than helpful. 
