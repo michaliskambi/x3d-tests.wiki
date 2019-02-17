@@ -223,7 +223,7 @@ This adds a new feature (to "Shape" component):
 
 ```
 PhysicalMaterial : X3DOneSidedMaterialNode {
-  # Note that it descends from X3DOneSidedMaterialNode, so contains also new normalXxx fields
+  # Note that it descends from X3DOneSidedMaterialNode, so contains also normalXxx and emissiveXxx
 
   # New fields
   SFFloat [in,out] transparency 0 # Allowed range:  [0,1]
@@ -236,9 +236,6 @@ PhysicalMaterial : X3DOneSidedMaterialNode {
   SFFloat [in,out] roughnessFactor 1 # Allowed range: [0,1]
   SFNode [in,out] metallicRoughnessTexture NULL # Allowed: X3DSingleTextureNode
   SFInt32 [in,out] metallicRoughnessTextureCoordinateChannel -1
-
-
-  # TODO: And so on, for the rest of glTF PBR material fields.
 }
 ```
 
