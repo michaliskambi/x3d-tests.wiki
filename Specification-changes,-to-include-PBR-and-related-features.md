@@ -96,6 +96,10 @@ X3DOneSidedMaterialNode : X3DMaterialNode {
   # new features
   SFNode [in,out] normalTexture NULL # Allowed: X3DSingleTextureNode
   SFInt32 [in,out] normalTextureCoordinateChannel -1
+
+  SFColor [in,out] emissiveColor  0 0 0 [0, 1] # this field is moved from Material to this node
+  SFNode [in,out] emissiveTexture NULL # Allowed: X3DSingleTextureNode
+  SFInt32 [in,out] emissiveTextureCoordinateChannel -1 
 }
 ```
 
@@ -123,6 +127,14 @@ The `normalTextureCoordinateChannel` specifies which texture coordinates are to 
 
 - Generally, stuff that isn't related to lighting model (Phong or PBR) goes here.
 
+The `emissiveTexture` RGB channel is multiplied with the `emissiveColor` to yield the `emissive` parameter. It's exact interpretation of the `emissive` parameter depends on the lighting model (see below for interpretation in case of `PhysicalMaterial`, and see the existing "Lighting" component for interpretation in case of Phong `Material`). If the `emissiveTexture` is NULL, then `emissive` parameter is just equal to `emissiveColor`.
+
+Note: `emissiveColor` and `emissiveTexture` defined this way are 
+1. backward-compatible with existing X3D 3, that has `emissiveColor` (default zero) in `Material`
+2. trivially compatible with glTF 2.0, that has `emissiveFactor` (default zero) and `emissiveTexture`.
+
+TODO: summing up this node with `PhysicalMaterial`, we miss one property of glTF material: `occlusionTexture`.
+
 ## Enhanced Material node
 
 ```
@@ -133,15 +145,13 @@ Material : X3DOneSidedMaterialNode {
 
   # New fields
   SFNode [in,out] ambientTexture NULL # Allowed: X3DSingleTextureNode
-  SFInt32 [in,out] ambientTextureCoordinateChannel 0
+  SFInt32 [in,out] ambientTextureCoordinateChannel -1
   SFNode [in,out] diffuseTexture NULL # Allowed: X3DSingleTextureNode
-  SFInt32 [in,out] diffuseTextureCoordinateChannel 0
+  SFInt32 [in,out] diffuseTextureCoordinateChannel -1
   SFNode [in,out] specularTexture NULL # Allowed: X3DSingleTextureNode
-  SFInt32 [in,out] specularTextureCoordinateChannel 0
-  SFNode [in,out] emissiveTexture NULL # Allowed: X3DSingleTextureNode
-  SFInt32 [in,out] emissiveTextureCoordinateChannel 0
+  SFInt32 [in,out] specularTextureCoordinateChannel -1
   SFNode [in,out] shininessTexture NULL # Allowed: X3DSingleTextureNode
-  SFInt32 [in,out] shininessTextureCoordinateChannel 0
+  SFInt32 [in,out] shininessTextureCoordinateChannel -1
 }
 ```
 
@@ -216,17 +226,65 @@ PhysicalMaterial : X3DOneSidedMaterialNode {
   # Note that it descends from X3DOneSidedMaterialNode, so contains also new normalXxx fields
 
   # New fields
-  SFColor [in,out] baseColor 1 1 1 # Allowed range: [0,1]
   SFFloat [in,out] transparency 0 # Allowed range:  [0,1]
+
+  SFColor [in,out] baseColor 1 1 1 # Allowed range: [0,1]
   SFNode [in,out] baseTexture NULL # Allowed: X3DSingleTextureNode
   SFInt32 [in,out] baseTextureCoordinateChannel -1
+
+  SFFloat [in,out] metallicFactor 1 # Allowed range: [0,1]
+  SFFloat [in,out] roughnessFactor 1 # Allowed range: [0,1]
+  SFNode [in,out] metallicRoughnessTexture NULL # Allowed: X3DSingleTextureNode
+  SFInt32 [in,out] metallicRoughnessTextureCoordinateChannel -1
+
+
   # TODO: And so on, for the rest of glTF PBR material fields.
 }
 ```
 
-The `PhysicalMaterial` configures the parameters to calculate lighting using physical-based equations. The exact equations follow current glTF 2.0 specification.
+The `PhysicalMaterial` configures the parameters to calculate lighting using physical-based equations. It can be used in the same place as `Material`: inside `Appearance.material`.
 
-`baseTexture` RGB channel is multiplied with the `baseColor`, and `baseTexture` alpha channel is multiplied with the opacity (`1.0 - transparency`). This is consistent with behaviour `diffuseColor`, `diffuseTexture` and `transparency` on `Material`.
+For the purpose of the following specification, we define:
+
+* `base` (RGB color) to be a multiplication of `baseTexture` RGB channel with the `baseColor`.
+. `metallic` to be a multiplication of `metallicFactor` with the _Blue_ texture channel of `metallicRoughnessTexture`.
+. `roughness` to be a multiplication of `roughnessFactor` with the _Green_ texture channel of `metallicRoughnessTexture`.
+
+If the `baseTexture` is NULL, then `base` is just equal to `baseColor`. If the `metallicRoughnessTexture` is NULL, then `metallic` and `roughness` are just equal to `metallicFactor` and `roughnessFactor`.
+
+The _Red_ and _Alpha_ channels of the `metallicRoughnessTexture` are ignored.
+
+The final alpha, used for blending or alpha-test, is calculated as `baseTexture` alpha channel multiplied with the opacity (`1.0 - transparency`). This is consistent with the behaviour `diffuseColor`, `diffuseTexture` and `transparency` on Phong `Material`.
+
+The material parameters define inputs for [BRDF](https://en.wikipedia.org/wiki/Bidirectional_reflectance_distribution_function).
+
+TODO: The following is for now just directly copied from the glTF specification:
+
+> The metallic-roughness material model is defined by the following properties:
+>
+>    baseColor - The base color of the material
+>    metallic - The metalness of the material
+>    roughness - The roughness of the material
+>
+> The base color has two different interpretations depending on the value of metalness. When the material is a metal, the base color is the specific measured reflectance value at normal incidence (F0). For a non-metal the base color represents the reflected diffuse color of the material. In this model it is not possible to specify a F0 value for non-metals, and a linear value of 4% (0.04) is used.
+>
+> The following equations show how to calculate bidirectional reflectance distribution function (BRDF) inputs (cdiff, F0, α) from the metallic-roughness material properties. In addition to the material properties, if a primitive specifies a vertex color using the attribute semantic property COLOR_0, then this value acts as an additional linear multiplier to baseColor.
+>
+> const dielectricSpecular = rgb(0.04, 0.04, 0.04)
+> const black = rgb(0, 0, 0)
+> cdiff = lerp(baseColor.rgb * (1 - dielectricSpecular.r), black, metallic)
+> F0 = lerp(dieletricSpecular, baseColor.rgb, metallic)
+> α = roughness ^ 2
+
+TODO: Define exact equations for lighting using the above terms. The equations for lighting (I see that they are non-normative in glTF) are in https://github.com/KhronosGroup/glTF/tree/master/specification/2.0#appendix-b-brdf-implementation .
+
+Note: this node, deliberately, uses the same terms with the same interpretation as [glTF 2.0 material](https://github.com/KhronosGroup/glTF/tree/master/specification/2.0#metallic-roughness-material). Converting glTF 2.0 material with model "pbrMetallicRoughness" to the X3D node `PhysicalMaterial` is a straightforward copy of the relevant fields.
+
+Implementation notes: See X3DOM implementation, the shader (GLSL) code in
+* https://github.com/x3dom/x3dom/blob/webVR/src/shader/ShaderPBRMaterial.js (but this one just calculates diffuse from `baseColor`)
+* Search https://github.com/x3dom/x3dom/blob/webVR/src/shader/ShaderDynamic.js for `properties.PBR_MATERIAL`, this applies metallic, roughness.
+
+TODO: Check how X3DOM matches the glTF-suggested lighting equations to calculate BRDF ( https://github.com/KhronosGroup/glTF/tree/master/specification/2.0#appendix-b-brdf-implementation ).
 
 # 3rd wave: allow 2-sided materials to benefit from previous waves enhancements
 
@@ -262,6 +320,8 @@ EnvironmentLight : X3DChildNode {
 
   # New fields
   SFNode [in,out] image # Allowed values: X3DEnvironmentTextureNode
+
+  # TODO: the rest
 }
 ```
 
