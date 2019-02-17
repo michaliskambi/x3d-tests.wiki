@@ -270,9 +270,13 @@ TODO: The following is for now just directly copied from the glTF specification:
 > The following equations show how to calculate bidirectional reflectance distribution function (BRDF) inputs (cdiff, F0, α) from the metallic-roughness material properties. In addition to the material properties, if a primitive specifies a vertex color using the attribute semantic property COLOR_0, then this value acts as an additional linear multiplier to baseColor.
 >
 > const dielectricSpecular = rgb(0.04, 0.04, 0.04)
+>
 > const black = rgb(0, 0, 0)
+>
 > cdiff = lerp(baseColor.rgb * (1 - dielectricSpecular.r), black, metallic)
+>
 > F0 = lerp(dieletricSpecular, baseColor.rgb, metallic)
+>
 > α = roughness ^ 2
 
 TODO: Define exact equations for lighting using the above terms. The equations for lighting (I see that they are non-normative in glTF) are in https://github.com/KhronosGroup/glTF/tree/master/specification/2.0#appendix-b-brdf-implementation .
