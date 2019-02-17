@@ -141,7 +141,8 @@ TODO: summing up this node with `PhysicalMaterial`, we miss one property of glTF
 Material : X3DOneSidedMaterialNode {
   # See current X3D specification for existing Material fields
 
-  # Note that it descends from X3DOneSidedMaterialNode, so contains also new normalXxx fields
+  # Note that it descends from X3DOneSidedMaterialNode,
+  # so contains also new normalXxx and emissiveXx fields
 
   # New fields
   SFNode [in,out] ambientTexture NULL # Allowed: X3DSingleTextureNode
@@ -223,7 +224,8 @@ This adds a new feature (to "Shape" component):
 
 ```
 PhysicalMaterial : X3DOneSidedMaterialNode {
-  # Note that it descends from X3DOneSidedMaterialNode, so contains also normalXxx and emissiveXxx
+  # Note that it descends from X3DOneSidedMaterialNode,
+  # so contains also new normalXxx and emissiveXx fields
 
   # New fields
   SFFloat [in,out] transparency 0 # Allowed range:  [0,1]
