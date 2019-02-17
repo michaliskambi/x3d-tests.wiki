@@ -246,8 +246,8 @@ The `PhysicalMaterial` configures the parameters to calculate lighting using phy
 For the purpose of the following specification, we define:
 
 * `base` (RGB color) to be a multiplication of `baseTexture` RGB channel with the `baseColor`.
-. `metallic` to be a multiplication of `metallicFactor` with the _Blue_ texture channel of `metallicRoughnessTexture`.
-. `roughness` to be a multiplication of `roughnessFactor` with the _Green_ texture channel of `metallicRoughnessTexture`.
+* `metallic` to be a multiplication of `metallicFactor` with the _Blue_ texture channel of `metallicRoughnessTexture`.
+* `roughness` to be a multiplication of `roughnessFactor` with the _Green_ texture channel of `metallicRoughnessTexture`.
 
 If the `baseTexture` is NULL, then `base` is just equal to `baseColor`. If the `metallicRoughnessTexture` is NULL, then `metallic` and `roughness` are just equal to `metallicFactor` and `roughnessFactor`.
 
@@ -261,9 +261,9 @@ TODO: The following is for now just directly copied from the glTF specification:
 
 > The metallic-roughness material model is defined by the following properties:
 >
->    baseColor - The base color of the material
->    metallic - The metalness of the material
->    roughness - The roughness of the material
+> * baseColor - The base color of the material
+> * metallic - The metalness of the material
+> * roughness - The roughness of the material
 >
 > The base color has two different interpretations depending on the value of metalness. When the material is a metal, the base color is the specific measured reflectance value at normal incidence (F0). For a non-metal the base color represents the reflected diffuse color of the material. In this model it is not possible to specify a F0 value for non-metals, and a linear value of 4% (0.04) is used.
 >
