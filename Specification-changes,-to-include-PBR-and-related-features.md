@@ -86,7 +86,7 @@ The precise description how it works:
 
 ## New abstract node X3DOneSidedMaterialNode
 
-This node defines common properties useful for a material calculation, but independent of the lighting model (Phong or physical). Right now, this means: normal maps.
+This node defines common properties useful for a material calculation, but independent of the lighting model (Phong or physical).
 
 ```
 X3DOneSidedMaterialNode : X3DMaterialNode {
