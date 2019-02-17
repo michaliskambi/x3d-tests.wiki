@@ -253,7 +253,7 @@ If the `baseTexture` is NULL, then `base` is just equal to `baseColor`. If the `
 
 The _Red_ and _Alpha_ channels of the `metallicRoughnessTexture` are ignored.
 
-The final alpha, used for blending or alpha-test, is calculated as `baseTexture` alpha channel multiplied with the opacity (`1.0 - transparency`). This is consistent with the behaviour `diffuseColor`, `diffuseTexture` and `transparency` on Phong `Material`.
+The final alpha, used for blending or alpha-test, is calculated as `baseTexture` alpha channel multiplied with the opacity (`1.0 - transparency`). This is consistent with the behaviour of `diffuseColor`, `diffuseTexture` and `transparency` on Phong `Material`.
 
 The material parameters define inputs for [BRDF](https://en.wikipedia.org/wiki/Bidirectional_reflectance_distribution_function).
 
