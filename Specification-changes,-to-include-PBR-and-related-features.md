@@ -133,7 +133,9 @@ Note: `emissiveColor` and `emissiveTexture` defined this way are
 1. backward-compatible with existing X3D 3, that has `emissiveColor` (default zero) in `Material`
 2. trivially compatible with glTF 2.0, that has `emissiveFactor` (default zero) and `emissiveTexture`.
 
-TODO: summing up this node with `PhysicalMaterial`, we miss one property of glTF material: `occlusionTexture`.
+TODO: Summing up this node with `PhysicalMaterial`, we miss one property of glTF material: `occlusionTexture`.
+
+TODO: Should we move `transparency` to this node too? Currently `Material` and `PhysicalMaterial` both define `transparency` in the same way. Is there a future use-case for materials without a `transparency` field? If not, just move `transparency` here.
 
 ## Enhanced Material node
 
