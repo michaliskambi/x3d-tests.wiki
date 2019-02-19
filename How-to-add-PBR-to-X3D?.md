@@ -209,3 +209,17 @@ Reasoning and arguments after each idea (A vs B):
 - What about the backward compatibility, in particular the "hard case" when `Appearance.texture` contains `MultiTexture` and `texCoord` contains `MultiTextureCoordinate`? Both approaches make sense.
 
 - What about future mapping from glTF `BufferGeometry`? Both approaches make sense. Inside `BufferGeometry`, we can have `bufferType="TEXCOORD_<number>"` or `bufferType="TEXCOORD" texCoordChannel/Id="<number>"`. Whether `<number>` is an index to MultiTextureCoordinate or channel id -- both approaches make sense.
+
+- Changing `texCoord` from `SFNode` to `MFNode` "negatively affects" backward compatibility. I don't say "breaks backward compatibility", because most typical things (in both X3D classic and XML encoding) will still parse OK. But e.g.
+
+    ```
+    IndexedFaceSet { 
+      texCoord NULL
+    }
+    ```
+
+    was previously allowed, now it's not.
+
+    ROUTE from `IndexedFaceSet.texCoord` to some other SFNode will be broken. (texCoord is [in,out] in IndexedFaceSet).
+
+    PROTO that declared `SFNode` field and used it for `texCoord` will no longer work.
