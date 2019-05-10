@@ -230,6 +230,8 @@ Reasoning and arguments after each idea (A vs B):
 
     You cannot share MFNode list with DEF/USE (for this, one needs to wrap it in a node, like MultiTextureCoordinate node which is a trivial wrapper over MFNode with tex coords).
 
+    So if we change texCoord to `MFNode`, it is harder to easily reuse a whole set of texture coordinates. E.g. when two geometry nodes want to share the same texture coordinates (which isn't a typical case, but it makes sense when they have equal topology, or when they only use `TextureCoordinateGenerator`).
+
     **This is important argument in favor of A.**
 
 - Adding a `channel` makes things a little complicated in case someone used MultiTextureXxx nodes. You then have MFNode, than can contain as 1st node MultiTextureCoordinated, as 2nd node TextureCoordinate etc., like this:
