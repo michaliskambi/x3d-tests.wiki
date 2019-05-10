@@ -14,7 +14,7 @@ Table of Contents:
 
 * [1st wave: enhancements to materials and texturing](#1st-wave-enhancements-to-materials-and-texturing)
   * [New abstract node X3DSingleTextureNode](#new-abstract-node-x3dsingletexturenode)
-  * [Adding "channel" to X3DTextureCoordinateNode and X3DTextureTransformNode](#adding-channel-to-x3dtexturecoordinatenode-and-x3dtexturetransformnode)
+  * [(RESIGNED, WORK IN PROGRESS) Adding "channel" to X3DTextureCoordinateNode and X3DTextureTransformNode](#adding-channel-to-x3dtexturecoordinatenode-and-x3dtexturetransformnode)
   * [New abstract node X3DOneSidedMaterialNode](#new-abstract-node-x3donesidedmaterialnode)
   * [Enhanced Material node](#enhanced-material-node)
   * [Clarify what happens with Appearance.texture and MultiTextureXxx nodes](#clarify-what-happens-with-apperancetexture-and-multitexturexxx-nodes)
@@ -41,6 +41,8 @@ Descends from `X3DTextureNode`.
 Becomes an ancestor of all the nodes that currently descend from `X3DTextureNode`, *except* `MultiTexture`. So `MultiTexture` still descends directly from `X3DTextureNode`, not from `X3DSingleTextureNode`.
 
 ## Adding "channel" to [X3DTextureCoordinateNode](http://www.web3d.org/documents/specifications/19775-1/V3.3/Part01/components/texturing.html#X3DTextureCoordinateNode) and [X3DTextureTransformNode](http://www.web3d.org/documents/specifications/19775-1/V3.3/Part01/components/texturing.html#X3DTextureTransformNode)
+
+**Later I resigned from this idea. Instead of adding new `channel` fields, we can just refer to texture index in MultiTextureCoordinate/Transform.** So this is rejected, and below `xxxTextureCoordinateChannel` can just  refer to texture coordinate index. The detailed thoughts about why are on : https://github.com/michaliskambi/x3d-tests/wiki/How-to-add-PBR-to-X3D%3F#textures-in-materials-require-access-to-possibly-multiple-texture-coordinates-on-a-mesh-do-we-use-multitexturecoordinate-for-it-or-something-else
 
 We add a field `channel` to two abstract nodes:
 
