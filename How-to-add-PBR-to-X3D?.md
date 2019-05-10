@@ -223,3 +223,27 @@ Reasoning and arguments after each idea (A vs B):
     ROUTE from `IndexedFaceSet.texCoord` to some other SFNode will be broken. (texCoord is [in,out] in IndexedFaceSet).
 
     PROTO that declared `SFNode` field and used it for `texCoord` will no longer work.
+
+- Changing `texCoord` from `SFNode` to `MFNode` negatively affects USE/DEF. 
+
+    You can share SFNode with DEF/USE. 
+
+    You cannot share MFNode list with DEF/USE (for this, one needs to wrap it in a node, like MultiTextureCoordinate node which is a trivial wrapper over MFNode with tex coords).
+
+    **This is important argument in favor of A.**
+
+- Adding a `channel` makes things a little complicated in case someone used MultiTextureXxx nodes. You then have MFNode, than can contain as 1st node MultiTextureCoordinated, as 2nd node TextureCoordinate etc., like this:
+
+```
+texCoord [
+  MultiTextureCoordinate {
+    texCoord [
+      TextureCoordinate { .. }
+      TextureCoordinate { .. }
+    ]
+  }
+  TextureCoordinate { .. }
+  TextureCoordinate { .. }
+```
+
+    This looks confusing (we have lists at 2 depths).
