@@ -14,6 +14,7 @@ Table of Contents:
 
 * [1st wave: enhancements to materials and texturing](#1st-wave-enhancements-to-materials-and-texturing)
   * [New abstract node X3DSingleTextureNode](#new-abstract-node-x3dsingletexturenode)
+  * [New prose (in the texturing component): Choosing texture coordinates / transformations (how the xxxTextureChannel works)](#todo)
   * [New abstract node X3DOneSidedMaterialNode](#new-abstract-node-x3donesidedmaterialnode)
   * [Enhanced Material node](#enhanced-material-node)
   * [Clarify what happens with Appearance.texture and MultiTextureXxx nodes](#clarify-what-happens-with-apperancetexture-and-multitexturexxx-nodes)
