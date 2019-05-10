@@ -44,6 +44,8 @@ Becomes an ancestor of all the nodes that currently descend from `X3DTextureNode
 
 **Later I resigned from this idea. Instead of adding new `channel` fields, we can just refer to texture index in MultiTextureCoordinate/Transform.** So this is rejected, and below `xxxTextureCoordinateChannel` can just  refer to texture coordinate index. The detailed thoughts about why are on : https://github.com/michaliskambi/x3d-tests/wiki/How-to-add-PBR-to-X3D%3F#textures-in-materials-require-access-to-possibly-multiple-texture-coordinates-on-a-mesh-do-we-use-multitexturecoordinate-for-it-or-something-else
 
+**This page will be soon reworked to remove this section, and change the other relevant sentences.**
+
 We add a field `channel` to two abstract nodes:
 
 ```
