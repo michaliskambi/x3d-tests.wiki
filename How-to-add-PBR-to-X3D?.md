@@ -234,16 +234,17 @@ Reasoning and arguments after each idea (A vs B):
 
 - Adding a `channel` makes things a little complicated in case someone used MultiTextureXxx nodes. You then have MFNode, than can contain as 1st node MultiTextureCoordinated, as 2nd node TextureCoordinate etc., like this:
 
-```
-texCoord [
-  MultiTextureCoordinate {
+    ```
     texCoord [
+      MultiTextureCoordinate {
+        texCoord [
+          TextureCoordinate { .. }
+          TextureCoordinate { .. }
+        ]
+      }
       TextureCoordinate { .. }
       TextureCoordinate { .. }
     ]
-  }
-  TextureCoordinate { .. }
-  TextureCoordinate { .. }
-```
+    ```
 
     This looks confusing (we have lists at 2 depths).
