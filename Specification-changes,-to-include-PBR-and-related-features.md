@@ -44,15 +44,29 @@ Becomes an ancestor of all the nodes that currently descend from `X3DTextureNode
 
 **Choosing a texture channel:**
 
-Every field `SFInt32 xxxTextureChannel` in nodes below specifies which texture coordinates (and transformation) are to be used by the texture `SFNode xxxTexture` in the same node. 
+Every field `SFInt32 xxxTextureChannel` specifies which texture coordinates are to be used by the texture `SFNode xxxTexture` in the same node. For example, setting `diffuseTextureChannel` to 5 indicates that the 6th (since we count from zero) set of texture coordinates are used to apply `diffuseTexture` texture.
 
 Every texture (diffuse, specular, normal, base...) may refer to a texture coordinate. Multiple textures may refer to the same texture coordinate.
 
-The precise description how it works:
+The "texture coordinates" we talk about here are specified inside the `texCoord` fields of various geometry nodes (in particular `X3DComposedGeometryNode` node defines `texCoord`, and `X3DComposedGeometryNode` is an ancestor of many geometry nodes, including commonly used `IndexedFaceSet`). 
 
-* If `xxxTextureChannel` is >= 0, it must refer to an existing texture coordinate within the geometry `texCoord`, by matching it's `channel` field. Moreover, the texture coordinates may be transformed, if the `channel` field matches one of the `Appearance.textureTransform` nodes. 
+* If a `texCoord` specifies `MultiTextureCoordinate` node, then the `xxxTextureChannel` is a 0-based index into the `MultiTextureCoordinate.texCoord` list.
 
-* If `xxxTextureChannel` is -1, then a default texture coordinates (with no transformation) should be used to apply this texture. The "default texture coordinates" are described at each geometry node, e.g. `IndexedFaceSet`, `Box`, `Sphere` all have a different algorithms for default texture coordinates.
+* If a `texCoord` specifies other node (like `TextureCoordinate` or `TextureCoordinateGenerator`) then we have only 1 texture coordinate set, with index 0. Author can use 0 to indicate these texture coordinates.
+
+In any case, `xxxTextureChannel` can also be -1, which means always "default texture coordinate calculation, depending on geometry type". The "default texture coordinates" are described at each geometry node, e.g. `IndexedFaceSet`, `Box`, `Sphere` all have a different algorithms for default texture coordinates. 
+
+If a texture `xxxTextureChannel` is too large, it means that that the last possible texture coordinate node is used (or we use default texture coordinates, if no other are available).
+
+The `xxxTextureChannel` also indicates which set of texture coordinate transformations are used. Texture coordinate transformations are specified inside `Appearance.textureTransform`. 
+
+* If it contains `MultiTextureTransform` node, then `xxxTextureChannel` is a zero-based index into the list of `MultiTextureTransform.textureTransform`, 
+
+* otherwise we have only 1 texture transformation, with index 0.
+
+In any case, `xxxTextureChannel` can also be -1, which means always "do not transform these texture coordinates". If the `xxxTextureChannel` is larger than the possible index defined below (e.g. `MultiTextureTransform.textureTransform` has 2 items, but `xxxTextureChannel` is 2 or larger) then no transformation (i.e. identity) is used.
+
+Note that the behaviour when `xxxTextureChannel` is too large (larger than `MultiTextureCoordinate.texCoord` or `MultiTextureTransform.textureTransform`) is consistent with current X3D multi-texturing specification, see the description of `MultiTextureCoordinate` and `MultiTextureTransform`. Note that the [X3D multi-texturing specification has bugs](https://castle-engine.io/x3d_multi_texturing.php), in particular some sentences relevant to `MultiTextureCoordinate` and placed in the description of `MultiTextureTransform` and vice-versa.
 
 *Historic Note:* Earlier Michalis and Andreas were considering a different approach, where we would add "channel" field to [X3DTextureCoordinateNode](http://www.web3d.org/documents/specifications/19775-1/V3.3/Part01/components/texturing.html#X3DTextureCoordinateNode) and [X3DTextureTransformNode](http://www.web3d.org/documents/specifications/19775-1/V3.3/Part01/components/texturing.html#X3DTextureTransformNode) . After a lot of thinking (see here for a long list of arguments: https://github.com/michaliskambi/x3d-tests/wiki/How-to-add-PBR-to-X3D%3F#textures-in-materials-require-access-to-possibly-multiple-texture-coordinates-on-a-mesh-do-we-use-multitexturecoordinate-for-it-or-something-else ) I decided to not do this, for now.
 
