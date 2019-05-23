@@ -170,7 +170,11 @@ The alpha channel of the other textures (`ambientTexture`, `specularTexture`, `e
 
 ## Clarify what happens with Appearance.texture and MultiTextureXxx nodes
 
-New models, whenever possible, are advised to provide textures only using the existing texture "slots" inside the material (models using custom shaders may also continue to provide textures to shaders, as SFNode/MFNode fields inside shader nodes -- no change here). But we are aware that new approach doesn't cover 100% of existing use-cases (this is especially true in case you used `MultiTexture` with non-trivial modes), so you are not forced to do so.
+New models, whenever possible, are advised to provide textures only using the new texture "slots" inside the material, `Material.xxxTexture` fields (and models using custom shaders should continue to provide textures to shaders, as SFNode/MFNode fields inside shader nodes -- no change here). This means that `MultiTexture` node and `Appearance.texture` field are deprecated in a new spec. (Note that `MultiTextureCoordinate` and `MultiTextureTransform` nodes are fine, still very useful, not deprecated.)
+
+But be aware that new approach *does not* cover 100% of previous use-cases (in case you used `MultiTexture` with multiple textures). So, for time being, `MultiTexture` node and `Appearance.texture` will keep working in 100% backward-compatible manner. We will identify the relevant use-cases and make them available in a "new way".
+
+The exact behavior of `MultiTexture` node and `Appearance.texture`, in light of above changes:
 
 A. If a texture is specified inside the `Appearance.texture`, but `Appearance.material` is `Material`, and the existing `Material.diffuseTexture` is not NULL, then `Appearance.texture` is ignored.
 
