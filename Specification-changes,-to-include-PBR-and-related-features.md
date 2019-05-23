@@ -105,7 +105,7 @@ X3DOneSidedMaterialNode : X3DMaterialNode {
 
 Authors should provide `normalTexture` alpha channel as opaque (for max cross-browser compatibility), unless author wishes to use some browser-specific extension. That is, the texture file should either have no alpha channel, and have it filled with value = 1.0. Browsers shall either ignore this alpha channel, or use it for browser-specific enhancements.
 
-The `normalTextureChannel` specifies which texture coordinates are to be used by this texture. See the description of "Choosing a texture coordinate channel" in the section above about `channel` field inside `X3DTextureCoordinateNode` and `X3DTransformCoordinateNode`.
+The `normalTextureChannel` specifies which texture coordinates are to be used by this texture. See the description of "Choosing a texture coordinate channel" in the section above about `xxxTextureChannel` fields.
 
 *Possible room for implementation-specific extensions*: Some browsers may allow special enhancements here:
 
@@ -156,7 +156,7 @@ The `shininessTexture` and `ambientTexture` are treated as intensity (grayscale)
 
     An obvious optimization in the shader implementation is it calculate `diffuse = diffuseColor * diffuseTexture.rgb` once, before the rest of the lighting equation, then calculate `ambient = ambientIntensity * ambientTexture.rgb * diffuse`.
 
-The alpha channel of a `diffuseTexture` is multiplied by the _Material alpha_, where _alpha_ is just another   term for "opacity" and equals `1.0 - transparency`. 
+The alpha channel of a `diffuseTexture` is multiplied by the _Material alpha_, where _alpha_ is just another  term for "opacity" and equals `1.0 - transparency`. 
 
 * Note: The `diffuseTexture` is actually `diffuseAlphaTexture`, CommonSurfaceShader even has a name `multiDiffuseAlphaTexture` for it. But calling it as such seems to be more confusing than helpful. 
 
@@ -170,21 +170,21 @@ The alpha channel of the other textures (`ambientTexture`, `specularTexture`, `e
 
 ## Clarify what happens with Appearance.texture and MultiTextureXxx nodes
 
-New models, whenever possible, are advised to provide textures only using the existing texture "slots" inside the material (models using custom shaders may also continue to provide textures to shaders, as SFNode/MFNode fields inside shader nodes -- no change here). But we are aware that new approach doesn't cover 100% of existing use-cases (this is especially true in case you used `MultiTexture`), so you are not forced to do so.
+New models, whenever possible, are advised to provide textures only using the existing texture "slots" inside the material (models using custom shaders may also continue to provide textures to shaders, as SFNode/MFNode fields inside shader nodes -- no change here). But we are aware that new approach doesn't cover 100% of existing use-cases (this is especially true in case you used `MultiTexture` with non-trivial modes), so you are not forced to do so.
 
 A. If a texture is specified inside the `Appearance.texture`, but `Appearance.material` is `Material`, and the existing `Material.diffuseTexture` is not NULL, then `Appearance.texture` is ignored.
 
-B. If a texture is specified inside the `Appearance.texture`, but `Appearance.material` is `PhysicalMaterial`, and the existing `PhysicalMaterial.baseTexture` is not NULL, then `Appearance.texture` is ignored again.
+B. Otherwise, if a texture is specified inside the `Appearance.texture`, but `Appearance.material` is `PhysicalMaterial`, and the existing `PhysicalMaterial.baseTexture` is not NULL, then `Appearance.texture` is ignored again.
 
-C. If a texture is specified inside the `Appearance.texture`, it shall provide:
+C. Otherwise, if a texture is specified inside the `Appearance.texture`, it shall:
 
-1. the same function as `Material.diffuseTexture` (if the `Appearance.material` is `Material`),
+1. perform the same function as `Material.diffuseTexture` (if the `Appearance.material` is `Material`),
 2. or `PhysicalMaterial.baseTexture` (if the `Appearance.material` is `PhysicalMaterial`, coming in 2nd wave),
 3. or be applied on an unlit material (if the `Appearance.material` is NULL).
 
-Note AD 1 - Using the texture for "diffuse" follows the "Lighting" equations in X3D 3, so backward-compatibility is preserved.
+Note about C.1 - Using the texture for "diffuse" follows the "Lighting" equations in X3D 3, so backward-compatibility is preserved.
 
-Note AD 3 - The "unlit material" behaves exactly the same as `Appearance.material` = NULL case in the current specification. It can be equivalently expressed as a `Material` node that is "pure emissive".
+Note C.3 - The "unlit material" behaves exactly the same as `Appearance.material` = NULL case in the current specification. It can be equivalently expressed as a `Material` node that is "pure emissive".
 
 ```
 Material {
@@ -198,11 +198,9 @@ Material {
 
 *Future note*: We may think about explicit `UnlitMaterial` node. glTF has it as an extension: https://github.com/KhronosGroup/glTF/tree/master/extensions/2.0/Khronos/KHR_materials_unlit . 
 
-*Implementation notes:* CGE right now auto-detects when a regular `Material` is "pure emissive" (has zero ambientIntensity, diffuse, specular) to optimize materials that satisfy these conditions, and in some cases (e.g. unlit 2D games) this makes a huge difference in efficiency.
+*Implementation notes:* CGE right now auto-detects when a regular `Material` is "pure emissive" (has zero ambientIntensity, diffuse, specular) to optimize materials that satisfy these conditions, and in some cases (e.g. unlit 2D games) this makes a huge difference in efficiency. I would encourage other implementations to try it also.
 
-In this case, the values of `Material.diffuseTextureChannel` or `PhysicalMaterial.baseTextureChannel` are ignored, and treated like 0. This allows full backward-compatibility.
-
-*Note that the above text also "works" when the Appearance.texture is MultiTexture.* 
+Note about C - In this case, the values of `Material.diffuseTextureChannel` or `PhysicalMaterial.baseTextureChannel` are ignored. The texture coordinates/transformations are chosen following X3D multi-texturing spec (which is actually very consistent with what we do in case of `xxxTextureChannel` fields). *This allows full backward-compatibility, even when the Appearance.texture is MultiTexture.*
 
 * In this case geometry `texCoord` will probably be a single node, `MultiTextureCoordinate`, and `Appearance.textureTransform` will probably be a single node (or nothing), `MultiTextureTransform`. 
 
