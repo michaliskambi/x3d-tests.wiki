@@ -58,7 +58,9 @@ The precise description how it works:
 
 ## New abstract node X3DOneSidedMaterialNode
 
-This node defines common properties useful for a material calculation, but independent of the lighting model (Phong or physical).
+This node defines common properties useful for a material calculation, but independent of the lighting model (Phong or physical). 
+
+It is called "one-sided" because it only concerns how a one side of the mesh looks like (in contrast to `TwoSidedMaterial` or `GenericTwoSidedMaterial` that has separate descriptions for front and back side). This does not mean that only one side of the mesh is displayed: whether we display back faces of the mesh is determined by the `solid` field at various geometry nodes, and it's completely independent of the material type used. If a mesh has `solid` set to `FALSE` and it uses `X3DOneSidedMaterialNode`, then simply the same material parameters are used to render both sides of the mesh.
 
 ```
 X3DOneSidedMaterialNode : X3DMaterialNode {
