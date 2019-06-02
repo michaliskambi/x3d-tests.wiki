@@ -1,4 +1,4 @@
-This page is the 1st part (out of 3) of the [[Include PBR (PhysicalMaterial and related concepts) in the official X3D specification]] series.
+This page is the 1st part (out of 3) of the [[Include PBR (PhysicalMaterial and related concepts) in the official X3D specification]] series. It describes PBR, how others integrate PBR, and the reasons behind it.
 
 Table of Contents:
 * [What is Physically-based Rendering?](#what-is-physically-based-rendering)
