@@ -1,3 +1,5 @@
+This page is the 1st part (out of 3) of the [[Include PBR (PhysicalMaterial and related concepts) in the official X3D specification]] series.
+
 Table of Contents:
 * [What is Physically-based Rendering?](#what-is-physically-based-rendering)
 * [Metallic-roughness terms](#metallic-roughness-terms)
