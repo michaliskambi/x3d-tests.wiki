@@ -1,4 +1,4 @@
-This page is the 3rd part (out of 3) of the [[Include PBR (PhysicalMaterial and related concepts) in the official X3D specification]] series.
+This page is the 3rd part (out of 3) of the [[Include PBR (PhysicalMaterial and related concepts) in the official X3D specification]] series. It describes the actual proposed X3D specification changes.
 
 **The changes described in this page are grouped in _"waves of changes"_**.
 
