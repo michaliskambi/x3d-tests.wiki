@@ -255,7 +255,7 @@ Reasoning and arguments after each idea (A vs B):
 
 - Adding a `channel` (solution B) makes one case easier: If you would like to transform the default texture coordinates, it is (sometimes) easier. As an example, assume that you have this:
 
-    ````
+    ```
     Shape {
       appearance Apperarance { 
         material Material { 
@@ -277,7 +277,7 @@ Reasoning and arguments after each idea (A vs B):
 
     Now you want to transform the texture coordinates of `my-diffuse-texture.png`. But these texture coordinates follow the default texture coordinate generation algorithm. In the approach *with* channels, you can do this:
 
-    ````
+    ```
     Shape {
       appearance Apperarance { 
         material Material { 
@@ -306,7 +306,7 @@ Reasoning and arguments after each idea (A vs B):
 
     Without channels, it's a bit more difficult, since the number of `texCoord` and `textureTransform` items is designed to match. Using `diffuseTextureChannel 1` means that we expect `texCoord` to also have count 2, or we replicate the last texture coordinates. To solve this, you need to use [CGE BOUNDS2D extension (to explicitly request IndexedFaceSet coords following BOUNDS2D](https://castle-engine.io/x3d_implementation_texturing_extensions.php#section_ext_tex_coord_bounds), like this:
 
-    ````
+    ```
     Shape {
       appearance Apperarance { 
         material Material { 
