@@ -252,3 +252,88 @@ Reasoning and arguments after each idea (A vs B):
     ```
 
     This looks confusing (we have lists at 2 depths).
+
+- Adding a `channel` (solution B) makes one case easier: If you would like to transform the default texture coordinates, it is (sometimes) easier. As an example, assume that you have this:
+
+    ````
+    Shape {
+      appearance Apperarance { 
+        material Material { 
+          diffuseTexture ImageTexture { url "my-diffuse-texture.png" }
+          specularTexture ImageTexture { url "my-specular-texture.png" }
+          specularTextureChannel 0
+        }     
+      }
+      geometry IndexedFaceSet {
+        coord ...
+        coordIndex ... 
+        texCoord TextureCoordinate { 
+          texCoord ... # these texture coordinates will be used by my-specular-texture.png
+          channel 0 # this line is only needed if we use solution B
+        } 
+      }
+    } 
+    ```
+
+    Now you want to transform the texture coordinates of `my-diffuse-texture.png`. But these texture coordinates follow the default texture coordinate generation algorithm. In the approach *with* channels, you can do this:
+
+    ````
+    Shape {
+      appearance Apperarance { 
+        material Material { 
+          diffuseTexture ImageTexture { url "my-diffuse-texture.png" }
+          diffuseTextureChannel 1
+          specularTexture ImageTexture { url "my-specular-texture.png" }
+          specularTextureChannel 0
+        }     
+        textureTransform TextureTransform { 
+          scale 10 10 
+          channel 1
+        }
+      }
+      geometry IndexedFaceSet {
+        coord ...
+        coordIndex ... 
+        texCoord TextureCoordinate { 
+          texCoord ... # these texture coordinates will be used by my-specular-texture.png
+          channel 0
+        } 
+      }
+    } 
+    ```
+
+    So it was simple -- just add `diffuseTextureChannel 1` and a `TextureTransform` node that references channel 1. There is no `TextureCoordinate` referencing channel 1, so X3D browser knows it should use default coordinate generation.
+
+    Without channels, it's a bit more difficult, since the number of `texCoord` and `textureTransform` items is designed to match. Using `diffuseTextureChannel 1` means that we expect `texCoord` to also have count 2, or we replicate the last texture coordinates. To solve this, you need to use [CGE BOUNDS2D extension (to explicitly request IndexedFaceSet coords following BOUNDS2D](https://castle-engine.io/x3d_implementation_texturing_extensions.php#section_ext_tex_coord_bounds), like this:
+
+    ````
+    Shape {
+      appearance Apperarance { 
+        material Material { 
+          diffuseTexture ImageTexture { url "my-diffuse-texture.png" }
+          diffuseTextureChannel 1
+          specularTexture ImageTexture { url "my-specular-texture.png" }
+          specularTextureChannel 0
+        }     
+        textureTransform MultiTextureTransform {
+          textureTransform [
+            TextureTransform { } # identity transform, for my-specular-texture.png
+            TextureTransform { 
+              scale 10 10 
+            }
+          ]
+        }
+      }
+      geometry IndexedFaceSet {
+        coord ...
+        coordIndex ... 
+        texCoord MultiTextureCoordinate [
+          TextureCoordinate { 
+            texCoord ... # these texture coordinates will be used by my-specular-texture.png
+          } 
+          TextureCoordinateGenerator {
+            mode "BOUNDS2D" # texture coordinates for diffuse texture, following default IndexedFaceSet algorithm
+        ]
+      }
+    } 
+    ```
