@@ -1,3 +1,5 @@
+This page is the 3rd part (out of 3) of the [[Include PBR (PhysicalMaterial and related concepts) in the official X3D specification]] series.
+
 **The changes described in this page are grouped in _"waves of changes"_**.
 
 - Each "wave" is something that should be applied completely on the specification, as only when the complete "wave" is applied the specification remains consistent, that is: new features and old features make sense 100% and everything connects with each other.
