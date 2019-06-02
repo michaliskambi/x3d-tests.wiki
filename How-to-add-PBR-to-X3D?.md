@@ -1,4 +1,4 @@
-This page is the 2nd part (out of 3) of the [[Include PBR (PhysicalMaterial and related concepts) in the official X3D specification]] series.
+This page is the 2nd part (out of 3) of the [[Include PBR (PhysicalMaterial and related concepts) in the official X3D specification]] series. It's a collection of thoughts, documenting the "rationate" behind some decisions in [[Specification changes, to include PBR and related features]].
 
 Table of Contents:
 
