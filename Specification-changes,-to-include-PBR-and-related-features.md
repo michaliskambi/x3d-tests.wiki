@@ -68,7 +68,48 @@ The `xxxTextureChannel` also indicates which set of texture coordinate transform
 
 In any case, `xxxTextureChannel` can also be -1, which means always "do not transform these texture coordinates". If the `xxxTextureChannel` is larger than the possible index defined below (e.g. `MultiTextureTransform.textureTransform` has 2 items, but `xxxTextureChannel` is 2 or larger) then no transformation (i.e. identity) is used.
 
-Note that the behaviour when `xxxTextureChannel` is too large (larger than `MultiTextureCoordinate.texCoord` or `MultiTextureTransform.textureTransform`) is consistent with current X3D multi-texturing specification, see the description of `MultiTextureCoordinate` and `MultiTextureTransform`. Note that the [X3D multi-texturing specification has bugs](https://castle-engine.io/x3d_multi_texturing.php), in particular some sentences relevant to `MultiTextureCoordinate` and placed in the description of `MultiTextureTransform` and vice-versa.
+Note that the behaviour when `xxxTextureChannel` is too large (larger than `MultiTextureCoordinate.texCoord` or `MultiTextureTransform.textureTransform`) is consistent with current X3D multi-texturing specification, see the description of `MultiTextureCoordinate` and `MultiTextureTransform`. Note that the [X3D multi-texturing specification has bugs](https://castle-engine.io/x3d_multi_texturing.php), in particular some sentences relevant to `MultiTextureCoordinate` and placed in the description of `MultiTextureTransform` and vice-versa. To make it clear:
+
+* For the purpose of the text below, a single `X3DTextureCoordinateNode` (not `MultiTextureCoordinate`) present inside geometry `texCoord` field is equivalent to placing this node as the only child of `MultiTextureCoordinate`. That is, these two constructs (in X3D classic encoding) are equivalent:
+
+
+    ```
+    IndexedFaceSet {
+      texCoord TextureCoordinate { ... }
+    }
+
+    IndexedFaceSet {
+      texCoord MultiTextureCoordinate {
+        texCoord [
+          TextureCoordinate { ... }
+        ]
+      }
+    }
+    }
+    ```
+
+* Similarly, for the purpose of the text below, a single `X3DTextureTransformNode` (not `MultiTextureTransform`) present inside `Appearance.textureTrasform` field is equivalent to placing this node as the only child of `MultiTextureTransform`. That is, these two constructs (in X3D classic encoding) are equivalent:
+
+
+    ```
+    Appearance {
+      textureTransform TextureTransform { scale 10 10 }
+    }
+
+    Appearance {
+      textureTransform MultiTextureTransform {
+        textureTransform [
+          TextureTransform { scale 10 10 }
+        ]
+      }
+    }
+    ```
+
+    Note that this differs from one `MultiTexture` node behavior (which is a deprecated multi-texturing approach, see below). In case of `MultiTexture`, the X3D specification says that "_If using a MultiTexture node with a geometry node without a MultiTextureTransform node, identity matrices are assumed for all channels_". We deliberately do not place such limitation on `xxxTextureChannel` behavior, as it serves not purpose (it doesn't make things easier for X3D authors or browser implementors).
+
+* If `xxxTextureChannel` is >= than the count of nodes inside `MultiTextureCoordinate.texCoord`, then the effect is exactly the same as if the last item on the `MultiTextureCoordinate.texCoord` list was replicated as many times as necessary. Moreover, if there is no "last item" (which means that there are no texture coordinates at all) then the _default texture mapping_ is used. The _default texture mapping_ is specified at each X3D geometry node specification (e.g. `IndexedFaceSet` adjusts the 2D texture to two largest bounding box axes).
+
+* If `xxxTextureChannel` is >= than the count of nodes inside `MultiTextureTransform.textureTransform`, then the effect is exactly the same as if `MultiTextureTransform.textureTransform` list container "identity transformations" at the end, as many times as necessary.
 
 *Historic Note:* Earlier Michalis and Andreas were considering a different approach, where we would add "channel" field to [X3DTextureCoordinateNode](http://www.web3d.org/documents/specifications/19775-1/V3.3/Part01/components/texturing.html#X3DTextureCoordinateNode) and [X3DTextureTransformNode](http://www.web3d.org/documents/specifications/19775-1/V3.3/Part01/components/texturing.html#X3DTextureTransformNode) . After a lot of thinking (see here for a long list of arguments: https://github.com/michaliskambi/x3d-tests/wiki/How-to-add-PBR-to-X3D%3F#textures-in-materials-require-access-to-possibly-multiple-texture-coordinates-on-a-mesh-do-we-use-multitexturecoordinate-for-it-or-something-else ) I decided to not do this, for now.
 
