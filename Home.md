@@ -45,9 +45,13 @@ The "lower priority" doesn't necessarily mean that something is not important (e
 
 * [Multi-texturing problems (description, along with test cases and screenshots)](https://castle-engine.io/x3d_multi_texturing.php)
 
-# Improve the way we can submit specification changes
+# Other
 
-[[Allow to propose the specification improvements publicly, using something like GitHub pull requests]]
+* Improve the way we can submit specification changes: [[Allow to propose the specification improvements publicly, using something like GitHub pull requests]]
+
+* [[Do not deprecate "Programmable Shaders" component]]
+
+* [[Clarify "Projective texturing" component]]
 
 # License
 
