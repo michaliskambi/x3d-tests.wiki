@@ -40,6 +40,14 @@ else
   result.rgba := <do whatever you were doing previously, to not surprise your own users>;
 ```
 
+This can be worded in X3D spec by adding a section like _Compatibility with previous X3D versions_: 
+
+_Previous X3D specifications requested a different, incompatible behavior when you use a single texture (not `MultiTexture`) that is RGB. The X3D 3 specifications requested that texture RGB color should then replace the material color diffuse color. Unfortunately, this rule was never implemented consistently, and various X3D browsers deviated from this rule in different (incompatible) ways._
+
+_That is why we advise the existing browsers to keep their current behavior (whatever it is) for X3D 3, and only perform the new (simple, consistent) calculation for X3D versions 4 and onward. If you implement a new X3D browser right now, you can practically choose any behavior for X3D 3 (since it is not realistically possible to be consistent with existing browsers anyway), in this case it's simplest to implement the new rule (always multiply) for all X3D versions._
+
+(Yes, it means that X3D 4 specification advises to ignore one paragraph of X3D 3 specification. I do not think it is practical to advise anyone to follow X3D 3 specification behavior of RGB/grayscale, since existing browsers do not follow it, so you do not gain any interoperability.)
+
 The exact new equations, that constitute the proposed specification change, are shown at the end of this document. They account for the `Color` node, and specify what to do with alpha channel too (see the discussion lower on this page about alpha).
 
 # Testcase
