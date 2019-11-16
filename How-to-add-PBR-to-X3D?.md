@@ -132,16 +132,25 @@ Details:
 
 The `MultiTextureCoordinate` and `MultiTextureTransform` nodes can and should stay. No discussion here. They are very useful for new materials. See the notes about the fields `xxxTextureCoordinatesId` above.
 
-The `MultiTexture` node is more problematic.
+The `MultiTexture` node is more problematic. I deliberately rejected the idea to allow `MultiTexture` in all "texture slots" in `Material` and `PhysicalMaterial` (like `specularTexture`, `emissiveTexture`). Reasons:
 
- * Some of `MultiTexture` node features are not really useful. E.g. `DOTPRODUCT3` and `ADDSIGNED2X` -- they seem to be an attempt to allow normalmaps, but using old-school concepts (following OpenGL fixed-function multi-texturing API), and not easily usable for authors (not synchronized with X3D lights). Instead of them, we propose a simpler (simpler to use, and simpler to implement) way to define normalmaps in previous sections (our proposition is inspired by `CommonSurfaceShader` and glTF too).
- * Some of `MultiTexture` node features are poorly specified and inconsistently implemented (see my report on https://castle-engine.io/x3d_multi_texturing.php ). 
- * That said, some of `MultiTexture` node features are useful: Mixing 2 textures into a single diffuse color. Or choosing `REPLACE` or `MODULATE` mode. 
- * But `MultiTexture` node presents a burden to implement. E.g. glTF or Unity3d materials do not offer such flexibility, as far as I know. (Instead, they require using custom shaders to achieve such things.)
+* Some `MultiTexture` node features are not useful, and are just a burden to implement. E.g. `DOTPRODUCT3` and `ADDSIGNED2X` -- they seem to be an attempt to allow normalmaps, but using old-school concepts (following OpenGL fixed-function multi-texturing API), and not easily usable for authors (not synchronized with X3D lights). Instead of them, we propose a much simpler (to use, and to implement) way to define normalmaps by `X3DOneSidedMaterialNode.normalTexture`  (our new approach is inspired by what `CommonSurfaceShader`, glTF and Unity are doing).
 
-Therefore: To preserve backward compatibility with X3D 3, we have to allow `MultiTexture` for `Appearance.texture` or `PhysicalMaterial.baseTexture` or `Material.diffuseTexture`.
+* Some `MultiTexture` node features are poorly specified and inconsistently implemented (see my report on https://castle-engine.io/x3d_multi_texturing.php ). This situation didn't improve in years since it was reported, it seems neither specification authors nor browser implementors are interested in fixing this.
 
-In this case `diffuseTextureCoordinateChannel` does not matter, or can be treated as 0 (this matches with fact that coordinate/transform nodes have by default channel 0). The geometry `texCoord` should be treated following the X3D 3 multi-texturing specification, you will most likely want it to be a single node with `MultiTextureCoordinate` if the `Appearance.texture` is `MultiTexture`.
+* Admittedly, some `MultiTexture` node features are useful. E.g. simply mixing 2 textures into a single diffuse color, choosing `REPLACE` or `MODULATE` mode. In the future maybe we can design a new node (like `TextureCombination`) or just cut down the `MultiTexture` features to a useful subset (e.g. `MultiTexture.mode` with only `REPLACE | ADD | MODULATE`, and remove `MultiTexture.function` and `MultiTexture.source`).
+
+* For the above reasons, `MultiTexture` node presents a burden to implement in browsers.
+
+* glTF and Unity3d materials do not offer such flexibility. A "texture slot" in their materials holds just one texture, not a "recipe" how to calculate a texture from others. They require using shaders to make other combinations.
+
+* Allowing `MultiTexture` for new "texture slots in materials" would complicate the meaning of `xxxTextureChannel` fields. They would have to specify index of the _first_ texture in `MultiTexture` array.
+
+* We don't close the door to allow `MultiTexture` in "texture slots in materials" in future X3D versions. Everything is designed such that we can later allow `MultiTexture` in material slots. Existing usages of `MultiTexture` (in `Appearance.texture`) are also guaranteed to work (see the spec below). This way we start with a simple specification, and have room to grow if necessary.
+
+So: To preserve backward compatibility with X3D 3, we allow `MultiTexture`, but only for `Appearance.texture` or `PhysicalMaterial.baseTexture` or `Material.diffuseTexture`.
+
+In this case `diffuseTextureChannel` does not matter, or can be treated as 0. The geometry `texCoord` should be treated following the X3D 3 multi-texturing specification, you will most likely want it to be a single node with `MultiTextureCoordinate` if the `Appearance.texture` is `MultiTexture`.
 
 This provides compatibibility with X3D 3, where `MultiTexture` is used for `Appearance.texture`, which is in turn used for diffuse (see lighting equations).
 
