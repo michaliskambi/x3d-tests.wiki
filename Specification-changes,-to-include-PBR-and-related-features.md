@@ -19,7 +19,7 @@ Table of Contents:
   * [New prose (in the texturing component): Choosing texture coordinates / transformations (how the xxxTextureChannel works)](#todo)
   * [New abstract node X3DOneSidedMaterialNode](#new-abstract-node-x3donesidedmaterialnode)
   * [Enhanced Material node](#enhanced-material-node)
-  * [Clarify what happens with Appearance.texture and MultiTextureXxx nodes](#clarify-what-happens-with-apperancetexture-and-multitexturexxx-nodes)
+  * [Clarify what happens with Appearance.texture and MultiTextureXxx nodes](#clarify-what-happens-with-appearancetexture-and-multitexturexxx-nodes)
 * [2nd wave: Add physical-based rendering (PBR) material](#2nd-wave-add-physical-based-rendering-pbr-material)
   * [New PhysicalMaterial node](#new-physicalmaterial-node)
 * [3rd wave: allow 2-sided materials to benefit from previous waves enhancements](#3rd-wave-allow-2-sided-materials-to-benefit-from-previous-waves-enhancements)
