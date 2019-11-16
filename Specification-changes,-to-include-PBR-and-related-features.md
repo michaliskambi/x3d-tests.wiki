@@ -105,7 +105,7 @@ Note that the behaviour when `xxxTextureChannel` is too large (larger than `Mult
     }
     ```
 
-    Note that this differs from one `MultiTexture` node behavior (which is a deprecated multi-texturing approach, see below). In case of `MultiTexture`, the X3D specification says that "_If using a MultiTexture node with a geometry node without a MultiTextureTransform node, identity matrices are assumed for all channels_". We deliberately do not place such limitation on `xxxTextureChannel` behavior, as it serves not purpose (it doesn't make things easier for X3D authors or browser implementors).
+    Note that this differs from one `MultiTexture` node behavior (which is a deprecated multi-texturing approach, see below). In case of `MultiTexture`, the X3D specification says that "_If using a MultiTexture node with a geometry node without a MultiTextureTransform node, identity matrices are assumed for all channels_". We deliberately do not place such limitation on `xxxTextureChannel` behavior, as it serves no purpose (it doesn't make things easier for X3D authors or browser implementors).
 
 * If `xxxTextureChannel` is >= than the count of nodes inside `MultiTextureCoordinate.texCoord`, then the effect is exactly the same as if the last item on the `MultiTextureCoordinate.texCoord` list was replicated as many times as necessary. Moreover, if there is no "last item" (which means that there are no texture coordinates at all) then the _default texture mapping_ is used. The _default texture mapping_ is specified at each X3D geometry node specification (e.g. `IndexedFaceSet` adjusts the 2D texture to two largest bounding box axes).
 
@@ -213,9 +213,13 @@ The alpha channel of the other textures (`ambientTexture`, `specularTexture`, `e
 
 ## Clarify what happens with Appearance.texture and MultiTextureXxx nodes
 
-New models, whenever possible, are advised to provide textures only using the new texture "slots" inside the material, `Material.xxxTexture` fields (and models using custom shaders should continue to provide textures to shaders, as SFNode/MFNode fields inside shader nodes -- no change here). This means that `MultiTexture` node and `Appearance.texture` field are deprecated in a new spec. (Note that `MultiTextureCoordinate` and `MultiTextureTransform` nodes are fine, still very useful, not deprecated.)
+New models, whenever possible, are advised to provide textures only using the new texture "slots" inside the material, `Material.xxxTexture` fields (and models using custom shaders should continue to provide textures to shaders, as SFNode/MFNode fields inside shader nodes -- no change here). _This means that `MultiTexture` node and `Appearance.texture` field are deprecated in the new spec._
 
-But be aware that new approach *does not* cover 100% of previous use-cases (in case you used `MultiTexture` with multiple textures). So, for time being, `MultiTexture` node and `Appearance.texture` will keep working in 100% backward-compatible manner. We will identify the relevant use-cases and make them available in a "new way".
+(But `MultiTextureCoordinate` and `MultiTextureTransform` nodes are completely fine, still very useful, not deprecated.)
+
+_Reasoning_: The reasons why texture slots in materials allow only `X3DSingleTextureNode` (thus, `MultiTexture` is invalid there) are in https://github.com/michaliskambi/x3d-tests/wiki/How-to-add-PBR-to-X3D%3F#how-does-this-relate-to-the-existing-x3d-multi-texturing-nodes . In short, `MultiTexture` specification is poor, we don't need this complication (glTF and Unity materials don't have it), and we can later add this in new X3D versions without breaking anything.
+
+Be aware that new approach *does not* cover 100% of previous use-cases (in case you used `MultiTexture` with multiple textures). But the `MultiTexture` node and `Appearance.texture` will keep working in 100% backward-compatible manner. We will identify the relevant use-cases of `MultiTexture` and expose them in a better way in the future specification versions.
 
 The exact behavior of `MultiTexture` node and `Appearance.texture`, in light of above changes:
 
