@@ -30,3 +30,5 @@ I know that there are concerns that _"making the X3D specifications completely o
 1. This would be more than "made up", by having better X3D specification, attracting more contributors to X3D, and effectively having more _"potential members"_. Some of those _"potential members"_ will become _members_, even if the benefits of membership will be smaller than they are today.
 
 2. X3D needs to do this at some point anyway, to stay competitive. I mean, high quality specification, with features comparable to glTF 2.0.
+
+Note that the Khronos system doesn't prohibit having "closed" groups (closed repositories, closed mailing lists, closed Slack channels, whatever). However, it is more open to newcomers. Newcomers see the same invitation as open-source projects: _"please contribute to a glTF/Vulkan/etc. specification"_. They are not asked to sign any papers (a Khronos member reviews their work for potential intellectual-property problems anyway), and they are not asked to pay a membership fee.
