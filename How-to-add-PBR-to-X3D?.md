@@ -12,7 +12,7 @@ Table of Contents:
 * [Not all geometry nodes have a texCoord field, is this a problem?](#not-all-geometry-nodes-have-a-texcoord-field-is-this-a-problem)
 * [Textures in materials require access to (possibly) multiple texture coordinates on a mesh. Do we use MultiTextureCoordinate for it, or something else?](#textures-in-materials-require-access-to-possibly-multiple-texture-coordinates-on-a-mesh-do-we-use-multitexturecoordinate-for-it-or-something-else)
 * [Additional clarifications what happens when there are too few entries for MultiTextureCoordinate/Transform](#additional-clarifications-what-happens-when-there-are-too-few-entries-for-multitexturecoordinatetransform)
-* [Why the default xxxTextureChannel is -1, not 0?](#xxx)
+* [Why not force the xxxTextureChannel to be &gt;= 0?](#why-not-force-the-xxxtexturechannel-to-be--0)
 
 # Introduction
 
