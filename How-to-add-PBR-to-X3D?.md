@@ -426,6 +426,6 @@ Shape {
 }
 ```
 
-The drawback of current approach is somewhat more work for the implementation. You need to track "does drawing this shape require default texture coordinates" (which is now dictated now by `Material` fields, not only `texCoord` state) and create these coordinates if necessary (and pass to GPU).
+The drawback of current approach is somewhat more work for the implementation. You need to track "does drawing this shape require default texture coordinates" (which is now dictated by `Material` fields, not only `Appearance.texture` and `texCoord` state) and create these coordinates if necessary (and pass to GPU).
 
-Note: previously browsers could just follow the logic "generate default coordinates if `texCoord` is empty, or it contains empty `MultiTextureCoordinate`". In the worst case, it meant generating useless coordinates (if `Appearance.texture` was `NULL`). This logic will not work now. If you have to decide about it (whether to generate default coordinates) without looking outside of geometry node, you should just generate them always. Again, in the worst case, you just generate useless coordinates.
+Note: previously browsers could just follow the logic "generate default coordinates if `texCoord` is empty, or it contains empty `MultiTextureCoordinate`", so decision was limited to geometry node. In the worst case, it meant generating useless coordinates (if `Appearance.texture` was `NULL`). This logic will not work now. If you have to decide about it (whether to generate default coordinates) without looking outside of geometry node, you should just generate them always. Again, in the worst case, you just generate useless coordinates.
