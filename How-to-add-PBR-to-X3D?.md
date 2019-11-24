@@ -12,6 +12,7 @@ Table of Contents:
 * [Not all geometry nodes have a texCoord field, is this a problem?](#not-all-geometry-nodes-have-a-texcoord-field-is-this-a-problem)
 * [Textures in materials require access to (possibly) multiple texture coordinates on a mesh. Do we use MultiTextureCoordinate for it, or something else?](#textures-in-materials-require-access-to-possibly-multiple-texture-coordinates-on-a-mesh-do-we-use-multitexturecoordinate-for-it-or-something-else)
 * [Additional clarifications what happens when there are too few entries for MultiTextureCoordinate/Transform](#additional-clarifications-what-happens-when-there-are-too-few-entries-for-multitexturecoordinatetransform)
+* [Why the default xxxTextureChannel is -1, not 0?](#xxx)
 
 # Introduction
 
@@ -215,7 +216,7 @@ Reasoning and arguments after each idea (A vs B):
 
     In the 2nd case, there may be a need to convert from a `TextureCoordinate` -> `MultiTextureCoordinate` with a single node. (CGE does it in 2 places in code already.)
 
-    This would be more complicated if by default `diffuseTextureCoordinateIndex` was 0 (then sometimes you would need to add `TextureCoordinateGenerator [ "BOUNDS" ]` following CGE extension https://castle-engine.io/x3d_implementation_texturing_extensions.php#section_ext_tex_coord_bounds ). But actually by default `diffuseTextureCoordinateIndex` can be `-1`, and this problem doesn't exist.
+    This would be more complicated if by default `diffuseTextureCoordinateIndex` was 0 (then sometimes you would need to add `TextureCoordinateGenerator { mode "BOUNDS" }` following CGE extension https://castle-engine.io/x3d_implementation_texturing_extensions.php#section_ext_tex_coord_bounds ). But actually by default `diffuseTextureCoordinateIndex` can be `-1`, and this problem doesn't exist.
 
 - What about the backward compatibility, in particular the "hard case" when `Appearance.texture` contains `MultiTexture` and `texCoord` contains `MultiTextureCoordinate`? Both approaches make sense.
 
@@ -361,3 +362,70 @@ To make it clear:
 
 * If `xxxTextureChannel` is >= than the count of nodes inside `MultiTextureTransform.textureTransform`, then the effect is exactly the same as if `MultiTextureTransform.textureTransform` list contained "identity transformations" at the end, as many times as necessary.
 
+# Why not force the xxxTextureChannel to be >= 0?
+
+Because having -1 as a possibility (even a default) makes things safer when you add new textures.
+
+Consider this definition:
+
+```
+Shape {
+  appearance Appearance {
+    material Material {
+      diffuseTexture ImageTexture { url "my-diffuse.png" }
+    }
+  }
+  geometry IndexedFaceSet {
+    coord ...
+    coordIndex ...
+  }
+}
+```
+
+What happens if you want to add an emissiveTexture now, with explicit texture coordinates? Thanks to the fact that `xxxTextureChannel` is by default -1, it is simple to do it without breaking the diffuse texture. Just add
+
+
+```
+Shape {
+  appearance Appearance {
+    material Material {
+      diffuseTexture ImageTexture { url "my-diffuse.png" }
+      emissiveTexture ImageTexture { url "my-diffuse.png" }
+      emissiveTextureChannel 0
+    }
+  }
+  geometry IndexedFaceSet {
+    coord ...
+    coordIndex ...
+    texCoord TextureCoordinate { ... }
+  }
+}
+```
+
+If the `xxxTextureChannel` could not be -1, this would be more complicated. In such case, `xxxTextureChannel` equal 0 indicates "default texture mapping" but only if there are no coordinates specified. So you cannot specify "default texture mapping" explicitly. So you need to use CGE extension, and do this:
+
+```
+Shape {
+  appearance Appearance {
+    material Material {
+      diffuseTexture ImageTexture { url "my-diffuse.png" }
+      emissiveTexture ImageTexture { url "my-diffuse.png" }
+      emissiveTextureChannel 1
+    }
+  }
+  geometry IndexedFaceSet {
+    coord ...
+    coordIndex ...
+    texCoord MultiTextureCoordinate {
+      [
+        TextureCoordinateGenerator { mode "BOUNDS" }
+        TextureCoordinate { ... }
+      ]
+    }
+  }
+}
+```
+
+The drawback of current approach is somewhat more work for the implementation. You need to track "does drawing this shape require default texture coordinates" (which is now dictated now by `Material` fields, not only `texCoord` state) and create these coordinates if necessary (and pass to GPU).
+
+Note: previously browsers could just follow the logic "generate default coordinates if `texCoord` is empty, or it contains empty `MultiTextureCoordinate`". In the worst case, it meant generating useless coordinates (if `Appearance.texture` was `NULL`). This logic will not work now. If you have to decide about it (whether to generate default coordinates) without looking outside of geometry node, you should just generate them always. Again, in the worst case, you just generate useless coordinates.
