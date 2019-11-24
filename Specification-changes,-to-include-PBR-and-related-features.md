@@ -36,11 +36,9 @@ This enhances "Shape" component ( http://www.web3d.org/documents/specifications/
 
 ## New abstract node X3DSingleTextureNode
 
-This is the abstract type that intuitively means "any texture except MultiTexture".
+An abstract type that intuitively means "any texture except MultiTexture".
 
-Descends from `X3DTextureNode`.
-
-Becomes an ancestor of all the nodes that currently descend from `X3DTextureNode`, *except* `MultiTexture`. So `MultiTexture` still descends directly from `X3DTextureNode`, not from `X3DSingleTextureNode`.
+Details inside X3Dv4 spec now, in Web3d GitHub repo.
 
 ## New prose (in the texturing component): Choosing texture coordinates / transformations (how the `xxxTextureChannel` works)
 
