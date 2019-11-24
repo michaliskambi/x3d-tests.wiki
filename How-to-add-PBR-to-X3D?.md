@@ -351,40 +351,9 @@ Reasoning and arguments after each idea (A vs B):
 
 To make it clear:
 
-* For the purpose of the `xxxTextureChannel` spec, a single `X3DTextureCoordinateNode` (not `MultiTextureCoordinate`) present inside geometry `texCoord` field is equivalent to placing this node as the only child of `MultiTextureCoordinate`. That is, these two constructs (in X3D classic encoding) are equivalent:
+* For the purpose of the `xxxTextureChannel` spec, a single `X3DTextureCoordinateNode` (not `MultiTextureCoordinate`) present inside geometry `texCoord` field is equivalent to placing this node as the only child of `MultiTextureCoordinate`.
 
-
-    ```
-    IndexedFaceSet {
-      texCoord TextureCoordinate { ... }
-    }
-
-    IndexedFaceSet {
-      texCoord MultiTextureCoordinate {
-        texCoord [
-          TextureCoordinate { ... }
-        ]
-      }
-    }
-    }
-    ```
-
-* Similarly, for the purpose of the `xxxTextureChannel` spec, a single `X3DTextureTransformNode` (not `MultiTextureTransform`) present inside `Appearance.textureTrasform` field is equivalent to placing this node as the only child of `MultiTextureTransform`. That is, these two constructs (in X3D classic encoding) are equivalent:
-
-
-    ```
-    Appearance {
-      textureTransform TextureTransform { scale 10 10 }
-    }
-
-    Appearance {
-      textureTransform MultiTextureTransform {
-        textureTransform [
-          TextureTransform { scale 10 10 }
-        ]
-      }
-    }
-    ```
+* Similarly, for the purpose of the `xxxTextureChannel` spec, a single `X3DTextureTransformNode` (not `MultiTextureTransform`) present inside `Appearance.textureTrasform` field is equivalent to placing this node as the only child of `MultiTextureTransform`. 
 
     Note that this differs from one `MultiTexture` node behavior in X3D 3.3 (which is a deprecated multi-texturing approach, see below). In case of `MultiTexture`, the X3D specification says that "_If using a MultiTexture node with a geometry node without a MultiTextureTransform node, identity matrices are assumed for all channels_". We deliberately do not place such limitation on `xxxTextureChannel` behavior, as it serves no purpose (it doesn't make things easier for X3D authors or browser implementors). Fixed it in the X3Dv4 spec by this sentence <i>If using a MultiTexture node without a MultiTextureTransform node, texture transformation for channel 0 (if defined) should be used for the 1st texture, and the remaining channels should have identity transformation.</i> 
 
