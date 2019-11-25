@@ -271,7 +271,7 @@ TODO: Check how X3DOM matches the glTF-suggested lighting equations to calculate
 
 ## New GenericTwoSidedMaterial
 
-<p>TODO, see <a href="https://github.com/michaliskambi/x3d-tests/wiki/Specification-changes,-to-include-PBR-and-related-features">plans</a>.
+Details inside X3Dv4 spec now, in Web3d GitHub repo.
 
 # 4th wave: environment lights
 
