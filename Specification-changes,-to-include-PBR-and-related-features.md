@@ -50,38 +50,16 @@ Some additional text about them is on https://github.com/michaliskambi/x3d-tests
 
 ## New abstract node X3DOneSidedMaterialNode
 
-This node defines common properties useful for a material calculation, but independent of the lighting model (Phong or physical). 
+TODO: fix these words, and add to spec what remains:
 
-It is called "one-sided" because it only concerns how a one side of the mesh looks like (in contrast to `TwoSidedMaterial` or `GenericTwoSidedMaterial` that has separate descriptions for front and back side). This does not mean that only one side of the mesh is displayed: whether we display back faces of the mesh is determined by the `solid` field at various geometry nodes, and it's completely independent of the material type used. If a mesh has `solid` set to `FALSE` and it uses `X3DOneSidedMaterialNode`, then simply the same material parameters are used to render both sides of the mesh.
+<p>Authors should provide `normalTexture` alpha channel as opaque 
+(for max cross-browser compatibility), unless author wishes to 
+use some browser-specific extension. The X3D specification doesn't yet
+make use of this channel. 
 
-```
-X3DOneSidedMaterialNode : X3DMaterialNode {
-  # inherited from X3DNode
-  SFNode [in,out] metadata NULL [X3DMetadataObject
-
-  # new features
-  SFNode [in,out] normalTexture NULL # Allowed: X3DSingleTextureNode
-  SFInt32 [in,out] normalTextureChannel -1
-
-  SFColor [in,out] emissiveColor  0 0 0 [0, 1] # this field is moved from Material to this node
-  SFNode [in,out] emissiveTexture NULL # Allowed: X3DSingleTextureNode
-  SFInt32 [in,out] emissiveTextureChannel -1 
-}
-```
-
-`normalTexture` provides normals over a surface. 
-
-* Each normal is a 3D vector (direction). XYZ of each normal can be calculated (usually in the fragment shader) from texture RGB color, using an equation `normal.xyz = texture.rgb * vec3(2,2,2) - vec3(1,1,1)`. That is, red color component is linearly mapped from [0..1] to [-1..1] range and represents the X axis of the normal vector. Analogously green component is mapped to Y, and blue component is mapped to Z.
-
-* The normals are provided in the *tangent space*. In tangent space, (0,0,1) vector is pointing perfectly outward (orthogonally) from a polygon. The vectors (1,0,0) and (0,1,0) point along the surface, in the direction determined by how the normalmap texture coordinates are applied. (TODO: explain this better.)
-
-* Note (this may help clarify some doubts about the above statements): A correct normalmap texture is typically blueish, since most of the normals on a more-or-less smooth surface revolve around (0,0,1), thus the texture colors revolve around (0.5,0.5,1).
-
-* Note that the per-vertex or per-face normal vectors (as provided in the `Normal` node) still matter, even when normalmap is used. The normalmap is expressed in "tangent space", in which the (0,0,1) vector is equivalent to the normal vector provided per-face or per-vertex. 
-
-- In the future we may add to the standard a way to provide explicit "tangent" vector. Then implementation has both "tangent" and "normal" vector explicitly given, and can calculate "bitangent" vector by a cross-product. The "tangent", "bitangent" and "normal" vectors together define the 3 axes on the "tangent space". Right now, the implementation should simply calculate tangent vectors using a standard algorithm (various tools advise or follow the "MikkTSpace algorithm", see glTF: https://github.com/KhronosGroup/glTF/tree/master/specification/2.0 , Blender: https://archive.blender.org/wiki/index.php/Dev:Shading/Tangent_Space_Normal_Maps/ ).
-
-Authors should provide `normalTexture` alpha channel as opaque (for max cross-browser compatibility), unless author wishes to use some browser-specific extension. That is, the texture file should either have no alpha channel, and have it filled with value = 1.0. Browsers shall either ignore this alpha channel, or use it for browser-specific enhancements.
+That is, the texture file should either have no alpha channel, 
+and have it filled with value = 1.0. Browsers shall either ignore this alpha channel, 
+or use it for browser-specific enhancements.
 
 The `normalTextureChannel` specifies which texture coordinates are to be used by this texture. See the description of "Choosing a texture coordinate channel" in the section above about `xxxTextureChannel` fields.
 
@@ -93,15 +71,13 @@ The `normalTextureChannel` specifies which texture coordinates are to be used by
 
 - Generally, stuff that isn't related to lighting model (Phong or PBR) goes here.
 
-The `emissiveTexture` RGB channel is multiplied with the `emissiveColor` to yield the `emissive` parameter. It's exact interpretation of the `emissive` parameter depends on the lighting model (see below for interpretation in case of `PhysicalMaterial`, and see the existing "Lighting" component for interpretation in case of Phong `Material`). If the `emissiveTexture` is NULL, then `emissive` parameter is just equal to `emissiveColor`.
+--- 
+
+not necessary to add to spec:
 
 Note: `emissiveColor` and `emissiveTexture` defined this way are 
 1. backward-compatible with existing X3D 3, that has `emissiveColor` (default zero) in `Material`
 2. trivially compatible with glTF 2.0, that has `emissiveFactor` (default zero) and `emissiveTexture`.
-
-TODO: Summing up this node with `PhysicalMaterial`, we miss one property of glTF material: `occlusionTexture`.
-
-TODO: Should we move `transparency` to this node too? Currently `Material` and `PhysicalMaterial` both define `transparency` in the same way. Is there a future use-case for materials without a `transparency` field? If not, just move `transparency` here.
 
 ## Enhanced Material node
 
