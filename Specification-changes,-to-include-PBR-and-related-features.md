@@ -271,26 +271,7 @@ TODO: Check how X3DOM matches the glTF-suggested lighting equations to calculate
 
 ## New GenericTwoSidedMaterial
 
-TODO: A better name? "Generic" prefix seems not precise enough.
-
-```
-GenericTwoSidedMaterial : X3DMaterialNode {
-  SFNode [in,out] front NULL # Allowed: X3DOneSidedMaterialNode
-  SFNode [in,out] back NULL # Allowed: X3DOneSidedMaterialNode
-}
-```
-
-This a new, more generalized version of the standard `TwoSidedMaterial`.
-
-The following situations are allowed (rendering result is undefined in other cases) :
-
-- `front` and `back` are both `NULL`,
-- `front` and `back` both point to a `Material` node (thus, use Phong lighting model),
-- `front` and `back` both point to a `PhysicalMaterial` node (thus, use PBR).
-
-In other words, both `front` and `back` should point to a material node of the same final class.
-
-A `GenericTwoSidedMaterial` with both `front` and `back` equal `NULL` behaves exactly like a `NULL` value provided to `Appearance.material`. In other words, shape is unlit.
+<p>TODO, see <a href="https://github.com/michaliskambi/x3d-tests/wiki/Specification-changes,-to-include-PBR-and-related-features">plans</a>.
 
 # 4th wave: environment lights
 
