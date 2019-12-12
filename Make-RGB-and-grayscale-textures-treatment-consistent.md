@@ -50,6 +50,8 @@ _That is why we advise the existing browsers to keep their current behavior (wha
 
 (Yes, it means that X3D 4 specification advises to ignore one paragraph of X3D 3 specification. I do not think it is practical to advise anyone to follow X3D 3 specification behavior of RGB/grayscale, since existing browsers do not follow it, so you do not gain any interoperability.)
 
+Note about above from talk with Don and Richard: This is not necessary. X3D 4 spec talks about how to interpret X3D 4 files, that's it. Advises how to implement it, live above, should be outside.
+
 The exact new equations, that constitute the proposed specification change, are shown at the end of this document. They account for the `Color` node, and specify what to do with alpha channel too (see the discussion lower on this page about alpha).
 
 # Testcase
@@ -235,3 +237,10 @@ In case `ColorRGBA` node is present:
 This all follows the X3D specification of `ColorRGBA` node, as I understand it. I don't propose any changes around `ColorRGBA` node. The rule is this: If `ColorRGBA` node is present, then:
 1. `ColorRGBA` provides an alpha value that is *always* multiplied with the texture alpha value. 
 2. And `Material.transparency` is ignored.
+
+# Links
+
+- X-ITE: https://github.com/create3000/x_ite/issues/50
+- X3DOM: https://github.com/x3dom/x3dom/issues/993
+- CGE: This very page is by CGE author :)
+- FreeWRL: Doug said "agree" on x3d-public
