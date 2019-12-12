@@ -238,7 +238,7 @@ This all follows the X3D specification of `ColorRGBA` node, as I understand it. 
 1. `ColorRGBA` provides an alpha value that is *always* multiplied with the texture alpha value. 
 2. And `Material.transparency` is ignored.
 
-# Links
+# Implementors seem to agree
 
 - X-ITE: https://github.com/create3000/x_ite/issues/50
 - X3DOM: https://github.com/x3dom/x3dom/issues/993
