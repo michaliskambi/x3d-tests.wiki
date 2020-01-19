@@ -23,7 +23,7 @@ Table of Contents:
 * [2nd wave: Add physical-based rendering (PBR) material](#2nd-wave-add-physical-based-rendering-pbr-material)
   * [New PhysicalMaterial node](#new-physicalmaterial-node)
 * [3rd wave: allow 2-sided materials to benefit from previous waves enhancements](#3rd-wave-allow-2-sided-materials-to-benefit-from-previous-waves-enhancements)
-  * [New GenericTwoSidedMaterial](#new-generictwosidedmaterial)
+  * [New two-sided material](#new-twosidedmaterial)
 * [4th wave: environment lights](#4th-wave-environment-lights)
 
 # 1st wave: enhancements to materials and texturing
@@ -245,9 +245,9 @@ TODO: Check how X3DOM matches the glTF-suggested lighting equations to calculate
 
 # 3rd wave: allow 2-sided materials to benefit from previous waves enhancements
 
-## New GenericTwoSidedMaterial
+## New two-sided material
 
-Details inside X3Dv4 spec now, in Web3d GitHub repo.
+Details inside X3Dv4 spec now, in Web3d GitHub repo. Maybe `TwoSidedAnyMaterial`, maybe just `SFBool twoSided`.
 
 # 4th wave: environment lights
 
