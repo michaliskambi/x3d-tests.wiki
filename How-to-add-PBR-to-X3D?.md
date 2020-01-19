@@ -366,7 +366,7 @@ To make it clear:
 
 **This is an old diiscussion. My current conclusion is: yes, force the xxxTextureChannel to be >= 0! The reason is at the end.**
 
-Because having -1 as a possibility (even a default) makes things safer when you add new textures.
+Having -1 as a possibility (even a default) makes things safer when you add new textures.
 
 Consider this definition:
 
