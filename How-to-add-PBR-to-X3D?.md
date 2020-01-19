@@ -364,6 +364,8 @@ To make it clear:
 
 # Why not force the xxxTextureChannel to be >= 0?
 
+**This is an old diiscussion. My current conclusion is: yes, force the xxxTextureChannel to be >= 0! The reason is at the end.**
+
 Because having -1 as a possibility (even a default) makes things safer when you add new textures.
 
 Consider this definition:
@@ -426,6 +428,11 @@ Shape {
 }
 ```
 
-The drawback of current approach is somewhat more work for the implementation. You need to track "does drawing this shape require default texture coordinates" (which is now dictated by `Material` fields, not only `Appearance.texture` and `texCoord` state) and create these coordinates if necessary (and pass to GPU).
+**Counter-argument, to force xxxTextureChannel >= 0**:
 
-Note: previously browsers could just follow the logic "generate default coordinates if `texCoord` is empty, or it contains empty `MultiTextureCoordinate`", so decision was limited to geometry node. In the worst case, it meant generating useless coordinates (if `Appearance.texture` was `NULL`). This logic will not work now. If you have to decide about it (whether to generate default coordinates) without looking outside of geometry node, you should just generate them always. Again, in the worst case, you just generate useless coordinates.
+The drawback of allowing -1 is somewhat more work for the implementation. You need to track "does drawing this shape require default texture coordinates" (which is now dictated by `Material` fields, not only `Appearance.texture` and `texCoord` state) and create these coordinates if necessary (and pass to GPU).
+
+Without this, browsers could just follow the logic "generate default coordinates if `texCoord` is empty, or it contains empty `MultiTextureCoordinate`", so decision was limited to geometry node. In the worst case, it meant generating useless coordinates (if `Appearance.texture` was `NULL`). This logic will not work now. If you have to decide about it (whether to generate default coordinates) without looking outside of geometry node, you should just generate them always. Again, in the worst case, you just generate useless coordinates.
+
+This is important for browsers that use "proxy" methods, to internally display primitive shapes (like `Sphere`, `Cylinder` etc.) using a versatile `IndexedFaceSet`. When generating `IndexedFaceSet`, a decision must be made "do we generate default texture coordinates". This applies to CGE, and probably to FreeWRL, InstantReality, X3DOM... (I'm making conclusions from various things written on X3D mailing lists and X3D extensions. It seems many browsers implement "proxy" for primitives.)
+
