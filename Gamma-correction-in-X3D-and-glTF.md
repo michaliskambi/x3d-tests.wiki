@@ -56,7 +56,7 @@ main()
 }
 ```
 
-Below is lighting calculation (Phong lighting model) with gamma correction, assuming that both material parameters and textures need the sRGB transfer (`pow(x,2.2)`) applied. As far as I understand, this is what X3DOM does for gamma="linear".
+Below is lighting calculation (Phong lighting model) with gamma correction, assuming that both material parameters and textures need the sRGB transfer (`pow(x,2.2)`) applied. As far as I understand, this is what X3DOM does for gamma="linear". As you can see, the modifications boil down to adding appropriate `pow` calls at the very beginning and very end of the calculations.
 
 ```c
 main()
