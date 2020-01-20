@@ -45,7 +45,8 @@ main()
 {
   md = Material.diffuseColor * texture2D(Material.diffuseTexture);
   ms = Material.specularColor * texture2D(Material.specularTexture); // specularTexture is new in X3Dv4
-  result = Material.emissiveColor * texture2D(Material.emissiveTexture); // emissiveTexture is new in X3Dv4
+  me = Material.emissiveColor * texture2D(Material.emissiveTexture); // emissiveTexture is new in X3Dv4
+  result = me;
   for i = 0 to lights.count - 1 do 
   {
     result += md * lights[i].color * diffuseFunction(normal, point - light[i].position);
@@ -62,7 +63,8 @@ main()
 {
   md = pow(Material.diffuseColor * texture2D(Material.diffuseTexture), 2.2);
   ms = pow(Material.specularColor * texture2D(Material.specularTexture), 2.2);
-  result = pow(Material.emissiveColor * texture2D(Material.emissiveTexture), 2.2);
+  me = pow(Material.emissiveColor * texture2D(Material.emissiveTexture), 2.2);
+  result = me;
   for i = 0 to lights.count - 1 do 
   {
     result += md * lights[i].color * diffuseFunction(normal, point - light[i].position);
