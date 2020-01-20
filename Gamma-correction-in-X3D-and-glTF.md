@@ -1,4 +1,5 @@
 * [What is gamma correction](#what-is-gamma-correction)
+   * [Pseudo-code](#pseudo-code)
 * [X3D](#x3d)
 * [X3DOM](#x3dom)
 * [CGE](#cge)
@@ -34,6 +35,42 @@ More info:
 * https://gamedevelopment.tutsplus.com/articles/gamma-correction-and-why-it-matters--gamedev-14466
 
 Note that tone mapping is often related, but it has a different purpose: "gamma correction" is about making lighting calculations correct, while "tone mapping" is about enhancing the result in a visually-pleasing way. See https://en.wikipedia.org/wiki/Tone_mapping .
+
+## Pseudo-code
+
+This is lighting calculation (Phong lighting model) without gamma correction:
+
+```c
+main()
+{
+  md = Material.diffuseColor * texture2D(Material.diffuseTexture);
+  ms = Material.specularColor * texture2D(Material.specularTexture); // specularTexture is new in X3Dv4
+  result = Material.emissiveColor * texture2D(Material.emissiveTexture); // emissiveTexture is new in X3Dv4
+  for i = 0 to lights.count - 1 do 
+  {
+    result += md * lights[i].color * diffuseFunction(normal, point - light[i].position);
+    result += ms * lights[i].color * specularFunction(normal, point - light[i].position, point - camera);
+  }
+  gl_FragColor = result;
+}
+```
+
+Below is lighting calculation (Phong lighting model) with gamma correction, assuming that both material parameters and textures need the sRGB transfer (`pow(x,2.2)`) applied. As far as I understand, this is what X3DOM does for gamma="linear".
+
+```c
+main()
+{
+  md = pow(Material.diffuseColor * texture2D(Material.diffuseTexture), 2.2);
+  ms = pow(Material.specularColor * texture2D(Material.specularTexture), 2.2);
+  result = pow(Material.emissiveColor * texture2D(Material.emissiveTexture), 2.2);
+  for i = 0 to lights.count - 1 do 
+  {
+    result += md * lights[i].color * diffuseFunction(normal, point - light[i].position);
+    result += ms * lights[i].color * specularFunction(normal, point - light[i].position, point - camera);
+  }
+  gl_FragColor = pow(result, 1 / 2.2);
+}
+```
 
 # X3D
 
