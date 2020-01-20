@@ -25,7 +25,7 @@ Short version: To be correct (this is called "linear workflow"):
 
 AD 1 - Note that it can be avoided if you know that the input is already provided in proper space for "linear workflow" (i.e. they represent real physical values, not caring how would they display on a typical monitor). Some software (Blender) has per-texture settings to tell _"this texture is already in linear space, no need to convert it"_.
 
-AD 1 - In theory, you could also do `pow(x,2.2)` for inputs from explicit vector parameters like `Material.diffuseColor`. Or glTF `baseColorFactor`. It depends on whether you expect values like `Material.diffuseColor` to be specified in "sRGB color space", or in "linear color space". In practice, both X3DOM and glTF sample implementation assume that it explicit parameters (like X3D `Material.diffuseColor` or glTF `baseColorFactor`) are already in proper space, so they don't apply `pow(x,2.2)` on them.
+AD 1 - In theory, you could also do `pow(x,2.2)` for inputs from explicit vector parameters like X3D `Material.diffuseColor` or glTF `baseColorFactor` (which will be `PhysicalMaterial.baseColor` in X3Dv4). It depends on whether you expect these values to be specified in "sRGB color space" or in "linear color space". In practice, both X3DOM and glTF sample implementation assume that such explicit parameters (like X3D `Material.diffuseColor` or glTF `baseColorFactor`) are already in "linear space", so they don't apply `pow(x,2.2)` on them.
 
 AD 1 - Of course this operation only applies to RGB components of colors (because they are physically-incorrect in most images, to display properly on typical monitors). Alpha should be left unmodified.
 
