@@ -8,6 +8,7 @@
    * [glTF sample implementation closer look](#gltf-sample-implementation-closer-look)
    * [glTF specification prose, 2](#gltf-specification-prose-2)
    * [glTF specification prose, 3](#gltf-specification-prose-3)
+* [Unity](#unity)
 * [Summary](#summary)
 
 
@@ -19,12 +20,14 @@ https://blog.molecular-matters.com/2011/11/21/gamma-correct-rendering/
 
 Short version: To be correct (this is called "linear workflow"):
 
-1. you should do "pow(x, 2.2)" when reading colors from inputs (textures, explicit vector parameters like `Material.diffuseColor`)
+1. you should do "pow(x, 2.2)" when reading colors from inputs (like textures)
 2. you should do "pow(x, 1 / 2.2)" as last step before storing pixel color in color buffer
 
-AD 1 - Note that it can be avoided (for textures and/or explicit parameters) if you know that they are already provided in proper space for "linear workflow" (i.e. they represent real physical values, not caring how would they display on typical monitor). 
+AD 1 - Note that it can be avoided if you know that the input is already provided in proper space for "linear workflow" (i.e. they represent real physical values, not caring how would they display on a typical monitor). Some software (Blender) has per-texture settings to tell _"this texture is already in linear space, no need to convert it"_.
 
-AD 1 - Of course this operation only applies to RGB components of colors (because they are physically-incorrect in most images, to display properly on typical monitors). Alpha is untouched.
+AD 1 - In theory, you could also do `pow(x,2.2)` for inputs from explicit vector parameters like `Material.diffuseColor`. Or glTF `baseColorFactor`. It depends on whether you expect values like `Material.diffuseColor` to be specified in "sRGB color space", or in "linear color space". In practice, both X3DOM and glTF sample implementation assume that it explicit parameters (like X3D `Material.diffuseColor` or glTF `baseColorFactor`) are already in proper space, so they don't apply `pow(x,2.2)` on them.
+
+AD 1 - Of course this operation only applies to RGB components of colors (because they are physically-incorrect in most images, to display properly on typical monitors). Alpha should be left unmodified.
 
 AD 1 and 2 - There are OpenGL extensions to avoid doing these operations (texture formats, FBO formats), by declaring texture/buffer format as SRGB. See https://en.wikipedia.org/wiki/SRGB for links to OpenGL extensions.
 
@@ -56,14 +59,14 @@ main()
 }
 ```
 
-Below is lighting calculation (Phong lighting model) with gamma correction, assuming that both material parameters and textures need the sRGB transfer (`pow(x,2.2)`) applied. As far as I understand, this is what X3DOM does for gamma="linear". As you can see, the modifications boil down to adding appropriate `pow` calls at the very beginning and very end of the calculations.
+Below is lighting calculation (Phong lighting model) with gamma correction, assuming that textures need the sRGB transfer (`pow(x,2.2)`) applied. As far as I understand, this is what X3DOM does for gamma="linear". As you can see, the modifications boil down to adding appropriate `pow` calls at the very beginning and very end of the calculations.
 
 ```c
 main()
 {
-  md = pow(Material.diffuseColor * texture2D(Material.diffuseTexture), 2.2);
-  ms = pow(Material.specularColor * texture2D(Material.specularTexture), 2.2);
-  me = pow(Material.emissiveColor * texture2D(Material.emissiveTexture), 2.2);
+  md = Material.diffuseColor * pow(texture2D(Material.diffuseTexture), 2.2);
+  ms = Material.specularColor * pow(texture2D(Material.specularTexture), 2.2);
+  me = Material.emissiveColor * pow(texture2D(Material.emissiveTexture), 2.2);
   result = me;
   for i = 0 to lights.count - 1 do 
   {
@@ -82,9 +85,21 @@ X3D spec doesn't say anything about whether you should do gamma-correction (TODO
 
 https://doc.x3dom.org/tutorials/lighting/gamma/index.html
 
-Important: _All textures and RGB colors are assumed to be gamma coded (the norm for 99.9% of image material)_. As I understand: This means that in case of `Environment.gammaCorrectionDefault="linear"`, they do "pow(x, 2.2)" on all inputs:
-- including colors sampled from textures, 
-- including colors from `Material.diffuseColor` etc.
+Important: _All textures and RGB colors are assumed to be gamma coded (the norm for 99.9% of image material)_. 
+
+Later analysis of X3DOM source code by Andreas Plesch reveals that actually the conversion is applied only to textures, *not* to material vectors like `diffuseColor`.
+
+From Andreas Plesch, analysis what happens in shader when `Environment.gammaCorrectionDefault="linear"` is used:
+
+- Default shader for x3dom dirst decodes Gamma: https://github.com/x3dom/x3dom/blob/810d5cd36f766bd9161f79881cab24dc6771aba5/src/shader/ShaderDynamic.js#L818
+
+- Decoding is don only for textures, judging from the shader code. So this behaviour seems to follow the glTF convention of treating textures differently from straight color values.
+
+- Decoding means pow(color, 2,2): https://github.com/x3dom/x3dom/blob/b27bda43ee1662bb7cf3488d16051477a99d7601/src/shader/ShaderParts.js#L183
+
+- Then it goes through lighting and at the very end it encodes again: https://github.com/x3dom/x3dom/blob/810d5cd36f766bd9161f79881cab24dc6771aba5/src/shader/ShaderDynamic.js#L1270
+
+- Encoding means pow(color, 1/2.2). This is applied regardless of the origin of the color.
 
 # CGE
 
@@ -171,7 +186,7 @@ glTF also says:
 
 _Implementation Note: Color primaries define the interpretation of each color channel of the color model, particularly with respect to the RGB color model. In the context of a typical display, color primaries describe the color of the red, green and blue phosphors or filters. The same primaries are also defined in Recommendation ITU-R BT.709. Since the overwhelming majority of currently used consumer displays are using the same primaries as default, client implementations usually do not need to convert color values. Future specification versions or extensions may allow other color primaries (such as P3) or even provide a way of embedding custom color profiles._
 
-I think the above paragraph just means "most existing dislays use CRT". It doesn't really say whether the renderer should or not should not do gamma correction.
+I think the above paragraph just means "most existing displays use CRT". It doesn't really say whether the renderer should or not should not do gamma correction.
 
 So, as far as I understand, the above paragraph doesn't say anything particularly interesting for us.
 
@@ -186,18 +201,27 @@ It seems their lighting spec doesn't explicitly say to use "linear workflow" (i.
 - https://github.com/KhronosGroup/glTF/tree/master/extensions/2.0/Vendor/EXT_lights_image_based
 - https://github.com/KhronosGroup/glTF/tree/master/extensions/2.0/Khronos/KHR_lights_punctual
 
+# Unity
+
+https://docs.unity3d.com/Manual/LinearRendering-LinearOrGammaWorkflow.html
+
+They have "linear" and "none" ("none" seems to be called just "gamma") workflows. The description seems to be complicated by the fact that they do "linear" using proper hardware help (I assume this means using GPU features for sRGB textures/buffers).
+
+See also:
+- https://docs.unity3d.com/Manual/LinearLighting.html
+- https://forum.unity.com/threads/gamma-vs-linear-space.613294/ (some nice comments/links from "Lurking-Ninja" there)
+
+TODO: What is default?
 
 # Summary
 
 - treatment of textures **matches** between "glTF sample implementation" and "X3DOM with `Environment.gammaCorrectionDefault=linear`. They both apply `pow(x,2.2)` to it.
 
-- treatment of explicit parameters (like `diffuseColor` in X3D, `baseColorFactor` in glTF) **differs** between "glTF sample implementation" and "X3DOM with `Environment.gammaCorrectionDefault=linear`. X3DOM will do `pow(x,2.2)` on them, glTF will not.
+- treatment of explicit parameters (like `diffuseColor` in X3D, `baseColorFactor` in glTF) **also matches** between "glTF sample implementation" and "X3DOM with `Environment.gammaCorrectionDefault=linear`. Neither X3DOM nor glTF do `pow(x,2.2)` on them.
 
 What to do in X3Dv4?
 
-- textures should definitely be assumed in sRGB
-- undecided about material parameters. 
-
-    X3DOM approach is simpler: just do `pow(x,2.2)` on all inputs. 
-
-    But it means that glTF -> X3D converter should change `baseColor` vector to apply `pow(x,1/2.2)` (only to later do `pow(x,2.2)` when reading it for rendering).
+- Be compatible with glTF, be compatible with X3DOM tested approach:
+    - textures should use sRGB transfer function
+    - material parameters should *not* use sRGB transfer function
+- What should be the default? Do gamma or not?
