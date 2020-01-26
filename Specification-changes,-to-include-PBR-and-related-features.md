@@ -103,6 +103,8 @@ This adds a new feature (to "Shape" component):
 
 This is now moved to PR on https://github.com/Web3DConsortium/X3D/pull/8
 
+glTF says: """In addition to the material properties, if a primitive specifies a vertex color using the attribute semantic property COLOR_0, then this value acts as an additional linear multiplier to baseColor.""" This is not consistent with our Color nodes, that replace.
+
 TODO: Define exact equations for lighting using the above terms. The equations for lighting (I see that they are non-normative in glTF) are in https://github.com/KhronosGroup/glTF/tree/master/specification/2.0#appendix-b-brdf-implementation .
 
 Note: this node, deliberately, uses the same terms with the same interpretation as [glTF 2.0 material](https://github.com/KhronosGroup/glTF/tree/master/specification/2.0#metallic-roughness-material). Converting glTF 2.0 material with model "pbrMetallicRoughness" to the X3D node `PhysicalMaterial` is a straightforward copy of the relevant fields.
