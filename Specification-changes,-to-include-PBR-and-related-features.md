@@ -81,92 +81,17 @@ Note: `emissiveColor` and `emissiveTexture` defined this way are
 
 ## Enhanced Material node
 
-```
-Material : X3DOneSidedMaterialNode {
-  # See current X3D specification for existing Material fields
+This is now moved to PR on https://github.com/Web3DConsortium/X3D/pull/8
 
-  # Note that it descends from X3DOneSidedMaterialNode,
-  # so contains also new normalXxx and emissiveXx fields
+Comments left from it:
 
-  # New fields
-  SFNode [in,out] ambientTexture NULL # Allowed: X3DSingleTextureNode
-  SFInt32 [in,out] ambientTextureChannel -1
-  SFNode [in,out] diffuseTexture NULL # Allowed: X3DSingleTextureNode
-  SFInt32 [in,out] diffuseTextureChannel -1
-  SFNode [in,out] specularTexture NULL # Allowed: X3DSingleTextureNode
-  SFInt32 [in,out] specularTextureChannel -1
-  SFNode [in,out] shininessTexture NULL # Allowed: X3DSingleTextureNode
-  SFInt32 [in,out] shininessTextureChannel -1
-}
-```
-
-The RGB channels of `diffuseTexture`, `specularTexture` and `emissiveTexture` are multiplied by the corresponding `diffuseColor`, `specularColor`, `emissiveColor` before being used in the current lighting calculation. 
-
-The `shininessTexture` and `ambientTexture` are treated as intensity (grayscale) textures. Their intensity is multiplied with the (accordingly) `shininess` (once it's normalized to [0..1] range) or `ambientIntensity` factor of the `Material`. Authors should either provide a grayscale texture file for these textures, or an RGB texture with all 3 components (red, green, blue) equal.
-
-* Note that the `Material` node still follows the existing Phong lighting calculation as specified in X3D. The above parameters just allow to provide these values in more detailed fashion, e.g. this way the material may be partially shiny, partially matte.
-
-* Note that the `ambientIntensity` is multiplied with `diffuseColor`, according to the existing X3D 3 spec. After our modifications, both of them can be affected by textures. This means that the final equation for `ambient` term in lighting model is `vec3(ambientIntensity) * ambientTexture.rgb * diffuseColor * diffuseTexture.rgb`. 
-
-    An obvious optimization in the shader implementation is it calculate `diffuse = diffuseColor * diffuseTexture.rgb` once, before the rest of the lighting equation, then calculate `ambient = ambientIntensity * ambientTexture.rgb * diffuse`.
-
-The alpha channel of a `diffuseTexture` is multiplied by the _Material alpha_, where _alpha_ is just another  term for "opacity" and equals `1.0 - transparency`. 
-
-* Note: The `diffuseTexture` is actually `diffuseAlphaTexture`, CommonSurfaceShader even has a name `multiDiffuseAlphaTexture` for it. But calling it as such seems to be more confusing than helpful. 
+* Note: The `diffuseTexture` is actually `diffuseAlphaTexture`, CommonSurfaceShader even has a name `multiDiffuseAlphaTexture` for it. But calling it as such seems to be more confusing than helpful.
 
 * This is consistent with glTF that says it's `baseColorTexture` alpha is just used for the final alpha used for rendering. `PhysicalMaterial.baseTexture` will be consistent with `Material.diffuseTexture` in this regard.
 
-The alpha channel of the other textures (`ambientTexture`, `specularTexture`, `emissiveTexture`, `shininessTexture`): 
-
-* This follows the same pattern as `normalTexture` alpha documented above.
-
-* Authors should provide alpha as opaque (for max cross-browser compatibility), unless author wishes to use some browser-specific extension. That is, the texture file should either have no alpha channel, and have it filled with value = 1.0. Browsers shall either ignore this alpha channel, or use it for browser-specific enhancements.
-
 ## Clarify what happens with Appearance.texture and MultiTextureXxx nodes
 
-New models, whenever possible, are advised to provide textures only using the new texture "slots" inside the material, `Material.xxxTexture` fields (and models using custom shaders should continue to provide textures to shaders, as SFNode/MFNode fields inside shader nodes -- no change here). _This means that `MultiTexture` node and `Appearance.texture` field are deprecated in the new spec._
-
-(But `MultiTextureCoordinate` and `MultiTextureTransform` nodes are completely fine, still very useful, not deprecated.)
-
-_Reasoning_: The reasons why texture slots in materials allow only `X3DSingleTextureNode` (thus, `MultiTexture` is invalid there) are in https://github.com/michaliskambi/x3d-tests/wiki/How-to-add-PBR-to-X3D%3F#how-does-this-relate-to-the-existing-x3d-multi-texturing-nodes . In short, `MultiTexture` specification is poor, we don't need this complication (glTF and Unity materials don't have it), and we can later add this in new X3D versions without breaking anything.
-
-Be aware that new approach *does not* cover 100% of previous use-cases (in case you used `MultiTexture` with multiple textures). But the `MultiTexture` node and `Appearance.texture` will keep working in 100% backward-compatible manner. We will identify the relevant use-cases of `MultiTexture` and expose them in a better way in the future specification versions.
-
-The exact behavior of `MultiTexture` node and `Appearance.texture`, in light of above changes:
-
-A. If a texture is specified inside the `Appearance.texture`, but `Appearance.material` is `Material`, and the existing `Material.diffuseTexture` is not NULL, then `Appearance.texture` is ignored.
-
-B. Otherwise, if a texture is specified inside the `Appearance.texture`, but `Appearance.material` is `PhysicalMaterial`, and the existing `PhysicalMaterial.baseTexture` is not NULL, then `Appearance.texture` is ignored again.
-
-C. Otherwise, if a texture is specified inside the `Appearance.texture`, it shall:
-
-1. perform the same function as `Material.diffuseTexture` (if the `Appearance.material` is `Material`),
-2. or `PhysicalMaterial.baseTexture` (if the `Appearance.material` is `PhysicalMaterial`, coming in 2nd wave),
-3. or be applied on an unlit material (if the `Appearance.material` is NULL).
-
-Note about C.1 - Using the texture for "diffuse" follows the "Lighting" equations in X3D 3, so backward-compatibility is preserved.
-
-Note C.3 - The "unlit material" behaves exactly the same as `Appearance.material` = NULL case in the current specification. It can be equivalently expressed as a `Material` node that is "pure emissive".
-
-```
-Material {
-  ambientIntensity 0
-  diffuseColor 0 0 0
-  specularColor 0 0 0
-  emissiveColor 1 1 1
-  # the rest of the fields are equal to their default values
-}
-```
-
-*Future note*: We may think about explicit `UnlitMaterial` node. glTF has it as an extension: https://github.com/KhronosGroup/glTF/tree/master/extensions/2.0/Khronos/KHR_materials_unlit . 
-
-*Implementation notes:* CGE right now auto-detects when a regular `Material` is "pure emissive" (has zero ambientIntensity, diffuse, specular) to optimize materials that satisfy these conditions, and in some cases (e.g. unlit 2D games) this makes a huge difference in efficiency. I would encourage other implementations to try it also.
-
-Note about C - In this case, the values of `Material.diffuseTextureChannel` or `PhysicalMaterial.baseTextureChannel` are ignored. The texture coordinates/transformations are chosen following X3D multi-texturing spec (which is actually very consistent with what we do in case of `xxxTextureChannel` fields). *This allows full backward-compatibility, even when the Appearance.texture is MultiTexture.*
-
-* In this case geometry `texCoord` will probably be a single node, `MultiTextureCoordinate`, and `Appearance.textureTransform` will probably be a single node (or nothing), `MultiTextureTransform`. 
-
-* The result of multi-texture mixing (multiplying, adding, and more) shall be calculated and used for a "diffuse" factor in the lighting equations, in case of Phong lighting. This is 100% backward-compatible.
+This is now moved to PR on https://github.com/Web3DConsortium/X3D/pull/8
 
 # 2nd wave: Add physical-based rendering (PBR) material
 
@@ -176,62 +101,7 @@ This adds a new feature (to "Shape" component):
 
 ## New PhysicalMaterial node
 
-```
-PhysicalMaterial : X3DOneSidedMaterialNode {
-  # Note that it descends from X3DOneSidedMaterialNode,
-  # so contains also new normalXxx and emissiveXx fields
-
-  # New fields
-  SFFloat [in,out] transparency 0 # Allowed range:  [0,1]
-
-  SFColor [in,out] baseColor 1 1 1 # Allowed range: [0,1]
-  SFNode [in,out] baseTexture NULL # Allowed: X3DSingleTextureNode
-  SFInt32 [in,out] baseTextureChannel -1
-
-  SFFloat [in,out] metallicFactor 1 # Allowed range: [0,1]
-  SFFloat [in,out] roughnessFactor 1 # Allowed range: [0,1]
-  SFNode [in,out] metallicRoughnessTexture NULL # Allowed: X3DSingleTextureNode
-  SFInt32 [in,out] metallicRoughnessTextureChannel -1
-}
-```
-
-The `PhysicalMaterial` configures the parameters to calculate lighting using physical-based equations. It can be used in the same place as `Material`: inside `Appearance.material`.
-
-For the purpose of the following specification, we define:
-
-* `base` (RGB color) to be a multiplication of `baseTexture` RGB channel with the `baseColor`.
-* `metallic` to be a multiplication of `metallicFactor` with the _Blue_ texture channel of `metallicRoughnessTexture`.
-* `roughness` to be a multiplication of `roughnessFactor` with the _Green_ texture channel of `metallicRoughnessTexture`.
-
-If the `baseTexture` is NULL, then `base` is just equal to `baseColor`. If the `metallicRoughnessTexture` is NULL, then `metallic` and `roughness` are just equal to `metallicFactor` and `roughnessFactor`.
-
-The _Red_ and _Alpha_ channels of the `metallicRoughnessTexture` are ignored.
-
-The final alpha, used for blending or alpha-test, is calculated as `baseTexture` alpha channel multiplied with the opacity (`1.0 - transparency`). This is consistent with the behaviour of `diffuseColor`, `diffuseTexture` and `transparency` on Phong `Material`.
-
-The material parameters define inputs for [BRDF](https://en.wikipedia.org/wiki/Bidirectional_reflectance_distribution_function).
-
-TODO: The following is for now just directly copied from the glTF specification:
-
-> The metallic-roughness material model is defined by the following properties:
->
-> * baseColor - The base color of the material
-> * metallic - The metalness of the material
-> * roughness - The roughness of the material
->
-> The base color has two different interpretations depending on the value of metalness. When the material is a metal, the base color is the specific measured reflectance value at normal incidence (F0). For a non-metal the base color represents the reflected diffuse color of the material. In this model it is not possible to specify a F0 value for non-metals, and a linear value of 4% (0.04) is used.
->
-> The following equations show how to calculate bidirectional reflectance distribution function (BRDF) inputs (cdiff, F0, ?) from the metallic-roughness material properties. In addition to the material properties, if a primitive specifies a vertex color using the attribute semantic property COLOR_0, then this value acts as an additional linear multiplier to baseColor.
->
-> const dielectricSpecular = rgb(0.04, 0.04, 0.04)
->
-> const black = rgb(0, 0, 0)
->
-> cdiff = lerp(baseColor.rgb * (1 - dielectricSpecular.r), black, metallic)
->
-> F0 = lerp(dieletricSpecular, baseColor.rgb, metallic)
->
-> ? = roughness ^ 2
+This is now moved to PR on https://github.com/Web3DConsortium/X3D/pull/8
 
 TODO: Define exact equations for lighting using the above terms. The equations for lighting (I see that they are non-normative in glTF) are in https://github.com/KhronosGroup/glTF/tree/master/specification/2.0#appendix-b-brdf-implementation .
 
