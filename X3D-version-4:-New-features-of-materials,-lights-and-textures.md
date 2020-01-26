@@ -11,6 +11,8 @@ It allows to specify:
 
 Reasons: New useful features :) These are common features in modern 3D graphics.
 
+Implementors note: `emissiveColor` is moved here, from `Material`.
+
 # `Material` node extended to specify textures
 
 `Material` node now includes fields to configure all it's parameters by textures. The texture field names are deliberately consistent with the scalar/vector field names.
@@ -24,7 +26,7 @@ So you get new `Material` fields like:
 
 Reasons: Ability to configure every material "slot" by a texture is a popular feature now in 3D graphics, present also in Blender, Unity materials, as well as [CommonSurfaceShader](https://castle-engine.io/x3d_implementation_texturing_extensions.php#section_ext_common_surface_shader). It is also consistent with new `PhysicalMaterial`.
 
-Backward compatibility: 100%. You can still specify textures within `Apperance.texture`, they will work as before (will be applied to diffuse). `Material` node still performs Phong shading, 100% compatible with X3D 3.
+Backward compatibility: 100%. You can still specify textures within `Appearance.texture`, they will work as before (will be applied to diffuse). And `Material` node still performs Phong shading, 100% compatible with X3D 3.
 
 # New `PhysicalMaterial` node
 
@@ -32,13 +34,15 @@ This node is an alternative to `Material` node (that is, you can place it within
 
 It has different parameters (and equations) than `Material` node.
 
-Reasons: This is a common feature on modern 3D graphics (Blender, Unity, Unreal Engine). Our `PhysicalMaterial` are also deliberately designed to "match" glTF 2.0 parameters, to allow converting glTF 2.0 into X3D nodes a straightforward process.
+Reasons: This is a common feature on modern 3D graphics (Blender, Unity, Unreal Engine, glTF -- some examples of software/formats that embrace physical lighting model). Our `PhysicalMaterial` is also deliberately designed to "match" glTF 2.0 parameters, to allow converting glTF 2.0 into X3D nodes a straightforward process.
 
-# New `GenericTwoSidedMaterial` node
+# New `TwoSidedAnyMaterial` node
 
 This an improved alternative to the existing `TwoSidedMaterial` node. It allows to use `PhysicalMaterial` for both mesh sides.
 
 Reason: Without this, physical-based lighting would be "crippled" compared to Phong lighting. `TwoSidedMaterial` allows to make two-sided Phong lighting, but there's no reasonably way to extend it to include PBR parameters. So we need to invent a new node.
+
+**Under discussion -- an alternative is to just deprecate/remove `TwoSidedMaterial` node.**
 
 # New `EnvironmentLight` node
 
