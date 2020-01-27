@@ -29,6 +29,7 @@ coordinates determined by "ProjectedTextureCoordinate", and 2nd texture layer co
 
 # TODO: Address how the projective texturing in spec affects existing textures
 
+TODO: Test how X_ITE answers questions below, they seem to implement PTM ( http://create3000.de/users-guide/components/#projectivetexturemapping ).
 
 When preparing example scenes for this component, I would suggest to
 address the question """how does projecting a texture work on a shape
