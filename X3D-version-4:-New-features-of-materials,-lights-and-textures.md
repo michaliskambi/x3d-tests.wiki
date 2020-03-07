@@ -15,7 +15,7 @@ Table of Contents:
 
 # Goals
 
-- Add [[Physical Based Rendering to X3D|Include PBR (PhysicalMaterial and related concepts) in the official X3D specification]]. For this, we add new X3D node `PhysicalMaterial`.
+- Add [[Physically-Based Rendering to X3D|Include PBR (PhysicalMaterial and related concepts) in the official X3D specification]]. For this, we add new X3D node `PhysicalMaterial`.
 
 - The specification of `PhysicalMaterial` is deliberately perfectly consistent with glTF -- so X3D benefits, and also browsers that want to support glTF format benefit, as now it's easy to handle glTF by converting it to X3D nodes "under the hood". 
 
@@ -107,7 +107,7 @@ Material : X3DMaterialNode {
 
 ## New `PhysicalMaterial` node
 
-This node is an alternative to `Material` node (that is, you can place it within `Appearance.material` slot). It indicates we should use physical-based calculation for lighting.
+This node is an alternative to `Material` node (that is, you can place it within `Appearance.material` slot). It indicates we should use physically-based calculation for lighting.
 
 It has different parameters (and equations) than `Material` node.
 
@@ -152,7 +152,7 @@ EnvironmentLight : X3DLightNode {
 
 `TwoSidedMaterial` node with `separateBackColor=TRUE` may have some usage. But it's only for Phong lighting. Adding `TwoSidedPhysicalMaterial` and `TwoSidedUnlitMaterial` would be cumbersome (to specify and implement), so instead `Appearance.backMaterial` will allow you to specify parameters for back faces. There are some limitations to make implementation easy (e.g. you cannot use Phong `Material` for front faces, and PBR `PhysicalMaterial` for back faces).
 
-*Reason:* Without this, physical-based lighting would be "crippled" compared to Phong lighting. 
+*Reason:* Without this, physically-based lighting would be "crippled" compared to Phong lighting. 
 
 ## Treatment of RGB and grayscale textures consistent
 
