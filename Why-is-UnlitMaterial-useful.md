@@ -1,5 +1,23 @@
 I propose adding a new node `UnlitMaterial` to the X3D v4.
 
+Table of Contents:
+
+* [What is it?](#what-is-it)
+* [How and where it is done?](#how-and-where-it-is-done)
+* [Why](#why)
+   * [General reason](#general-reason)
+   * [Ways to get "unlit" in X3D 3](#ways-to-get-unlit-in-x3d-3)
+   * [Interaction with Appearance.texture](#interaction-with-appearancetexture)
+   * [Interaction with Color and ColorRGBA nodes](#interaction-with-color-and-colorrgba-nodes)
+   * [Where is opacity (alpha)](#where-is-opacity-alpha)
+   * [What to do in Gouraud shading in X3D v4](#what-to-do-in-gouraud-shading-in-x3d-v4)
+   * [Ugly alternatives](#ugly-alternatives)
+* [Minor points](#minor-points)
+   * [Getting PointSet and LineSet with customizable colors, but still unlit, in X3D v4](#getting-pointset-and-lineset-with-customizable-colors-but-still-unlit-in-x3d-v4)
+   * [Adding "unlit" option doesn't complicate the spec](#adding-unlit-option-doesnt-complicate-the-spec)
+   * [glTF has such material too](#gltf-has-such-material-too)
+   * [Having UnlitMaterial allows to use the "main texture" concept in the implementation very consistently](#having-unlitmaterial-allows-to-use-the-main-texture-concept-in-the-implementation-very-consistently)
+
 # What is it?
 
 It's a material node that is always "unlit" (unaffected by lighting sources).
@@ -236,7 +254,7 @@ Athough their definition of it is has weird naming for fields ("unlit" material 
 
 Note that unlit material in glTF is affected by the vertex color (like our `Color`/`ColorRGBA`). So it's a good thing we addressed it above.
 
-# Having `UnlitMaterial` allows to use the "main texture" concept in the implementation very consistently
+## Having `UnlitMaterial` allows to use the "main texture" concept in the implementation very consistently
 
 - For Phong shading, "main texture" is the texture:
   - diffuseTexture for Material
