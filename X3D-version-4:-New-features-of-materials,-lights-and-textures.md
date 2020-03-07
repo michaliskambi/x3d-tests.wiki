@@ -154,7 +154,7 @@ EnvironmentLight : X3DLightNode {
 
 *Reason:* Without this, physical-based lighting would be "crippled" compared to Phong lighting. 
 
-# Treatment of RGB and grayscale textures consistent
+## Treatment of RGB and grayscale textures consistent
 
 Since X3D 4, the specification will *always* treat the "grayscale texture" the same as an "RGB texture with the red, green and blue components equal, on all pixels".
 
