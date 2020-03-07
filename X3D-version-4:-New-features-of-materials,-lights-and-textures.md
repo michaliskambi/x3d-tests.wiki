@@ -2,9 +2,9 @@ This is a summary of changes proposed by Michalis Kamburelis to X3Dv4.
 
 Table of Contents:
 
+* [Goals](#goals)
 * [Who am I?](#who-am-i)
 * [How do we do it?](#how-do-we-do-it)
-* [Goals](#goals)
 * [Details](#details)
    * [New X3DMaterialNode node with emissive and normalmap textures](#new-x3dmaterialnode-node-with-emissive-and-normalmap-textures)
    * [Material node extended to specify textures](#material-node-extended-to-specify-textures)
@@ -12,21 +12,6 @@ Table of Contents:
    * [New EnvironmentLight node](#new-environmentlight-node)
    * [New Appearance.backMaterial field, deprecate TwoSidedMaterial node](#new-appearancebackmaterial-field-deprecate-twosidedmaterial-node)
    * [Treatment of RGB and grayscale textures consistent](#treatment-of-rgb-and-grayscale-textures-consistent)
-
-# Who am I?
-
-I'm the author of [Castle Game Engine (CGE)](https://castle-engine.io/) and [view3dscene](https://castle-engine.io/view3dscene.php). Within CGE:
-
-- we use X3D nodes as a scene graph in our engine. In simple terms: you have an API to build/modify X3D nodes in our engine.
-- we also use X3D as a format to interchange assets (along with other formats, like glTF). 
-
-As of 2020-03-07, most of the changes described on this page are already implemented in CGE. The rest is in-progress. So you can download [view3dscene from snapshots](https://michalis.ii.uni.wroc.pl/view3dscene-snapshots/) to get X3D browser that supports most of these features *right now*.
-
-# How do we do it?
-
-The [pull request to the Web3D spec (only for Web3D members)](https://github.com/Web3DConsortium/X3D/pull/8) is also in-progress. So this is something definitely happening :)
-
-There are a number of test files to check these features in https://github.com/michaliskambi/x3d-tests/ . You can clone this repository, and open X3D files in the `pbr/` subdirectory with [snapshot version of view3dscene](https://michalis.ii.uni.wroc.pl/view3dscene-snapshots/).
 
 # Goals
 
@@ -43,6 +28,21 @@ There are a number of test files to check these features in https://github.com/m
 - All of this in a way completely backward-compatible with X3D 3. Your existing files will continue to render correctly. Even if you bump the header from `#X3D V3.2` to `#X3D V4.0` -- merely upgrading the X3D version number doesn't mess the look of your models.
 
 - We also address [[Making RGB and grayscale textures consistent|Make RGB and grayscale textures treatment consistent]]. And some other related things.
+
+# Who am I?
+
+I'm the author of [Castle Game Engine (CGE)](https://castle-engine.io/) and [view3dscene](https://castle-engine.io/view3dscene.php). Within CGE:
+
+- we use X3D nodes as a scene graph in our engine. In simple terms: you have an API to build/modify X3D nodes in our engine.
+- we also use X3D as a format to interchange assets (along with other formats, like glTF). 
+
+As of 2020-03-07, most of the changes described on this page are already implemented in CGE. The rest is in-progress. So you can download [view3dscene from snapshots](https://michalis.ii.uni.wroc.pl/view3dscene-snapshots/) to get X3D browser that supports most of these features *right now*.
+
+# How do we do it?
+
+The [pull request to the Web3D spec (only for Web3D members)](https://github.com/Web3DConsortium/X3D/pull/8) is also in-progress. So this is something definitely happening :)
+
+There are a number of test files to check these features in https://github.com/michaliskambi/x3d-tests/ . You can clone this repository, and open X3D files in the `pbr/` subdirectory with [snapshot version of view3dscene](https://michalis.ii.uni.wroc.pl/view3dscene-snapshots/).
 
 # Details
 
