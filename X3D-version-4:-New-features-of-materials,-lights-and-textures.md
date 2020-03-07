@@ -1,5 +1,18 @@
 This is a summary of changes proposed by Michalis Kamburelis to X3Dv4.
 
+Table of Contents:
+
+* [Who am I?](#who-am-i)
+* [How do we do it?](#how-do-we-do-it)
+* [Goals](#goals)
+* [Details](#details)
+   * [New X3DMaterialNode node with emissive and normalmap textures](#new-x3dmaterialnode-node-with-emissive-and-normalmap-textures)
+   * [Material node extended to specify textures](#material-node-extended-to-specify-textures)
+   * [New PhysicalMaterial node](#new-physicalmaterial-node)
+   * [New EnvironmentLight node](#new-environmentlight-node)
+   * [New Appearance.backMaterial field, deprecate TwoSidedMaterial node](#new-appearancebackmaterial-field-deprecate-twosidedmaterial-node)
+   * [Treatment of RGB and grayscale textures consistent](#treatment-of-rgb-and-grayscale-textures-consistent)
+
 # Who am I?
 
 I'm the author of [Castle Game Engine (CGE)](https://castle-engine.io/) and [view3dscene](https://castle-engine.io/view3dscene.php). Within CGE:
@@ -21,8 +34,6 @@ There are a number of test files to check these features in https://github.com/m
 
 - The specification of `PhysicalMaterial` is deliberately perfectly consistent with glTF -- so X3D benefits, and also browsers that want to support glTF format benefit, as now it's easy to handle glTF by converting it to X3D nodes "under the hood". 
 
-    
-
 - We also add `UnlitMaterial` node. See [[Why is UnlitMaterial useful]].
 
 - We also significantly extend `Material` (using Phong lighting model, as in X3D 3). You can now use normal maps, specular maps etc. -- all material parameters can be adjusted by textures.
@@ -33,7 +44,7 @@ There are a number of test files to check these features in https://github.com/m
 
 - We also address [[Making RGB and grayscale textures consistent|Make RGB and grayscale textures treatment consistent]]. And some other related things.
 
-# Details:
+# Details
 
 ## New `X3DMaterialNode` node with emissive and normalmap textures
 
