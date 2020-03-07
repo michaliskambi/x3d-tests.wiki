@@ -46,7 +46,7 @@ The general reason for having "unlit" rendering is that it's very useful for car
 
 In X3D 3, one way to achieve the "unlit" look is to just let `Appearance.material` be `NULL`. While it works, the resulting look is not customizable -- there's no place to change `emissiveColor`, it's always pure white.
 
-Another way to achieve the "unlit" look in X3D 3 is to use `Material` with all parameters set to zero (except `emissiveColor`. I call this approach a _"poor way of simulating unlit material"_ in text below. It looks like this:
+Another way to achieve the "unlit" look in X3D 3 is to use `Material` with all parameters (except `emissiveColor`) set to zero. I call this approach a _"poor way of simulating unlit material"_ in text below. It looks like this:
 
 ```
 Material {
