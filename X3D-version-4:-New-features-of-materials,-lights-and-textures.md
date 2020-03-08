@@ -141,9 +141,9 @@ This node is an alternative to `Material` node (that is, you can place it within
 *Exact new specification* (not showing fields inherited from `X3DMaterialNode`):
 
 ```
-UnlitMaterial : X3DOneSidedMaterialNode {
-  # Note: emissiveColor default also changes to 1 1 1
+UnlitMaterial : X3DMaterialNode {
   SFFloat [in,out] transparency             0            [0,1]
+  # Also: emissiveColor default changes to 1 1 1
 }
 ```
 
