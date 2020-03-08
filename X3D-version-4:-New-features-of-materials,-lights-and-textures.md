@@ -9,6 +9,7 @@ Table of Contents:
    * [New X3DMaterialNode node with emissive and normalmap textures](#new-x3dmaterialnode-node-with-emissive-and-normalmap-textures)
    * [Material node extended to specify textures](#material-node-extended-to-specify-textures)
    * [New PhysicalMaterial node](#new-physicalmaterial-node)
+   * [New UnlitMaterial node](#new-unlitmaterial-node)
    * [New EnvironmentLight node](#new-environmentlight-node)
    * [New Appearance.backMaterial field, deprecate TwoSidedMaterial node](#new-appearancebackmaterial-field-deprecate-twosidedmaterial-node)
    * [Treatment of RGB and grayscale textures consistent](#treatment-of-rgb-and-grayscale-textures-consistent)
@@ -128,6 +129,23 @@ PhysicalMaterial : X3DMaterialNode {
   SFFloat [in,out] roughness                       1      [0,1]
 
   SFFloat [in,out] transparency                    0      [0,1]
+}
+```
+
+## New `UnlitMaterial` node
+
+This node is an alternative to `Material` node (that is, you can place it within `Appearance.material` slot). It indicates that shape is unlit (not affected by light sources). It allows to specify `emissiveColor`, `emissiveTexture` (inherited from `X3DMaterialNode` in fact).
+
+The burden to implement this node should be minimal -- the X3D 3 spec already allows to make "pure white unlit" shape (when material=NULL) that interacts nicely with `Appearance.texture` and `Color` / `ColorRGBA`.
+
+*Reason*: While "unlit" material was already possible in X3D 3, the existing ways to achieve it are problematic, see [[Why is UnlitMaterial useful]]. Having an explicit node to request "unlit" allows to configure the color/transparency (consistent with `Material` and `PhysicalMateral`) using vector/scalar and a texture (emissiveColor, emissiveTexture, transparency). It interacts naturally with `Color` / `ColorRGBA` too (which is also important for glTF compatibility with glTF unlit material).
+
+*Exact new specification* (not showing fields inherited from `X3DMaterialNode`):
+
+```
+UnlitMaterial : X3DOneSidedMaterialNode {
+  # Note: emissiveColor default also changes to 1 1 1
+  SFFloat [in,out] transparency             0            [0,1]
 }
 ```
 
