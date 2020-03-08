@@ -136,7 +136,7 @@ PhysicalMaterial : X3DMaterialNode {
 
 This node is an alternative to `Material` node (that is, you can place it within `Appearance.material` slot). It indicates that shape is unlit (not affected by light sources). It allows to specify `emissiveColor`, `emissiveTexture` (inherited from `X3DMaterialNode` in fact).
 
-The burden to implement this node should be minimal -- the X3D 3 spec already allows to make "pure white unlit" shape (when material=NULL) that interacts nicely with `Appearance.texture` and `Color` / `ColorRGBA`.
+The burden to implement this node should be minimal, because the X3D 3 spec describes a "pure white unlit" shape (when material=NULL) that interacts nicely with `Appearance.texture` and `Color` / `ColorRGBA`. Our `UnlitMaterial` is a more explicit way of requesting it, with customizable color/transparency/texture, consistent with `Material` and `PhysicalMaterial`.
 
 *Reason*: While "unlit" material was already possible in X3D 3, the existing ways to achieve it are problematic, see [[Why is UnlitMaterial useful]]. Having an explicit node to request "unlit" allows to configure the color/transparency (consistent with `Material` and `PhysicalMateral`) using vector/scalar and a texture (emissiveColor, emissiveTexture, transparency). It interacts naturally with `Color` / `ColorRGBA` too (which is also important for glTF compatibility with glTF unlit material).
 
