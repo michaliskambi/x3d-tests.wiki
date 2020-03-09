@@ -6,7 +6,7 @@ Table of Contents:
 * [Who am I?](#who-am-i)
 * [How do we do it?](#how-do-we-do-it)
 * [Details](#details)
-   * [New X3DMaterialNode node with emissive and normalmap textures](#new-x3dmaterialnode-node-with-emissive-and-normalmap-textures)
+   * [New X3DOneSidedMaterialNode node with emissive and normalmap textures](#new-x3donesidedmaterialnode-node-with-emissive-and-normalmap-textures)
    * [Material node extended to specify textures](#material-node-extended-to-specify-textures)
    * [New PhysicalMaterial node](#new-physicalmaterial-node)
    * [New UnlitMaterial node](#new-unlitmaterial-node)
@@ -18,7 +18,7 @@ Table of Contents:
 
 - Add [[Physically-Based Rendering to X3D|Include PBR (PhysicalMaterial and related concepts) in the official X3D specification]]. For this, we add new X3D node `PhysicalMaterial`.
 
-- The specification of `PhysicalMaterial` is deliberately perfectly consistent with glTF -- so X3D benefits, and also browsers that want to support glTF format benefit, as now it's easy to handle glTF by converting it to X3D nodes "under the hood". 
+- The specification of `PhysicalMaterial` is deliberately perfectly consistent with glTF -- so X3D benefits, and also browsers that want to support glTF format benefit, as now it's easy to handle glTF by converting it to X3D nodes "under the hood".
 
 - We also add `UnlitMaterial` node. See [[Why is UnlitMaterial useful]].
 
@@ -35,7 +35,7 @@ Table of Contents:
 I'm the author of [Castle Game Engine (CGE)](https://castle-engine.io/) and [view3dscene](https://castle-engine.io/view3dscene.php). Within CGE:
 
 - we use X3D nodes as a scene graph in our engine. In simple terms: you have an API to build/modify X3D nodes in our engine.
-- we also use X3D as a format to interchange assets (along with other formats, like glTF). 
+- we also use X3D as a format to interchange assets (along with other formats, like glTF).
 
 As of 2020-03-07, most of the changes described on this page are already implemented in CGE. The rest is in-progress. So you can download [view3dscene from snapshots](https://michalis.ii.uni.wroc.pl/view3dscene-snapshots/) to get X3D browser that supports most of these features *right now*.
 
@@ -47,19 +47,21 @@ There are a number of test files to check these features in https://github.com/m
 
 # Details
 
-## New `X3DMaterialNode` node with emissive and normalmap textures
+## New `X3DOneSidedMaterialNode` node with emissive and normalmap textures
 
-The `X3DMaterialNode` (which is a basis for `Material`, `PhysicalMaterial`, `UnlitMaterial` in X3D v4) gets new fields:
+Descendant of `X3DMaterialNode`. The `X3DOneSidedMaterialNode` (which is a basis for `Material`, `PhysicalMaterial`, `UnlitMaterial` in X3D v4) has fields:
 
 - To specify emission (`emissiveColor`, `emissiveTexture` and `emissiveTextureChannel`). "Emission" makes sense in all possible lighting models.
 - Normal maps (for bump mapping) (`normalTexture`, `normalTextureChannel`).
 
 *Reasons*: New useful features :) These are common features in modern 3D graphics.
 
+We need a new node for this (we cannot just add them to `X3DMaterialNode`) because the (deprecated) `TwoSidedMaterial` should not have these additions.
+
 *Exact new specification* (not showing fields inherited from `X3DAppearanceChildNode`):
 
 ```
-X3DMaterialNode : X3DAppearanceChildNode {
+X3DOneSidedMaterialNode : X3DMaterialNode {
   SFColor [in,out] emissiveColor           0 0 0  # [0, 1]
   SFNode  [in,out] emissiveTexture         NULL   # [X3DSingleTextureNode]
   SFInt32 [in,out] emissiveTextureChannel  0
@@ -85,10 +87,10 @@ So you get new `Material` fields like:
 
 Backward compatibility: 100%. You can still specify textures within `Appearance.texture`, they will work as before (will be applied to diffuse). And `Material` node still performs Phong shading, 100% compatible with X3D 3.
 
-Exact new specification (not showing fields inherited from `X3DMaterialNode`):
+Exact new specification (not showing fields inherited from `X3DOneSidedMaterialNode`):
 
 ```
-Material : X3DMaterialNode {
+Material : X3DOneSidedMaterialNode {
   SFFloat [in,out] ambientIntensity         0.2          [0,1]
   SFNode  [in,out] ambientTexture           NULL         [X3DSingleTextureNode]
   SFInt32 [in,out] ambientTextureChannel    0
@@ -114,10 +116,10 @@ It has different parameters (and equations) than `Material` node.
 
 *Reasons*: This is a common feature on modern 3D graphics (Blender, Unity, Unreal Engine, glTF -- some examples of software/formats that embrace physical lighting model). Our `PhysicalMaterial` is also deliberately designed to "match" glTF 2.0 parameters, to allow converting glTF 2.0 into X3D nodes a straightforward process.
 
-*Exact new specification* (not showing fields inherited from `X3DMaterialNode`):
+*Exact new specification* (not showing fields inherited from `X3DOneSidedMaterialNode`):
 
 ```
-PhysicalMaterial : X3DMaterialNode {
+PhysicalMaterial : X3DOneSidedMaterialNode {
   SFColor [in,out] baseColor                       1 1 1  [0,1]
   SFNode  [in,out] baseTexture                     NULL   [X3DSingleTextureNode]
   SFInt32 [in,out] baseTextureChannel              0
@@ -134,14 +136,14 @@ PhysicalMaterial : X3DMaterialNode {
 
 ## New `UnlitMaterial` node
 
-This node is an alternative to `Material` node (that is, you can place it within `Appearance.material` slot). It indicates that shape is unlit (not affected by light sources). It allows to specify `emissiveColor`, `emissiveTexture` (inherited from `X3DMaterialNode` in fact).
+This node is an alternative to `Material` node (that is, you can place it within `Appearance.material` slot). It indicates that shape is unlit (not affected by light sources). It allows to specify `emissiveColor`, `emissiveTexture` (inherited from `X3DOneSidedMaterialNode` in fact).
 
 *Reason*: While "unlit" material was already possible in X3D 3, the existing ways to achieve it are problematic, see [[Why is UnlitMaterial useful]]. Having an explicit node to request "unlit" allows to configure the color/transparency (consistent with `Material` and `PhysicalMateral`) using vector/scalar and a texture (emissiveColor, emissiveTexture, transparency). It interacts naturally with `Color` / `ColorRGBA` too (which is also important for glTF compatibility with glTF unlit material).
 
-*Exact new specification* (not showing fields inherited from `X3DMaterialNode`):
+*Exact new specification* (not showing fields inherited from `X3DOneSidedMaterialNode`):
 
 ```
-UnlitMaterial : X3DMaterialNode {
+UnlitMaterial : X3DOneSidedMaterialNode {
   SFFloat [in,out] transparency             0            [0,1]
   # Also: emissiveColor default changes to 1 1 1
 }
@@ -170,7 +172,7 @@ EnvironmentLight : X3DLightNode {
 
 `TwoSidedMaterial` node with `separateBackColor=TRUE` may have some usage. But it's only for Phong lighting. Adding `TwoSidedPhysicalMaterial` and `TwoSidedUnlitMaterial` would be cumbersome (to specify and implement), so instead `Appearance.backMaterial` will allow you to specify parameters for back faces. There are some limitations to make implementation easy (e.g. you cannot use Phong `Material` for front faces, and PBR `PhysicalMaterial` for back faces).
 
-*Reason:* Without this, physically-based lighting would be "crippled" compared to Phong lighting. 
+*Reason:* Without this, physically-based lighting would be "crippled" compared to Phong lighting.
 
 ## Treatment of RGB and grayscale textures consistent
 
