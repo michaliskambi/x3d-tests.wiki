@@ -13,6 +13,7 @@ Table of Contents:
    * [New EnvironmentLight node](#new-environmentlight-node)
    * [New Appearance.backMaterial field, deprecate TwoSidedMaterial node](#new-appearancebackmaterial-field-deprecate-twosidedmaterial-node)
    * [Treatment of RGB and grayscale textures consistent](#treatment-of-rgb-and-grayscale-textures-consistent)
+* [TODOs](#todos)
 
 # Goals
 
