@@ -183,3 +183,11 @@ Reason: The X3D 3 specification wanted something more complicated -- to detect w
 Backward compatibility: While theoretically it breaks X3D 3 compatibility, in practice the cross-browser compatibility of this in X3D 3 doesn't exist. See [[Make RGB and grayscale textures treatment consistent]] and [tests here](https://castle-engine.io/x3d_multi_texturing.php). Every browser now does something different here, and only 1 browser out of 7 manages to be 100% conforming to the X3D 3 specification.
 
 The new rule can be applied by browsers conditionally, like `if (X3D header indicates version >= 4) then (multiply texture with color) else (do whatever you were doing previously)`.
+
+# TODOs
+
+- "Channels" wil be renamed to "mapping" and have a bit different spec. See https://github.com/michaliskambi/x3d-tests/wiki/How-to-add-PBR-to-X3D%3F#the-new-mapping-field---a-summary .
+
+- EnvironmentLight is a work in progress. I need to experiment with alternative way to define it (following glTF https://github.com/KhronosGroup/glTF/tree/master/extensions/2.0/Vendor/EXT_lights_image_based ) and decide what is best, or maybe both versions should be available. See thread on x3d-public with Andreas.
+
+- Gamma correction. We need gamma correction to actually reproduce glTF rendering results correctly, since glTF requires gamma correction, it's not even optional in glTF.
