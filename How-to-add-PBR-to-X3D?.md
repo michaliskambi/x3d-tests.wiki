@@ -436,7 +436,7 @@ Without this, browsers could just follow the logic "generate default coordinates
 
 This is important for browsers that use "proxy" methods, to internally display primitive shapes (like `Sphere`, `Cylinder` etc.) using a versatile `IndexedFaceSet`. When generating `IndexedFaceSet`, a decision must be made "do we generate default texture coordinates". This applies to CGE, and probably to FreeWRL, InstantReality, X3DOM... (I'm making conclusions from various things written on X3D mailing lists and X3D extensions. It seems many browsers implement "proxy" for primitives.)
 
-## The new "mapping" field - a summary
+# The new "mapping" field - a summary
 
 ( See also some previous points. )
 
