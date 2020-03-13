@@ -436,3 +436,50 @@ Without this, browsers could just follow the logic "generate default coordinates
 
 This is important for browsers that use "proxy" methods, to internally display primitive shapes (like `Sphere`, `Cylinder` etc.) using a versatile `IndexedFaceSet`. When generating `IndexedFaceSet`, a decision must be made "do we generate default texture coordinates". This applies to CGE, and probably to FreeWRL, InstantReality, X3DOM... (I'm making conclusions from various things written on X3D mailing lists and X3D extensions. It seems many browsers implement "proxy" for primitives.)
 
+## The new "mapping" field - a summary
+
+( See also some previous points. )
+
+TODO: The PR contains now an old version, I didn't yet place there new spec for mapping that reflects my current decisions.
+
+`xxxTextureMapping` field determines the texture coordinates and texture transform for texture `xxxTexture`. It is a design pattern repeated many times within X3D v4 material nodes (`Material`, `PhysicalMaterial`, `UnlitMaterial`). It is described in my [pull request](https://github.com/Web3DConsortium/X3D/pull/8) in section "12.2.4 Choosing texture mapping in material nodes".
+
+The counterpart of this field is `mapping` field in each `X3DSingleTextureCoordinate` and `X3DSingleTextureTransform`.
+
+This section documents reason behind some decisions around it.
+
+Note that corresponding `xxxTexture` is always a single texture (i.e. any texture but not `MultiTexture`). This allows to simplify both spec and implementations. The only way to use `MultiTexture` is to place it within `Appearance.texture`, which works as before, and the resulting milti-texture calculation is used in place of diffuse/base/emission (for various material nodes, respectively Material/PhysicalMaterial/UnlitMaterial). Note that such `MultiTexture` will also access information from geometry `texCoord` and `Appearance.texture` values, albeit in a different way. It will ignore excess coordinates/transformation, so it's possible both to share, or to avoid sharing (as necessary) the `xxxTextureMapping` coordinates/transformations with `MultiTexture` information.
+
+Name: We chose `xxxTextureMapping`, because:
+- `xxxTextureChannel` was misleading: "channel" in graphics often refers to red / green / blue / alpha channel, which is completely not related to the purpose of this field.
+- `xxxTextureIndex` suggests consecutive integer indexes. Instead, we decided on unique string ids.
+- `xxxTextureId` isn't clear enough. It's not the identifier of the texture, it's the identifier of texture coordinates/transform.
+- `xxxTextureCoordinateId` is misleading, because it's not only about texture coordinates. It's also about texture transform.
+
+We considered various ways to specify this mapping:
+
+- A. (Michalis initial proposal) Use an index to MultiTextureCoordinate / MultiTextureTransform.
+
+    Advantage: least intrusive change in the spec.
+
+    Disadvantage: It's easy to mix things up, by adding/removing coordinates/transformations to/from `MultiTextureCoordinate` / `MultiTextureTransform`. All the indexes then change.
+
+- B. (Andreas + Michalis idea at one point) Use a unique identifier for the coordinate / transformation, that must match between `xxxTextureMapping` and `mapping` is coordinate/transform node.
+
+    Advantage: full flexibility, and improves A: adding/removing coordinates/transformations no longer breaks all the indexes.
+
+- C. (Andreas + Michalis idea after B) Like B, but also make geometry.texCoord and Appearane.textureTransform MFNode.
+
+    Advantage: `MultiTextureCoordinate` / `MultiTextureTransform` are not really needed, why not remove them?
+
+    Disadvantage: (Reasons why Michalis rejected it) This idea breaks compatibility in a subtle way. (E.g. PROTO that exposed texCoord will no longer work, because type changes. While it seems like a small (rare) thing for authors, browsers would need to do intensive tricks to make both X3D 3 and 4 work.) Also, the case "what happens if I place `MultiTextureCoordinate` within `texCoord` becomes complicated then.
+
+- D. (Don) Use DEF / USE mechanism for refences.
+
+    Rejected, as then you cannot use multiple appearances with the same geometry, or multiple geometries with the same appearance. If we connect them by DEF / USE links, then the pair "geometry and appearance" becomes tangled. And the usecase of "multiple geometries with the same appearance or same material" is huge (it is natural, also when converting from various formats like glTF, Collada, Spine, and also leads to some natural rendering optimizations).
+
+What does glTF do?
+- It's like B but with identifier being integer (not string). 
+- And only 0, 1 allowed. 
+- See their texCoord field, that refers to attributes TEXCOORD_0, TEXCOORD_1 etc.
+- They don't have texture transformations, as far as I see.
