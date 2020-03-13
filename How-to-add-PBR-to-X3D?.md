@@ -13,6 +13,7 @@ Table of Contents:
 * [Textures in materials require access to (possibly) multiple texture coordinates on a mesh. Do we use MultiTextureCoordinate for it, or something else?](#textures-in-materials-require-access-to-possibly-multiple-texture-coordinates-on-a-mesh-do-we-use-multitexturecoordinate-for-it-or-something-else)
 * [Additional clarifications what happens when there are too few entries for MultiTextureCoordinate/Transform](#additional-clarifications-what-happens-when-there-are-too-few-entries-for-multitexturecoordinatetransform)
 * [Why not force the xxxTextureChannel to be &gt;= 0?](#why-not-force-the-xxxtexturechannel-to-be--0)
+* [The new "mapping" field - a summary](#the-new-mapping-field---a-summary)
 
 # Introduction
 
