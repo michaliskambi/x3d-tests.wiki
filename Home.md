@@ -7,6 +7,8 @@ wishes have a solution in existing extensions (not just from Castle Game Engine)
 
 **High priority:**
 
+I actually managed to tackle these things :) The _pull request_ to X3D spec that addresses this is in-progress, summarized in [[X3D version 4: New features of materials, lights and textures]].
+
 * [[Include PBR (PhysicalMaterial and related concepts) in the official X3D specification]]
     * [[What is PBR and why do we want it in X3D?]]
     * [[How to add PBR to X3D?]]
