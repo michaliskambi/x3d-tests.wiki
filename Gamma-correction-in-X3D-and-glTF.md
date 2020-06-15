@@ -105,7 +105,7 @@ From Andreas Plesch, analysis what happens in shader when `Environment.gammaCorr
 
 We implement _gamma correction_ following the ideas outlined on this page.
 
-By default it is off.
+See [Gamma Correction in Castle Game Engine](https://castle-engine.io/manual_gamma_correction.php) documentation.
 
 A detailed algorithm:
 
@@ -115,9 +115,7 @@ A detailed algorithm:
 
 - Then we calculate the lighting as usual.
 
-- Then we optionally apply a "tone mapping" operator, which is just a simple color operation designed to improve colors in some arbitrary (not based on reality) way. E.g. tone mapping operators may make colors brighter or improve the contrast and emphasize some hue.
-
-     Note: Although the "tone mapping" options in CGE are hardcoded, you can trivially define your own color processing by using [compositing shaders](https://castle-engine.io/compositing_shaders.php). TODO: See demo-models/xxx for demo.
+- Then we optionally apply a "tone mapping" operator.
 
 - Then we do `pow(..., 1.0 / 2.2)` before displaying the color on the screen.
 
