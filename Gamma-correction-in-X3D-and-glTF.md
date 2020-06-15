@@ -2,7 +2,7 @@
    * [Pseudo-code](#pseudo-code)
 * [X3D](#x3d)
 * [X3DOM](#x3dom)
-* [CGE](#cge)
+* [Castle Game Engine](#castle-game-engine)
 * [glTF](#gltf)
    * [glTF specification prose, 1](#gltf-specification-prose-1)
    * [glTF sample implementation closer look](#gltf-sample-implementation-closer-look)
@@ -101,13 +101,27 @@ From Andreas Plesch, analysis what happens in shader when `Environment.gammaCorr
 
 - Encoding means pow(color, 1/2.2). This is applied regardless of the origin of the color.
 
-# CGE
+# Castle Game Engine
 
-For now we don't do anything about gamma correction. So we're like X3DOM with `Environment.gammaCorrectionDefault="none"`.
+We implement _gamma correction_ following the ideas outlined on this page.
 
-TODO: I will definitely want to implement `Environment.gammaCorrectionDefault` following X3DOM. 
-- Not yet decided at which CGE version (probably not 7.0), 
-- or at which version the gamma-corrected calculations will be default (in the future, they should be default).
+By default it is off.
+
+A detailed algorithm:
+
+- When loading a color texture (like `PhysicalMaterial.baseTexture` or `Material.diffuseTexture`), we convert it using `pow(..., 2.2)`
+
+- Note that color values given explicitly (not from texture), like `PhysicalMaterial.baseColor` or `Material.diffuseColor` or `UnlitMaterial.emissiveColor`, are *not* converted through `pow(..., 2.2)`. This is compatible with both glTF and X3DOM.
+
+- Then we calculate the lighting as usual.
+
+- Then we optionally apply a "tone mapping" operator, which is just a simple color operation designed to improve colors in some arbitrary (not based on reality) way. E.g. tone mapping operators may make colors brighter or improve the contrast and emphasize some hue.
+
+     Note: Although the "tone mapping" options in CGE are hardcoded, you can trivially define your own color processing by using [compositing shaders](https://castle-engine.io/compositing_shaders.php). TODO: See demo-models/xxx for demo.
+
+- Then we do `pow(..., 1.0 / 2.2)` before displaying the color on the screen.
+
+The core of the implementation happened in these commits: https://github.com/castle-engine/castle-engine/compare/47b078f0ff73...ec960a262bcf
 
 # glTF
 
