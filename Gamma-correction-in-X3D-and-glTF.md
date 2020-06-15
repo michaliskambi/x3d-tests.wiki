@@ -236,4 +236,4 @@ What to do in X3Dv4?
 - Be compatible with glTF, be compatible with X3DOM tested approach:
     - textures should use sRGB transfer function
     - material parameters should *not* use sRGB transfer function
-- What should be the default? Do gamma or not?
+- What should be the default? Do gamma or not? In CGE, I decided that default is "do gamma correction for `PhysicalMaterial`only", see https://castle-engine.io/manual_gamma_correction.php .
