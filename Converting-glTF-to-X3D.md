@@ -8,6 +8,10 @@ The unit that implements the conversion is here: [X3DLoadInternalGltf source cod
 
 I welcome feedback from other browsers about how they implement glTF. I have collected some information in [[Binary meshes]] about some X3DOM parts. You can write e.g. on [x3d-public mailing list](http://web3d.org/mailman/listinfo/x3d-public_web3d.org) and I will try to incorporate it here.
 
+Two most important accompanying documents for this:
+- glTF 2.0 specification: https://github.com/KhronosGroup/glTF/tree/master/specification/2.0
+- X3D 3.3 specification (description of nodes): https://www.web3d.org/documents/specifications/19775-1/V3.3/Part01/Architecture.html
+
 # Who is this document for?
 
 1. For people using glTF in conjunction with X3D. It may be helpful to you to know what happens under the hood when you do `Inline { url "model.gltf" }` in X3D. 
