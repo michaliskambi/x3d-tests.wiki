@@ -536,3 +536,9 @@ And, before you ask: _even removing `TwoSidedMaterial` from X3D 4.0 will not hel
 Because it would stay in all implementations. So simplifying specification by assuming "`X3DMaterialNode` is always one-sided" would be useless, as implementations would have to correct this to "`X3DMaterialNode` may be two-sided because we need to implement `X3DMaterialNode` in X3D 3.x, and so we need to split it into `X3DOneSidedMaterialNode`". 
 
 So even if we would remove it, it's better to just have `X3DOneSidedMaterialNode` in the spec, to make it useful for implementors to follow in a straightfoward fashion. Otherwise every existing implementation would need to invent `X3DOneSidedMaterialNode` anyway.
+
+# Should "transparency" field be present in the abstract material X3DOneSidedMaterialNode? Right now it is repeated in Material, PhysicalMaterial, UnlitMaterial. Why? E.g. emissiveColor is just present in X3DOneSidedMaterialNode?
+
+Adding `transparency` to `X3DOneSidedMaterialNode` would prevent creating a material descendant that for some reason is "inherently always opaque". While I don't really see a point in such node now, for now I want to play it safe and not block such ideas.
+
+In the future it may happen (i.e. we may indeed move `transparency` to `X3DOneSidedMaterialNode`), if noone will invent any interesting material use-case of "inherently always opaque".
