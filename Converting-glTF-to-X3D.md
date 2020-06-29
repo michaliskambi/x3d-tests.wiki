@@ -28,6 +28,20 @@ TODO
 
 - **glTF materials specified with [KHR_materials_pbrSpecularGlossiness](https://github.com/KhronosGroup/glTF/tree/master/extensions/2.0/Khronos/KHR_materials_pbrSpecularGlossiness) extension** *cannot* for now be reliably converted to a standard X3D node. This is a possible candidate for future X3D versions. For now, you can handle them by converting to _pbrMetallicRoughness_ coefficients, but this is far from perfect. My [X3DLoadInternalGltf source code](https://github.com/castle-engine/castle-engine/blob/master/src/x3d/x3dloadinternalgltf.pas) has some code to convert them, but only on CPU at loading (so textures with SpecularGlossiness coefficients are ignored, which breaks the look of some models).
 
+    X3DOM has a little different variant of `PhysicalMaterial` that seems to account for specular/glossiness, judging from field names in the example on [[Binary meshes]].
+
+# alphaMode
+
+glTF allows to specify `alphaMode` 
+
+TODO
+
+ from glTF (although I do have a solution for this in
+      CGE, called "Appearance.alphaChannel", see
+      https://castle-engine.io/x3d_implementation_shape_extensions.php#section_ext_alpha_channel
+      )
+
+
 # Gamma Correction
 
 To do or not to do [gamma correction](https://github.com/michaliskambi/x3d-tests/wiki/Gamma-correction-in-X3D-and-glTF) ? 
