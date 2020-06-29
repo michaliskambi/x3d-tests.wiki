@@ -527,7 +527,7 @@ If the `xxxTextureMapping` is an empty string, then it never matches any `X3DSin
 
 If the `xxxTextureMapping` is an empty string, or it doesn't match any `X3DSingleTextureTransform`, then we don't transform the texture coordinate.
 
-# Why is X3DOneSidedMaterialNode, cannot we add it to X3DMaterialNode?
+# Why do we need new X3DOneSidedMaterialNode, cannot we add fields like emissiveXxx to X3DMaterialNode?
 
 Because we have `TwoSidedMaterial`.
 
