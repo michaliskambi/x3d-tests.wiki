@@ -137,3 +137,26 @@ TODO. Work in-progress.
     - https://github.com/andreasplesch/x3dom/wiki/RiggedSimple-glTF-conversion
     - https://github.com/andreasplesch/x3dom/wiki/HAnim-and-glTF-skins
      
+# Punctual lights
+
+[glTF punctual lights](https://github.com/KhronosGroup/glTF/tree/master/extensions/2.0/Khronos/KHR_lights_punctual) mostly map nicely to X3D `PointLight`, `SpotLight`, `DirectionalLight`.
+
+The lights equations follows X3D, basically "sum material.emissive + contribution for each light".
+
+- `ambientIntensity` of the light can stay 0. glTF has nothing equivalent. And `ambientIntensity` has no effect on `PhysicalMaterial` now.
+
+- `attenuation`: glTF attenuation is not like X3D. See https://github.com/KhronosGroup/glTF/blob/master/extensions/2.0/Khronos/KHR_lights_punctual/README.md#range-property , see getRangeAttenuation implementation in https://github.com/KhronosGroup/glTF-Sample-Viewer/blob/master/src/shaders/punctual.glsl . 
+
+    For now, I found it simplest to just set X3D `attenuation` to `0 0 1` to achieve a realistic light similar to glTF.
+
+- `spot`: glTF `innerConeAngle` and `outerConeAngle` are equivalent to X3D `beamWidth` and `cutOffAngle`.
+
+    However glTF specifies a different (non-linear) falloff. X3D has linear falloff, glTF has more complicated definition https://github.com/KhronosGroup/glTF/blob/master/extensions/2.0/Khronos/KHR_lights_punctual/README.md#inner-and-outer-cone-angles , sample implementation just implements it by GLSL `smoothstep`.
+
+    TODO: Possibly we should upgrade X3D `SpotLight` to also do this by default? 
+
+- glTF `intensity` and `color` translate to the same properties in X3D. Yeah, they are just multiplied later.
+
+# Image-based lighting
+
+I made initial implementation / sketch of specification of X3D `EnvironmentLight` node to express this. It is not 100% ready yet (neither the spec nor the implementation in CGE). Hopefully we will add it in the future X3D version :)
