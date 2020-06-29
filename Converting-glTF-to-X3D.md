@@ -16,15 +16,17 @@ I welcome feedback from other browsers about how they implement glTF. I have col
 
 2. For browser implementors that already support X3D, and want to add glTF. This means you probably want to implement something similar to what I'm doing.
 
-# Sample input (glTF) and output (X3D)
-
+<!-- # Sample input (glTF) and output (X3D)
 TODO
+-->
 
 # Materials
 
-The standard [glTF pbrMetallicRoughness material](https://github.com/KhronosGroup/glTF/tree/master/specification/2.0#materials) should be converted to X3D 4.0 `PhysicalMaterial` node. The names and interpretation of the fields `base*`, `emissive*`, `metallicRoughness*`, `normalTexture` is deliberately consistent between `PhysicalMaterial` and glTF standard material, to make this a straightforward conversion. All texture data is treated the same way.
+- **The standard [glTF pbrMetallicRoughness material](https://github.com/KhronosGroup/glTF/tree/master/specification/2.0#materials)** should be converted to X3D 4.0 `PhysicalMaterial` node. The names and interpretation of the fields `base*`, `emissive*`, `metallicRoughness*`, `normalTexture` is deliberately consistent between `PhysicalMaterial` and glTF standard material, to make this a straightforward conversion. All texture data is treated the same way.
 
-glTF materials specified with [KHR_materials_unlit](https://github.com/KhronosGroup/glTF/tree/master/extensions/2.0/Khronos/KHR_materials_unlit) extension should be converted to X3D 4.0 `UnlitMaterial`. Note that `baseColor/baseTexture` are converted to X3D `emissiveColor/emissiveTexture` (we are inconsistent in naming here with glTF (base->emissive), because this is better: this color is really used like "emissive" and it allows for `X3DOneSidedMaterialNode` to have `emissive*` fields that are inherited by all materials).
+- **glTF materials specified with [KHR_materials_unlit](https://github.com/KhronosGroup/glTF/tree/master/extensions/2.0/Khronos/KHR_materials_unlit) extension** should be converted to X3D 4.0 `UnlitMaterial`. Note that `baseColor/baseTexture` are converted to X3D `emissiveColor/emissiveTexture` (we are inconsistent in naming here with glTF (base->emissive), because this is better: this color is really used like "emissive" and it allows for `X3DOneSidedMaterialNode` to have `emissive*` fields that are inherited by all materials).
+
+- **glTF materials specified with [KHR_materials_pbrSpecularGlossiness](https://github.com/KhronosGroup/glTF/tree/master/extensions/2.0/Khronos/KHR_materials_pbrSpecularGlossiness) extension** *cannot* for now be reliably converted to a standard X3D node. This is a possible candidate for future X3D versions. For now, you can handle them by converting to _pbrMetallicRoughness_ coefficients, but this is far from perfect. My [X3DLoadInternalGltf source code](https://github.com/castle-engine/castle-engine/blob/master/src/x3d/x3dloadinternalgltf.pas) has some code to convert them, but only on CPU at loading (so textures with SpecularGlossiness coefficients are ignored, which breaks the look of some models).
 
 # Gamma Correction
 
