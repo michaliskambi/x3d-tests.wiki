@@ -155,7 +155,7 @@ sRGB conversion functions are in tone mapping GLSL code: https://github.com/Khro
 
 Shader code, when accessing texture, does SRGBtoLINEAR, like `SRGBtoLINEAR(texture2D(u_BaseColorSampler, getBaseColorUV()))` (hint: grep glTF-Sample-Viewer code for SRGBtoLINEAR).
 
-See e.g. https://github.com/KhronosGroup/glTF-Sample-Viewer/blob/master/src/shaders/metallic-roughness.frag
+See e.g. glTF-Sample-Viewer code `src/shaders/metallic-roughness.frag`:
 
 ```
 #ifdef HAS_BASE_COLOR_MAP
@@ -164,6 +164,8 @@ See e.g. https://github.com/KhronosGroup/glTF-Sample-Viewer/blob/master/src/shad
     baseColor = u_BaseColorFactor;
 #endif
 ```
+
+( This has since been modified in their code, it's now in https://github.com/KhronosGroup/glTF-Sample-Viewer/blob/master/src/shaders/pbr.frag . The intention is the same. )
 
 And SRGBtoLINEAR in practice just does "pow(x, 2.2)".
 
