@@ -526,3 +526,11 @@ The `xxxTextureMapping` field refers to a corresponding `X3DSingleTextureTransfo
 If the `xxxTextureMapping` is an empty string, then it never matches any `X3DSingleTextureTransform` node, even if that `X3DSingleTextureTransform` has `mapping` also equal to an empty string. In other words, we treat empty string as a special case, that will never "match".
 
 If the `xxxTextureMapping` is an empty string, or it doesn't match any `X3DSingleTextureTransform`, then we don't transform the texture coordinate.
+
+# Why is X3DOneSidedMaterialNode, cannot we add it to X3DMaterialNode?
+
+Because we have `TwoSidedMaterial`.
+
+Although we can deprecate `TwoSidedMaterial`, even remove it from X3D 4.0 spec -- but it stays in all implementations. So simplifying specification by assuming "`X3DMaterialNode` is always one-sided" would be useless, as implementations would have to correct this to "`X3DMaterialNode` may be two-sided because we need to implement `X3DMaterialNode` in X3D 3.x, and so we need to split it into `X3DOneSidedMaterialNode`".
+
+I decided it's better to just have `X3DOneSidedMaterialNode` in the spec, to make it useful for implementors to follow in a straightfoward fashion. Otherwise every existing implementation would need to invent `X3DOneSidedMaterialNode` anyway.
