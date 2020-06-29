@@ -20,6 +20,36 @@ I welcome feedback from other browsers about how they implement glTF. I have col
 TODO
 -->
 
+# Meshes
+
+glTF "mesh" is a collection of glTF "primitives". In X3D this is just a `Group` of `Shape` nodes. 
+
+glTF primitive modes `Lines`, `Triangles`, `TriangleStrip`, `TriangleFan` naturally translate to X3D `LineSet`, `TriangleSet`, `TriangleStripSet`, `TriangleFanSet`. If a primitive has an index data, then use `Indexed...` variant of these nodes.
+
+glTF primitive modes `LineLoop` and `LineStrip` will require processing to be expressed as `LineSet`.
+
+Most of vertex attributes and texture parameters have a straightforward translation.
+
+# Transformations and their animations
+
+glTF "node" is X3D `Transform`.
+
+glTF samplers that animate transformations with `Linear` interpolation can be expressed in X3D perfectly using `TimeSensor` + `PositionInterpolator` (to animate translation/scale) or `OrientationInterpolator` (to animate rotation).
+
+glTF samplers that animate transformations with `Step` or `CubicSpline` could be expressed in X3D:
+
+- By simulating them using  existing X3D linear interpolation. For `Step`, you can just duplicate appropriate keys and values. For `CubicSpline`, you would calculate a number of values in-between to approximate the curve e.g. by 10 points.
+
+- Alternatively, we may add a field to X3D interpolators like `mode` to specify it ([`LINEAR`, `STEP`, `CUBIC_SPLINE`]). This would be more efficient.
+
+For now, _Castle Game Engine_ ignores `Step` interpolators, and approximates `CubicSpline` by a `Linear`.
+
+# Cameras
+
+glTF node with a camera translates into X3D `OrthoViewpoint` or `Viewpoint` node wrapped in `Transform`. This is mostly straightforward.
+
+X3D `Viewpoint.FieldOfView` is glTF `Camera.Perspective.YFov / 2`.
+
 # Materials
 
 - **The standard [glTF pbrMetallicRoughness material](https://github.com/KhronosGroup/glTF/tree/master/specification/2.0#materials)** should be converted to X3D 4.0 `PhysicalMaterial` node. The names and interpretation of the fields `base*`, `emissive*`, `metallicRoughness*`, `normalTexture` is deliberately consistent between `PhysicalMaterial` and glTF standard material, to make this a straightforward conversion. All texture data is treated the same way.
@@ -85,3 +115,25 @@ glTF says that vertical texture coordinates 0..1 go from top to bottom.
 X3D, like OpenGL, says that vertical texture coordinates 0..1 go from bottom to top.
 
 There are various possible ways to reconcile this. In _Castle Game Engine_ I introduced [flipVertically](https://castle-engine.io/x3d_implementation_texturing_extensions.php#section_flip_vertically) field for this purpose. It is set to `TRUE` for all texture nodes created when importing glTF. This allows me to forget about this problem later (in shader code), and I don't need to process texture coordinates. I only need to flip image vertically at loading, which can be done in zero time (because many graphic formats, like PNG, actually already store the data from bottom to top).
+
+# Skinned mesh animation
+
+TODO. Work in-progress. 
+
+- In _Castle Game Engine_ we simply read the glTF skinned animation data, and "unpack" it at loading time, using CPU, into `TimeSensor` + `CoordinateInterpolator`. This means that at runtime, we just do `CoordinateInterpolator` animation, not skinned mesh animation anymore. This is only a temporary solution -- I wanted to first familiarize with glTF skinned animation this way. It works very efficiently, even on large models (since `CoordinateInterpolator` is so simple, it's very nicely optimized, even though it means we update GPU vertex object every frame). And it cooperates nicely with _animation blending_.
+
+    But the drawback is that bones become useless at runtime. I mean, you can move bones (translate, rotate) at runtime, but it has no effect on the skinned mesh, since it's animation is now expressed as `CoordinateInterpolator`, and it's already calculated. So you cannot do procedural animation, e.g. you cannot do inverse kinematics at runtime. You can only play the animation that was designed.
+
+    In CGE we have also implemented H-Anim, which is X3D way of doing skinned mesh animation. However our implementation of H-Anim is not optimized on GPU. It moves bones at runtime, but on CPU, which is quite slow.
+
+    The future: 
+
+    - We must convert glTF skinned mesh animation into some X3D nodes (H-Anim nodes, or some new node like `SkinAnimation` node). These new nodes should allow straightforward conversion from glTF, and efficient playback of animation on GPU. glTF animation data already leans extremely nicely toward GPU calculation, we should use it.
+
+    - Eventually we want to also speed up existing H-Anim implementation. Whether this happens, depends on user needs. If any major 3D authoring software (Blender, 3ds Max, Maya) becomes capable of exporting to H-Anim, then it will have higher priority. Otherwise it may remain at lower priority.
+
+- In X3DOM, _Andreas Plesch_ started investigating how to convert glTF skinned animation into H-Anim. It isn't finished (and so is not yet actually implemented in X3DOM), but should be a great starting point to resume. Thank you for documenting it! The links:
+
+    - https://github.com/andreasplesch/x3dom/wiki/RiggedSimple-glTF-conversion
+    - https://github.com/andreasplesch/x3dom/wiki/HAnim-and-glTF-skins
+     
