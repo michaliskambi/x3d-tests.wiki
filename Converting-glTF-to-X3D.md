@@ -30,6 +30,6 @@ glTF materials specified with [KHR_materials_unlit](https://github.com/KhronosGr
 
 To do or not to do [gamma correction](https://github.com/michaliskambi/x3d-tests/wiki/Gamma-correction-in-X3D-and-glTF) ? 
 
-This is not yet decided in X3D 4.0 specification. In _Castle Game Engine_ I implement [gamma correction](https://castle-engine.io/manual_gamma_correction.php) and by default it is enabled for `PhysicalMaterial` (regardless if it comes from glTF or explicit X3D), and disabled for `Material` and `UnlitMaterial` (again, regardless if it comes from glTF or explicit X3D).
+This is not yet decided in X3D 4.0 specification. In [_Castle Game Engine_ I implement gamma correction](https://castle-engine.io/manual_gamma_correction.php) and by default it is enabled for `PhysicalMaterial` (regardless if it comes from glTF or explicit X3D), and disabled for `Material` and `UnlitMaterial` (again, regardless if it comes from glTF or explicit X3D).
 
-This is not perfect (for 100% glTF compatibility one should enable it *always*, so also on `UnlitMaterial` -- yes it has an effect on how the emissive color field is processed). But it seemed best in doing _"what authors expect"_ and also _"not breaking a lot of existing models"_ (we use `UnlitMaterial` a lot internally in CGE already).
+This is not perfect (for 100% glTF compatibility one should enable it *always*, so also on `UnlitMaterial` -- yes it has an effect on how the emissive color field is processed). But this default seems best to do _"what authors expect"_ while simultaneously _"not break a lot of existing models"_ (we use `UnlitMaterial` a lot internally in CGE already).
