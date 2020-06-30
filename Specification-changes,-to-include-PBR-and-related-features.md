@@ -94,7 +94,9 @@ Implementation notes: See X3DOM implementation, the shader (GLSL) code in
 
 ## New two-sided material
 
-Details inside X3Dv4 spec now, in Web3d GitHub repo. Maybe `TwoSidedAnyMaterial`, maybe just `SFBool twoSided`.
+This is now moved to PR on https://github.com/Web3DConsortium/X3D/pull/8
+
+In the end we decided `Appearance.backMaterial` to fullfill `separateBackColor` case.
 
 # 4th wave: environment lights
 
