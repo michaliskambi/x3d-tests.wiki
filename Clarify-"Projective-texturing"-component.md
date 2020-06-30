@@ -67,7 +67,7 @@ formulate requirements using this way ("The rendering result should be
 as if the projected texture was an additional multi-texture
 layer...").
 
-In case the material used `Material.diffuseTexture` != NULL, note that the projected texture in `Apperance.texture` will in effect be ignored. Authors should be advised to put existing textures in `Appearance.texture` in this case.
+In case the material used `Material.diffuseTexture` != NULL (or `PhysicalMaterial.baseTexture` != NULL or `UnlitMaterial.emissiveTexture` != NULL), then the projected texture in `Apperance.texture` will in effect be ignored, following _12.2.5 Relation of textures specified at material nodes to the "Apperance.texture" field_. Authors are advised to put their textures in `Appearance.texture` instead, to make them multiple nicely with projected textures.
 
 And to make it reliable, we should make a rule "all textures modulate
 by default" ( https://github.com/michaliskambi/x3d-tests/wiki/Make-RGB-and-grayscale-textures-treatment-consistent
