@@ -52,30 +52,9 @@ Some additional text about them is on https://github.com/michaliskambi/x3d-tests
 
 ## New abstract node X3DOneSidedMaterialNode
 
-TODO: fix these words, and add to spec what remains:
+This is now moved to PR on https://github.com/Web3DConsortium/X3D/pull/8
 
-<p>Authors should provide `normalTexture` alpha channel as opaque 
-(for max cross-browser compatibility), unless author wishes to 
-use some browser-specific extension. The X3D specification doesn't yet
-make use of this channel. 
-
-That is, the texture file should either have no alpha channel, 
-and have it filled with value = 1.0. Browsers shall either ignore this alpha channel, 
-or use it for browser-specific enhancements.
-
-The `normalTextureChannel` specifies which texture coordinates are to be used by this texture. See the description of "Choosing a texture coordinate channel" in the section above about `xxxTextureChannel` fields.
-
-*Possible room for implementation-specific extensions*: Some browsers may allow special enhancements here:
-
-- CGE allows to use `normalTexture` alpha for a height map, and will adds `SFFloat heightScale` (for now it's in `Appearance.heightMapScale`, see https://castle-engine.io/x3d_implementation_texturing_extensions.php#section_ext_bump_mapping ), to perform parallax bump mapping.
-
-- X3DOM can add here `displacementTexture` and friends (`displacementXxx`) to this abstract node, see https://castle-engine.io/x3d_implementation_texturing_extensions.php#section_ext_bump_mapping 
-
-- Generally, stuff that isn't related to lighting model (Phong or PBR) goes here.
-
---- 
-
-not necessary to add to spec:
+Not necessary to add to spec:
 
 Note: `emissiveColor` and `emissiveTexture` defined this way are 
 1. backward-compatible with existing X3D 3, that has `emissiveColor` (default zero) in `Material`
@@ -105,17 +84,11 @@ This adds a new feature (to "Shape" component):
 
 This is now moved to PR on https://github.com/Web3DConsortium/X3D/pull/8
 
-glTF says: """In addition to the material properties, if a primitive specifies a vertex color using the attribute semantic property COLOR_0, then this value acts as an additional linear multiplier to baseColor.""" This is not consistent with our Color nodes, that replace.
-
-TODO: Define exact equations for lighting using the above terms. The equations for lighting (I see that they are non-normative in glTF) are in https://github.com/KhronosGroup/glTF/tree/master/specification/2.0#appendix-b-brdf-implementation .
-
 Note: this node, deliberately, uses the same terms with the same interpretation as [glTF 2.0 material](https://github.com/KhronosGroup/glTF/tree/master/specification/2.0#metallic-roughness-material). Converting glTF 2.0 material with model "pbrMetallicRoughness" to the X3D node `PhysicalMaterial` is a straightforward copy of the relevant fields.
 
 Implementation notes: See X3DOM implementation, the shader (GLSL) code in
 * https://github.com/x3dom/x3dom/blob/webVR/src/shader/ShaderPBRMaterial.js (but this one just calculates diffuse from `baseColor`)
 * Search https://github.com/x3dom/x3dom/blob/webVR/src/shader/ShaderDynamic.js for `properties.PBR_MATERIAL`, this applies metallic, roughness.
-
-TODO: Check how X3DOM matches the glTF-suggested lighting equations to calculate BRDF ( https://github.com/KhronosGroup/glTF/tree/master/specification/2.0#appendix-b-brdf-implementation ).
 
 # 3rd wave: allow 2-sided materials to benefit from previous waves enhancements
 
