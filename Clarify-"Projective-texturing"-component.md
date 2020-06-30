@@ -23,9 +23,9 @@ coordinates determined by `ProjectedTextureCoordinate`, and 2nd texture layer co
 
     This was a necessity in my case. We *need* to have projection parameters specified at a light source, to make shadows maps possible from this light source. Then we can guarantee using the same projection parameters when (A) generating the shadow maps, and when (B) displaying the shadow maps. If projection parameters used for (A) and (B) would be different, shadow maps would not work OK.
 
-3. In summary, CGE approach relies of a few small modifications to the existing nodes (some extensions to light nodes), and only one 1 new node: `ProjectedTextureCoordinate` (which is 100% consistent with `TextureCoordinateGenerator` in how it interacts with other textures).
+3. In summary, CGE approach relies of a few modifications to the existing nodes (some extensions to light nodes), and 1 simple new node: `ProjectedTextureCoordinate` (which is 100% consistent with `TextureCoordinateGenerator` in how it interacts with other textures).
 
-    In contrast, X3D 4 approach relies on 2 new nodes, which are more independent from the rest of the specification. They define orthogonal/perspective projection using their own fields, and are not synchronized with any light or viewpoint.
+    In contrast, X3D 4 approach relies on 2 new nodes, which are more independent from the rest of the specification, so the rest of the spec doesn't need to be modified. They define orthogonal/perspective projection using their own fields, and are not synchronized with any light or viewpoint.
 
 # TODO: Address how the projective texturing in X3D 4 spec affects existing textures
 
