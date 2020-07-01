@@ -25,7 +25,7 @@ Table of Contents:
 
 - We also significantly extend `Material` (using Phong lighting model, as in X3D 3). You can now use normal maps, specular maps etc. -- all material parameters can be adjusted by textures.
 
-- Image-based lighting (for both Phong and PBR) using new `EnvironmentLight` node
+- (Deferred to X3D 4.1) Image-based lighting (for both Phong and PBR) using new `EnvironmentLight` node
 
 - All of this in a way completely backward-compatible with X3D 3. Your existing files will continue to render correctly. Even if you bump the header from `#X3D V3.2` to `#X3D V4.0` -- merely upgrading the X3D version number doesn't mess the look of your models.
 
@@ -168,7 +168,7 @@ UnlitMaterial : X3DOneSidedMaterialNode {
 
 Note: The burden to implement this node should be minimal. That's because the X3D 3 spec *already* describes a "pure white unlit" shape (when material=NULL) that interacts nicely with `Appearance.texture` and `Color` / `ColorRGBA`. Our `UnlitMaterial` is just a more explicit way of requesting it, with customizable color/transparency/texture, consistent with `Material` and `PhysicalMaterial`.
 
-## New `EnvironmentLight` node
+## (Deferred to X3D 4.1) New `EnvironmentLight` node
 
 New light node, that "casts" light from a sphere around the entire scene, with the colors specified using a cubemap.
 
@@ -205,6 +205,9 @@ The new rule can be applied by browsers conditionally, like `if (X3D header indi
 
 - "Channels" wil be renamed to "mapping" and have a bit different spec. See https://github.com/michaliskambi/x3d-tests/wiki/How-to-add-PBR-to-X3D%3F#the-new-mapping-field---a-summary .
 
-- EnvironmentLight is a work in progress. I need to experiment with alternative way to define it (following glTF https://github.com/KhronosGroup/glTF/tree/master/extensions/2.0/Vendor/EXT_lights_image_based ) and decide what is best, or maybe both versions should be available. See thread on x3d-public with Andreas.
+- (Deferred to X3D 4.1) EnvironmentLight is a work in progress. I need to experiment with alternative way to define it (following glTF https://github.com/KhronosGroup/glTF/tree/master/extensions/2.0/Vendor/EXT_lights_image_based ) and decide what is best, or maybe both versions should be available. See thread on x3d-public with Andreas.
 
-- Gamma correction. We need gamma correction to actually reproduce glTF rendering results correctly, since glTF requires gamma correction, it's not even optional in glTF.
+- (Deferred to X3D 4.1) Gamma correction. We need gamma correction to actually reproduce glTF rendering results correctly, since glTF requires gamma correction, it's not even optional in glTF. 
+    - [Castle Game Engine implements gamma correction](https://castle-engine.io/manual_gamma_correction.php) and makes it default for `PhysicalMaterial`. 
+    - [X3DOM implements gamma correction](https://github.com/michaliskambi/x3d-tests/wiki/Gamma-correction-in-X3D-and-glTF) and makes it default for all materials.
+    - Further discussion needed on what to do within X3D spec.
