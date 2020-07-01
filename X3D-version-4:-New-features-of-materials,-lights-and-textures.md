@@ -82,7 +82,8 @@ So you get new `Material` fields like:
 
 - `ambientTexture` and `ambientTextureChannel`
 - `diffuseTexture` and `diffuseTextureChannel`
-- `specularShininessTexture` and `specularShininessTextureChannel`
+- `specularTexture` and `specularTextureChannel`
+- `shininessTexture` and `shininessTextureChannel`
 
 *Reasons*: Ability to configure every material "slot" by a texture is a popular feature now in 3D graphics, present also in Blender, Unity materials, as well as [CommonSurfaceShader](https://castle-engine.io/x3d_implementation_texturing_extensions.php#section_ext_common_surface_shader). It is also consistent with new `PhysicalMaterial`.
 
@@ -100,14 +101,23 @@ Material : X3DOneSidedMaterialNode {
   SFNode  [in,out] diffuseTexture           NULL         [X3DSingleTextureNode]
   SFInt32 [in,out] diffuseTextureChannel    0
 
-  SFColor [in,out] specularColor            0 0 0        [0,1]
+  SFFloat [in,out] occlusionStrength         1            [0,1]
+  SFNode  [in,out] occlusionTexture          NULL         [X3DTexture2DNode]
+  SFInt32 [in,out] occlusionTextureChannel   0
+
   SFFloat [in,out] shininess                0.2          [0,1]
-  SFNode  [in,out] specularShininessTexture          NULL         [X3DSingleTextureNode]
-  SFInt32 [in,out] specularShininessTextureChannel   0
+  SFNode  [in,out] shininessTexture         NULL         [X3DSingleTextureNode]
+  SFInt32 [in,out] shininessTextureChannel  0
+
+  SFColor [in,out] specularColor            0 0 0        [0,1]
+  SFNode  [in,out] specularTexture          NULL         [X3DSingleTextureNode]
+  SFInt32 [in,out] specularTextureChannel   0
 
   SFFloat [in,out] transparency             0            [0,1]
 }
 ```
+
+Note: `specularTexture` and `shininessTexture` deliberately look at different channels (specular in RGB, shininess in A). They can naturally use a single texture image.
 
 ## New `PhysicalMaterial` node
 
@@ -129,11 +139,17 @@ PhysicalMaterial : X3DOneSidedMaterialNode {
   SFNode  [in,out] metallicRoughnessTexture        NULL   [X3DSingleTextureNode]
   SFInt32 [in,out] metallicRoughnessTextureChannel 0
 
+  SFFloat [in,out] occlusionStrength         1            [0,1]
+  SFNode  [in,out] occlusionTexture          NULL         [X3DTexture2DNode]
+  SFInt32 [in,out] occlusionTextureChannel   0
+
   SFFloat [in,out] roughness                       1      [0,1]
 
   SFFloat [in,out] transparency                    0      [0,1]
 }
 ```
+
+Note: `metallicRoughnessTexture` and `occlusionTexture` deliberately look at different channels (metallicRoughness in GB, occlusion in R). They can naturally use a single texture image.
 
 ## New `UnlitMaterial` node
 
