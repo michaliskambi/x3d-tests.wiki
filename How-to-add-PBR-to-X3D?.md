@@ -542,3 +542,9 @@ So even if we would remove it, it's better to just have `X3DOneSidedMaterialNode
 Adding `transparency` to `X3DOneSidedMaterialNode` would prevent creating a material descendant that for some reason is "inherently always opaque". While I don't really see a point in such node now, for now I want to play it safe and not block such ideas.
 
 In the future it may happen (i.e. we may indeed move `transparency` to `X3DOneSidedMaterialNode`), if noone will invent any interesting material use-case of "inherently always opaque".
+
+# Can we relax the constraint of "same texture nodes in backMaterial"?
+
+It is possible that a future X3D version will relax this constraint, to only require the same texture node types (not exactly the same texture nodes). For example, front and back will then be able to have a different <i>ImageTexture</i> nodes, with different 2D textures. Browsers can relax this constraint in their implementation already, if they find it reasonable.
+
+I didn't wan to do this, because frankly I find the use-case of `backMaterial` very small (just like `separateBackColor` = `TRUE`). In simple words, I have never seen a real 3D model using this feature, or heard an X3D author requesting this feature. **No other model format (like glTF) or standard material (like Unity material)** provides such functionality (although it can be achieved through other methods, e.g. 2-pass rendering with backface cullling flipping which faces are visible in each pass).
