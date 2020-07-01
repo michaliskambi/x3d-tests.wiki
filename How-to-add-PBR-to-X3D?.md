@@ -549,4 +549,4 @@ It is possible that a future X3D version will relax this constraint, to only req
 
 I didn't wan to do this, because frankly I find the use-case of `backMaterial` very small (just like `separateBackColor` = `TRUE`). In simple words, I have never seen a real 3D model using this feature, or heard an X3D author requesting this feature. **No other model format (like glTF) or standard material (like Unity material)** provides such functionality (although it can be achieved through other methods, e.g. 2-pass rendering with backface cullling flipping which faces are visible in each pass).
 
-So I would not wantt X3D implementations to spend time investing in this feature, until I hear clear message from authors "we need this!". If you want to send me such message, please do :) ([write to `x3d-public` maling list](http://web3d.org/mailman/listinfo/x3d-public_web3d.org)).
+So I do not want X3D implementations to spend time investing in this feature, until I hear clear message from authors "we need this!". If you want to send me such message, please do :) ([write to `x3d-public` maling list](http://web3d.org/mailman/listinfo/x3d-public_web3d.org)).
