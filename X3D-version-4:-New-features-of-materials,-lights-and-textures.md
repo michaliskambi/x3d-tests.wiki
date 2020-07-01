@@ -185,9 +185,16 @@ EnvironmentLight : X3DLightNode {
 
 ## New `Appearance.backMaterial` field, deprecate `TwoSidedMaterial` node
 
+```
+Appearance {
+  ...
+  SFNode [in,out] backMaterial     NULL [X3DOneSidedMaterialNode]
+}
+```
+
 `TwoSidedMaterial` node with `separateBackColor=FALSE` is useless, as we found out. The `solid=TRUE` spec already requires you to render the shape with 2-sided lighting.
 
-`TwoSidedMaterial` node with `separateBackColor=TRUE` may have some usage. But it's only for Phong lighting. Adding `TwoSidedPhysicalMaterial` and `TwoSidedUnlitMaterial` would be cumbersome (to specify and implement), so instead `Appearance.backMaterial` will allow you to specify parameters for back faces. There are some limitations to make implementation easy (e.g. you cannot use Phong `Material` for front faces, and PBR `PhysicalMaterial` for back faces).
+`TwoSidedMaterial` node with `separateBackColor=TRUE` may have some usage. But it's only for Phong lighting. Adding `TwoSidedPhysicalMaterial` and `TwoSidedUnlitMaterial` would be cumbersome (to specify and implement), so instead `Appearance.backMaterial` will allow you to specify parameters for back faces. There are some limitations to make implementation easy (e.g. you cannot use Phong `Material` for front faces, and PBR `PhysicalMaterial` for back faces; and you have to use the same textures).
 
 *Reason:* Without this, physically-based lighting would be "crippled" compared to Phong lighting.
 
