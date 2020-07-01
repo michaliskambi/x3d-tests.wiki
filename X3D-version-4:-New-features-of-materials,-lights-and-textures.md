@@ -117,7 +117,7 @@ Material : X3DOneSidedMaterialNode {
 }
 ```
 
-Note: `specularTexture` and `shininessTexture` deliberately look at different channels (specular in RGB, shininess in A). They can naturally use a single texture image.
+Note: `specularTexture` and `shininessTexture` deliberately look at different channels (specular in RGB, shininess in A). They can naturally use a single texture image. This is consistent with `CommonSurfaceShader` defaults.
 
 ## New `PhysicalMaterial` node
 
@@ -149,7 +149,7 @@ PhysicalMaterial : X3DOneSidedMaterialNode {
 }
 ```
 
-Note: `metallicRoughnessTexture` and `occlusionTexture` deliberately look at different channels (metallicRoughness in GB, occlusion in R). They can naturally use a single texture image.
+Note: `metallicRoughnessTexture` and `occlusionTexture` deliberately look at different channels (metallicRoughness in GB, occlusion in R). They can naturally use a single texture image. This is consistent with glTF.
 
 ## New `UnlitMaterial` node
 
