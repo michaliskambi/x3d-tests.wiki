@@ -513,6 +513,6 @@ So I do not want X3D implementations to spend time investing in this feature, un
 
 Surprisingly, yes :)
 
-- Geometry nodes already can provide `normal` field even for geometry shapes that use `UnlitMaterial` node, to provide per-vertex normal data. Consistently, they can also provide `normalTexture` to enhance this data using a texture.
+- Geometry nodes already can provide `normal` field even for geometry shapes that use `UnlitMaterial` node, to provide per-vertex normal data. Consistently, they can also provide `normalTexture` to enhance this data using a texture. IOW, we generally don't use the type-system to prevent user from supplying normals data to unlit shapes.
 
 - While the `UnlitMaterial` lighting calculation doesn't use normals (as it doesn't look at light sources at all), but `TextureCoordinateGenerator` with some modes (`CAMERASPACENORMAL`, `CAMERASPACEREFLECTIONVECTOR`) can use them.
