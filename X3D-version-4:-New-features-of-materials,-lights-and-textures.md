@@ -64,12 +64,12 @@ We need a new node for this (we cannot just add them to `X3DMaterialNode`) becau
 
 ```
 X3DOneSidedMaterialNode : X3DMaterialNode {
-  SFColor [in,out] emissiveColor           0 0 0  # [0, 1]
-  SFNode  [in,out] emissiveTexture         NULL   # [X3DSingleTextureNode]
-  SFInt32 [in,out] emissiveTextureMapping ""
+  SFColor  [in,out] emissiveColor           0 0 0  # [0, 1]
+  SFNode   [in,out] emissiveTexture         NULL   # [X3DSingleTextureNode]
+  SFString [in,out] emissiveTextureMapping ""
 
-  SFNode  [in,out] normalTexture           NULL   # [X3DTexture2DNode]
-  SFInt32 [in,out] normalTextureMapping    ""
+  SFNode   [in,out] normalTexture           NULL   # [X3DTexture2DNode]
+  SFString [in,out] normalTextureMapping    ""
 }
 ```
 
@@ -94,27 +94,27 @@ Exact new specification (not showing fields inherited from `X3DOneSidedMaterialN
 
 ```
 Material : X3DOneSidedMaterialNode {
-  SFFloat [in,out] ambientIntensity         0.2          [0,1]
-  SFNode  [in,out] ambientTexture           NULL         [X3DSingleTextureNode]
-  SFInt32 [in,out] ambientTextureMapping    ""
+  SFFloat  [in,out] ambientIntensity         0.2          [0,1]
+  SFNode   [in,out] ambientTexture           NULL         [X3DSingleTextureNode]
+  SFString [in,out] ambientTextureMapping    ""
 
-  SFColor [in,out] diffuseColor             0.8 0.8 0.8  [0,1]
-  SFNode  [in,out] diffuseTexture           NULL         [X3DSingleTextureNode]
-  SFInt32 [in,out] diffuseTextureMapping    ""
+  SFColor  [in,out] diffuseColor             0.8 0.8 0.8  [0,1]
+  SFNode   [in,out] diffuseTexture           NULL         [X3DSingleTextureNode]
+  SFString [in,out] diffuseTextureMapping    ""
 
-  SFFloat [in,out] occlusionStrength         1            [0,1]
-  SFNode  [in,out] occlusionTexture          NULL         [X3DTexture2DNode]
-  SFInt32 [in,out] occlusionTextureMapping   ""
+  SFFloat  [in,out] occlusionStrength         1            [0,1]
+  SFNode   [in,out] occlusionTexture          NULL         [X3DTexture2DNode]
+  SFString [in,out] occlusionTextureMapping   ""
 
-  SFFloat [in,out] shininess                0.2          [0,1]
-  SFNode  [in,out] shininessTexture         NULL         [X3DSingleTextureNode]
-  SFInt32 [in,out] shininessTextureMapping  ""
+  SFFloat  [in,out] shininess                0.2          [0,1]
+  SFNode   [in,out] shininessTexture         NULL         [X3DSingleTextureNode]
+  SFString [in,out] shininessTextureMapping  ""
 
-  SFColor [in,out] specularColor            0 0 0        [0,1]
-  SFNode  [in,out] specularTexture          NULL         [X3DSingleTextureNode]
-  SFInt32 [in,out] specularTextureMapping   ""
+  SFColor  [in,out] specularColor            0 0 0        [0,1]
+  SFNode   [in,out] specularTexture          NULL         [X3DSingleTextureNode]
+  SFString [in,out] specularTextureMapping   ""
 
-  SFFloat [in,out] transparency             0            [0,1]
+  SFFloat  [in,out] transparency             0            [0,1]
 }
 ```
 
@@ -134,21 +134,21 @@ It has different parameters (and equations) than `Material` node.
 
 ```
 PhysicalMaterial : X3DOneSidedMaterialNode {
-  SFColor [in,out] baseColor                       1 1 1  [0,1]
-  SFNode  [in,out] baseTexture                     NULL   [X3DSingleTextureNode]
-  SFInt32 [in,out] baseTextureMapping              ""
+  SFColor  [in,out] baseColor                       1 1 1  [0,1]
+  SFNode   [in,out] baseTexture                     NULL   [X3DSingleTextureNode]
+  SFString [in,out] baseTextureMapping              ""
 
-  SFFloat [in,out] metallic                        1      [0,1]
-  SFNode  [in,out] metallicRoughnessTexture        NULL   [X3DSingleTextureNode]
-  SFInt32 [in,out] metallicRoughnessTextureMapping ""
+  SFFloat  [in,out] metallic                        1      [0,1]
+  SFNode   [in,out] metallicRoughnessTexture        NULL   [X3DSingleTextureNode]
+  SFString [in,out] metallicRoughnessTextureMapping ""
 
-  SFFloat [in,out] occlusionStrength         1            [0,1]
-  SFNode  [in,out] occlusionTexture          NULL         [X3DTexture2DNode]
-  SFInt32 [in,out] occlusionTextureMapping   ""
+  SFFloat  [in,out] occlusionStrength         1            [0,1]
+  SFNode   [in,out] occlusionTexture          NULL         [X3DTexture2DNode]
+  SFString [in,out] occlusionTextureMapping   ""
 
-  SFFloat [in,out] roughness                       1      [0,1]
+  SFFloat  [in,out] roughness                       1      [0,1]
 
-  SFFloat [in,out] transparency                    0      [0,1]
+  SFFloat  [in,out] transparency                    0      [0,1]
 }
 ```
 
