@@ -53,8 +53,8 @@ There are a number of test files to check these features in https://github.com/m
 
 Descendant of `X3DMaterialNode`. The `X3DOneSidedMaterialNode` (which is a basis for `Material`, `PhysicalMaterial`, `UnlitMaterial` in X3D v4) has fields:
 
-- To specify emission (`emissiveColor`, `emissiveTexture` and `emissiveTextureChannel`). "Emission" makes sense in all possible lighting models.
-- Normal maps (for bump mapping) (`normalTexture`, `normalTextureChannel`).
+- To specify emission (`emissiveColor`, `emissiveTexture` and `emissiveTextureMapping`). "Emission" makes sense in all possible lighting models.
+- Normal maps (for bump mapping) (`normalTexture`, `normalTextureMapping`).
 
 *Reasons*: New useful features :) These are common features in modern 3D graphics.
 
@@ -66,10 +66,10 @@ We need a new node for this (we cannot just add them to `X3DMaterialNode`) becau
 X3DOneSidedMaterialNode : X3DMaterialNode {
   SFColor [in,out] emissiveColor           0 0 0  # [0, 1]
   SFNode  [in,out] emissiveTexture         NULL   # [X3DSingleTextureNode]
-  SFInt32 [in,out] emissiveTextureChannel  0
+  SFInt32 [in,out] emissiveTextureMapping ""
 
   SFNode  [in,out] normalTexture           NULL   # [X3DTexture2DNode]
-  SFInt32 [in,out] normalTextureChannel    0
+  SFInt32 [in,out] normalTextureMapping    ""
 }
 ```
 
@@ -81,10 +81,10 @@ Implementors note: `emissiveColor` is moved here, from `Material`.
 
 So you get new `Material` fields like:
 
-- `ambientTexture` and `ambientTextureChannel`
-- `diffuseTexture` and `diffuseTextureChannel`
-- `specularTexture` and `specularTextureChannel`
-- `shininessTexture` and `shininessTextureChannel`
+- `ambientTexture` and `ambientTextureMapping`
+- `diffuseTexture` and `diffuseTextureMapping`
+- `specularTexture` and `specularTextureMapping`
+- `shininessTexture` and `shininessTextureMapping`
 
 *Reasons*: Ability to configure every material "slot" by a texture is a popular feature now in 3D graphics, present also in Blender, Unity materials, as well as [CommonSurfaceShader](https://castle-engine.io/x3d_implementation_texturing_extensions.php#section_ext_common_surface_shader). It is also consistent with new `PhysicalMaterial`.
 
@@ -96,29 +96,31 @@ Exact new specification (not showing fields inherited from `X3DOneSidedMaterialN
 Material : X3DOneSidedMaterialNode {
   SFFloat [in,out] ambientIntensity         0.2          [0,1]
   SFNode  [in,out] ambientTexture           NULL         [X3DSingleTextureNode]
-  SFInt32 [in,out] ambientTextureChannel    0
+  SFInt32 [in,out] ambientTextureMapping    ""
 
   SFColor [in,out] diffuseColor             0.8 0.8 0.8  [0,1]
   SFNode  [in,out] diffuseTexture           NULL         [X3DSingleTextureNode]
-  SFInt32 [in,out] diffuseTextureChannel    0
+  SFInt32 [in,out] diffuseTextureMapping    ""
 
   SFFloat [in,out] occlusionStrength         1            [0,1]
   SFNode  [in,out] occlusionTexture          NULL         [X3DTexture2DNode]
-  SFInt32 [in,out] occlusionTextureChannel   0
+  SFInt32 [in,out] occlusionTextureMapping   ""
 
   SFFloat [in,out] shininess                0.2          [0,1]
   SFNode  [in,out] shininessTexture         NULL         [X3DSingleTextureNode]
-  SFInt32 [in,out] shininessTextureChannel  0
+  SFInt32 [in,out] shininessTextureMapping  ""
 
   SFColor [in,out] specularColor            0 0 0        [0,1]
   SFNode  [in,out] specularTexture          NULL         [X3DSingleTextureNode]
-  SFInt32 [in,out] specularTextureChannel   0
+  SFInt32 [in,out] specularTextureMapping   ""
 
   SFFloat [in,out] transparency             0            [0,1]
 }
 ```
 
 Note: `specularTexture` and `shininessTexture` deliberately look at different channels (specular in RGB, shininess in A). They can naturally use a single texture image. This is consistent with `CommonSurfaceShader` defaults.
+
+The `xxxTextureMapping` fields refer to the `mapping` identifier at each texture coordinate / texture transformation node. See the PR for details.
 
 ## New `PhysicalMaterial` node
 
@@ -134,15 +136,15 @@ It has different parameters (and equations) than `Material` node.
 PhysicalMaterial : X3DOneSidedMaterialNode {
   SFColor [in,out] baseColor                       1 1 1  [0,1]
   SFNode  [in,out] baseTexture                     NULL   [X3DSingleTextureNode]
-  SFInt32 [in,out] baseTextureChannel              0
+  SFInt32 [in,out] baseTextureMapping              ""
 
   SFFloat [in,out] metallic                        1      [0,1]
   SFNode  [in,out] metallicRoughnessTexture        NULL   [X3DSingleTextureNode]
-  SFInt32 [in,out] metallicRoughnessTextureChannel 0
+  SFInt32 [in,out] metallicRoughnessTextureMapping ""
 
   SFFloat [in,out] occlusionStrength         1            [0,1]
   SFNode  [in,out] occlusionTexture          NULL         [X3DTexture2DNode]
-  SFInt32 [in,out] occlusionTextureChannel   0
+  SFInt32 [in,out] occlusionTextureMapping   ""
 
   SFFloat [in,out] roughness                       1      [0,1]
 
