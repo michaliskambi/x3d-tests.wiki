@@ -14,7 +14,7 @@ Table of Contents:
    * [New Appearance.backMaterial field, deprecate TwoSidedMaterial node](#new-appearancebackmaterial-field-deprecate-twosidedmaterial-node)
    * [Treatment of RGB and grayscale textures consistent](#treatment-of-rgb-and-grayscale-textures-consistent)
 * [Links](#links)
-* [TODOs](#todos)
+* [TODOs deferred to X3D 4.1](#todos-deferred-to-x3d-41)
 
 # Goals
 
