@@ -439,9 +439,7 @@ This is important for browsers that use "proxy" methods, to internally display p
 
 # The new "mapping" field - a summary
 
-( See also some previous points. )
-
-TODO: The PR contains now an old version, I didn't yet place there new spec for mapping that reflects my current decisions.
+( See also some previous points. This was a difficult decision with a few iterations along the way. )
 
 `xxxTextureMapping` field determines the texture coordinates and texture transform for texture `xxxTexture`. It is a design pattern repeated many times within X3D v4 material nodes (`Material`, `PhysicalMaterial`, `UnlitMaterial`). It is described in my [pull request](https://github.com/Web3DConsortium/X3D/pull/8) in section "12.2.4 Choosing texture mapping in material nodes".
 
