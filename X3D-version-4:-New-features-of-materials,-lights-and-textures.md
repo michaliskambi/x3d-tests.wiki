@@ -66,7 +66,7 @@ We need a new node for this (we cannot just add them to `X3DMaterialNode`) becau
 X3DOneSidedMaterialNode : X3DMaterialNode {
   SFColor  [in,out] emissiveColor           0 0 0  # [0, 1]
   SFNode   [in,out] emissiveTexture         NULL   # [X3DSingleTextureNode]
-  SFString [in,out] emissiveTextureMapping ""
+  SFString [in,out] emissiveTextureMapping  ""
 
   SFNode   [in,out] normalTexture           NULL   # [X3DTexture2DNode]
   SFString [in,out] normalTextureMapping    ""
@@ -103,9 +103,9 @@ Material : X3DOneSidedMaterialNode {
   SFNode   [in,out] diffuseTexture           NULL         [X3DSingleTextureNode]
   SFString [in,out] diffuseTextureMapping    ""
 
-  SFFloat  [in,out] occlusionStrength         1            [0,1]
-  SFNode   [in,out] occlusionTexture          NULL         [X3DTexture2DNode]
-  SFString [in,out] occlusionTextureMapping   ""
+  SFFloat  [in,out] occlusionStrength        1            [0,1]
+  SFNode   [in,out] occlusionTexture         NULL         [X3DTexture2DNode]
+  SFString [in,out] occlusionTextureMapping  ""
 
   SFFloat  [in,out] shininess                0.2          [0,1]
   SFNode   [in,out] shininessTexture         NULL         [X3DSingleTextureNode]
@@ -143,9 +143,9 @@ PhysicalMaterial : X3DOneSidedMaterialNode {
   SFNode   [in,out] metallicRoughnessTexture        NULL   [X3DSingleTextureNode]
   SFString [in,out] metallicRoughnessTextureMapping ""
 
-  SFFloat  [in,out] occlusionStrength         1            [0,1]
-  SFNode   [in,out] occlusionTexture          NULL         [X3DTexture2DNode]
-  SFString [in,out] occlusionTextureMapping   ""
+  SFFloat  [in,out] occlusionStrength               1            [0,1]
+  SFNode   [in,out] occlusionTexture                NULL         [X3DTexture2DNode]
+  SFString [in,out] occlusionTextureMapping         ""
 
   SFFloat  [in,out] roughness                       1      [0,1]
 
@@ -165,7 +165,8 @@ This node is an alternative to `Material` node (that is, you can place it within
 
 ```
 UnlitMaterial : X3DOneSidedMaterialNode {
-  SFFloat [in,out] transparency             0            [0,1]
+  SFFloat    [in,out]   transparency    0    # [0,1]
+
   # Also: emissiveColor default changes to 1 1 1
 }
 ```
