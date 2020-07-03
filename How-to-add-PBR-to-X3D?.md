@@ -14,6 +14,11 @@ Table of Contents:
 * [Additional clarifications what happens when there are too few entries for MultiTextureCoordinate/Transform](#additional-clarifications-what-happens-when-there-are-too-few-entries-for-multitexturecoordinatetransform)
 * [Why not force the xxxTextureChannel to be &gt;= 0?](#why-not-force-the-xxxtexturechannel-to-be--0)
 * [The new "mapping" field - a summary](#the-new-mapping-field---a-summary)
+* [Why do we need new X3DOneSidedMaterialNode, cannot we add fields like emissiveXxx to X3DMaterialNode?](#why-do-we-need-new-x3donesidedmaterialnode-cannot-we-add-fields-like-emissivexxx-to-x3dmaterialnode)
+* [Should "transparency" field be present in the abstract material X3DOneSidedMaterialNode? Right now it is repeated in Material, PhysicalMaterial, UnlitMaterial. Why? E.g. emissiveColor is just present in X3DOneSidedMaterialNode?](#should-transparency-field-be-present-in-the-abstract-material-x3donesidedmaterialnode-right-now-it-is-repeated-in-material-physicalmaterial-unlitmaterial-why-eg-emissivecolor-is-just-present-in-x3donesidedmaterialnode)
+* [Can we relax the constraint of "same texture nodes in backMaterial"?](#can-we-relax-the-constraint-of-same-texture-nodes-in-backmaterial)
+* [Does it make sense that UnlitMaterial also has normalTexture?](#does-it-make-sense-that-unlitmaterial-also-has-normaltexture)
+
 
 # Introduction
 
