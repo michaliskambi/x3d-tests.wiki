@@ -1,3 +1,20 @@
+Table of Contents:
+
+* [What is this?](#what-is-this)
+* [Who is this document for?](#who-is-this-document-for)
+* [Meshes](#meshes)
+* [Transformations and their animations](#transformations-and-their-animations)
+* [Cameras](#cameras)
+* [Materials](#materials)
+* [Gamma Correction](#gamma-correction)
+* [alphaMode](#alphamode)
+* [alphaCutoff](#alphacutoff)
+* [Per-vertex colors](#per-vertex-colors)
+* [Texture coordinates](#texture-coordinates)
+* [Skinned mesh animation](#skinned-mesh-animation)
+* [Punctual lights](#punctual-lights)
+* [Image-based lighting](#image-based-lighting)
+
 # What is this?
 
 This document reflects my (Michalis) experience of implementing glTF in [Castle Game Engine](https://castle-engine.io/). We load glTF files in _Castle Game Engine_, and convert them internally to [X3D nodes](https://castle-engine.io/vrml_x3d.php) before doing anything substantial (like rendering or animating). So I needed to express _every_ idea from glTF (that I want to support in CGE) as _some_ X3D node/field construction.
