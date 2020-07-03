@@ -219,6 +219,8 @@ The new rule can be applied by browsers conditionally, like `if (X3D header indi
 
 - [[How to add PBR to X3D?]] contains a huge collection of thoughts and reasons behind some specification decisions.
 
+- [[Converting glTF to X3D]] correspondence between glTF and X3D concepts.
+
 # TODOs deferred to X3D 4.1
 
 - (Deferred to X3D 4.1) EnvironmentLight is a work in progress. I need to experiment with alternative way to define it (following glTF https://github.com/KhronosGroup/glTF/tree/master/extensions/2.0/Vendor/EXT_lights_image_based ) and decide what is best, or maybe both versions should be available. See thread on x3d-public with Andreas.
