@@ -54,7 +54,7 @@ There are a number of test files to check these features in https://github.com/m
 Descendant of `X3DMaterialNode`. The `X3DOneSidedMaterialNode` (which is a basis for `Material`, `PhysicalMaterial`, `UnlitMaterial` in X3D v4) has fields:
 
 - To specify emission (`emissiveColor`, `emissiveTexture` and `emissiveTextureMapping`). "Emission" makes sense in all possible lighting models.
-- Normal maps (for bump mapping) (`normalTexture`, `normalTextureMapping`).
+- Normal maps (for bump mapping) (`normalTexture`, `normalTextureMapping`, `normalScale`).
 
 *Reasons*: New useful features :) These are common features in modern 3D graphics.
 
@@ -70,6 +70,7 @@ X3DOneSidedMaterialNode : X3DMaterialNode {
 
   SFNode   [in,out] normalTexture           NULL   # [X3DTexture2DNode]
   SFString [in,out] normalTextureMapping    ""
+  SFFloat  [in,out] normalScale             1      # [0, infinity]
 }
 ```
 
