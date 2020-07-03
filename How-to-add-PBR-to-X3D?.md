@@ -521,3 +521,40 @@ Surprisingly, yes :)
 - While the `UnlitMaterial` lighting calculation doesn't use normals (as it doesn't look at light sources at all), but `TextureCoordinateGenerator` with some modes (`CAMERASPACENORMAL`, `CAMERASPACEREFLECTIONVECTOR`) can use them.
 
 The spec has clear hint for implementations when can they ignore this normal data for unlit materials.
+
+# Why is ambientParameter multiplied by diffuseColor, not diffuseParameter?
+
+Because that's simpler to implement, and I could not find a good reason to want the more complicated solution.
+
+Right now `Material` spec says (and lighting equations confirm) to do:
+
+```
+ambientParameter = ambientIntensity * textureSample(ambientTexture).rgb * diffuseColor
+```
+
+We could instead have
+
+```
+ambientParameter = ambientIntensity * textureSample(ambientTexture).rgb * diffuseParameter
+```
+
+where `diffuseParameter` is usually `diffuseColor * textureSample(diffuseTexture).rgb`, but it gets more complicated when `Appearance.texture ` is used and it may be `MultiTexture`.
+
+Early versions of the PBR work used diffuseParameter with this text:
+
+```
+Optimization note: The <i>ambientIntensity</i> is multiplied with the <i>diffuseColor</i>, 
+following the lighting equations. Both of these factors can be affected 
+by textures. This means that the final equation for <i>ambient</i> term 
+in the Phong lighting model is (in pseudo-code similar to a shader-language):</p>
+
+<pre>vec3(ambientIntensity) * ambientTexture.rgb * diffuseColor * diffuseTexture.rgb</pre>
+
+<p>An obvious optimization in the shader implementation is to calculate 
+<code>diffuse = diffuseColor * diffuseTexture.rgb</code> once, 
+before the rest of the lighting equation, then calculate 
+<code>ambient = ambientIntensity * ambientTexture.rgb * diffuse</code>. 
+This way you avoid sampling the <i>diffuseTexture</i> twice.
+```
+
+Now we don't need this :)
