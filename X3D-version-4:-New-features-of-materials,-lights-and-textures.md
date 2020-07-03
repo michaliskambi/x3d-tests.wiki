@@ -39,13 +39,13 @@ I'm the author of [Castle Game Engine (CGE)](https://castle-engine.io/) and [vie
 - we use X3D nodes as a scene graph in our engine. In simple terms: you have an API to build/modify X3D nodes in our engine.
 - we also use X3D as a format to interchange assets (along with other formats, like glTF).
 
-As of 2020-07, most of the changes described on this page are already implemented in CGE. The rest is in-progress. So you can download [view3dscene 3.19](https://castle-engine.io/view3dscene.php) to get X3D browser that supports most of these features *right now*.
+As of 2020-07, almost all of the changes described on this page are already implemented in CGE. So you can download [view3dscene 3.19](https://castle-engine.io/view3dscene.php) to get X3D browser that supports most of these features *right now*.
 
 # How do we do it?
 
-The [pull request to the Web3D spec (only for Web3D members)](https://github.com/Web3DConsortium/X3D/pull/8) is also in-progress. So this is something definitely happening :)
+The [pull request to the Web3D spec (only for Web3D members)](https://github.com/Web3DConsortium/X3D/pull/8) is in-progress, soon to be reviewed and applied (before the middle of July, I hope). So this is something definitely happening :)
 
-There are a number of test files to check these features in https://github.com/michaliskambi/x3d-tests/ . You can clone this repository, and open X3D files in the `pbr/` subdirectory with [snapshot version of view3dscene](https://michalis.ii.uni.wroc.pl/view3dscene-snapshots/).
+There are a number of test files to check these features in https://github.com/michaliskambi/x3d-tests/ . You can download this repository, and open X3D files in the `pbr/` subdirectory with [snapshot version of view3dscene](https://castle-engine.io/view3dscene.php).
 
 # Details
 
