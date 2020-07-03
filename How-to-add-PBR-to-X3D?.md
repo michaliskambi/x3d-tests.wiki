@@ -18,7 +18,7 @@ Table of Contents:
 * [Should "transparency" field be present in the abstract material X3DOneSidedMaterialNode? Right now it is repeated in Material, PhysicalMaterial, UnlitMaterial. Why? E.g. emissiveColor is just present in X3DOneSidedMaterialNode?](#should-transparency-field-be-present-in-the-abstract-material-x3donesidedmaterialnode-right-now-it-is-repeated-in-material-physicalmaterial-unlitmaterial-why-eg-emissivecolor-is-just-present-in-x3donesidedmaterialnode)
 * [Can we relax the constraint of "same texture nodes in backMaterial"?](#can-we-relax-the-constraint-of-same-texture-nodes-in-backmaterial)
 * [Does it make sense that UnlitMaterial also has normalTexture?](#does-it-make-sense-that-unlitmaterial-also-has-normaltexture)
-
+* [Why is ambientParameter multiplied by diffuseColor, not diffuseParameter?](#why-is-ambientparameter-multiplied-by-diffusecolor-not-diffuseparameter)
 
 # Introduction
 
