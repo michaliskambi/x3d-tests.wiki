@@ -147,9 +147,13 @@ TODO. Work in-progress.
 
 The lights equations follows X3D, basically "sum material.emissive + contribution for each light".
 
+- `radius` in glTF has a different falloff than in X3D. TODO: we should have a way to express this in X3D. For now, just copying `radius` from glTF to X3D is good enough. 
+
+    In glTF radius = 0 means "no radius (infinity)", while in X3D radius = 0 means literally "zero radius (does not affect anything)". In _Castle Game Engine_ I added extension to interpret `radius` = -1 as infinity, so when reading glTF I just do `if glTF radius = 0 then X3D radius := -1 else X3D radius := glTF radius`.
+
 - `ambientIntensity` of the light can stay 0. glTF has nothing equivalent. And `ambientIntensity` has no effect on `PhysicalMaterial` now.
 
-- `attenuation`: glTF attenuation is not like X3D. See https://github.com/KhronosGroup/glTF/blob/master/extensions/2.0/Khronos/KHR_lights_punctual/README.md#range-property , see getRangeAttenuation implementation in https://github.com/KhronosGroup/glTF-Sample-Viewer/blob/master/src/shaders/punctual.glsl . 
+- `attenuation`: glTF attenuation is not like X3D, although it can be approximated. See https://github.com/KhronosGroup/glTF/blob/master/extensions/2.0/Khronos/KHR_lights_punctual/README.md#range-property , see getRangeAttenuation implementation in https://github.com/KhronosGroup/glTF-Sample-Viewer/blob/master/src/shaders/punctual.glsl . 
 
     For now, I found it simplest to just set X3D `attenuation` to `0 0 1` to achieve a realistic light similar to glTF.
 
