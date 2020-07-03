@@ -76,6 +76,14 @@ X3DOneSidedMaterialNode : X3DMaterialNode {
 
 Implementors note: `emissiveColor` is moved here, from `Material`.
 
+Note: `normalScale` is a trick from glTF to make the normal map effect more emphasized or less emphasized. glTF also has this, see (normalTextureInfo.scale)[https://github.com/KhronosGroup/glTF/tree/master/specification/2.0]. The exact equation is 
+
+```
+normal.xyz = normalize((textureSample(normalTexture).rgb * vec3(2,2,2) - vec3(1,1,1)) * vec3(normalScale, normalScale, 1))
+```
+
+*Do not confuse this* with [CommonSurfaceShader.normalScale](http://doc.instantreality.org/documentation/nodetype/CommonSurfaceShader/) which is used to unpack normalTexture. We are inconsistent here with `CommonSurfaceShader` -- using the name field name, but for a different purpose.
+
 ## `Material` node extended to specify textures
 
 `Material` node now includes fields to configure all it's parameters by textures. The texture field names are deliberately consistent with the scalar/vector field names.
