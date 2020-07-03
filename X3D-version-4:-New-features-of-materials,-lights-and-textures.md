@@ -30,7 +30,7 @@ Table of Contents:
 
 - All of this in a way completely backward-compatible with X3D 3. Your existing files will continue to render correctly. Even if you bump the header from `#X3D V3.2` to `#X3D V4.0` -- merely upgrading the X3D version number doesn't mess the look of your models.
 
-- We also address [[Making RGB and grayscale textures consistent|Make RGB and grayscale textures treatment consistent]] (this one is not necessarily backward-compatible, but also X3D browsers are widely incompatible with each other at this detail as of X3D 3; we want to fix this). And some other related things.
+- We also address [[Making RGB and grayscale textures consistent|Make RGB and grayscale textures treatment consistent]] (this one is not necessarily backward-compatible, but also X3D browsers are incompatible with each other at this detail as of X3D 3; we want to fix this). And some other related things.
 
 # Who am I?
 
