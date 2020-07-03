@@ -85,7 +85,7 @@ normal.xyz = normalize(
 )
 ```
 
-*Do not confuse this* with [CommonSurfaceShader.normalScale](http://doc.instantreality.org/documentation/nodetype/CommonSurfaceShader/) which is used to unpack normalTexture. We are inconsistent here with `CommonSurfaceShader` -- using the name field name, but for a different purpose.
+*Do not confuse this* with [CommonSurfaceShader.normalScale](http://doc.instantreality.org/documentation/nodetype/CommonSurfaceShader/) which is used to unpack normalTexture. We are inconsistent here with `CommonSurfaceShader` -- using the same field name, but for a different purpose. TODO: should we change our name?
 
 ## `Material` node extended to specify textures
 
