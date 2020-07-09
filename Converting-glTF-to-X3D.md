@@ -135,7 +135,11 @@ glTF says that vertical texture coordinates 0..1 go from top to bottom.
 
 X3D, like OpenGL, says that vertical texture coordinates 0..1 go from bottom to top.
 
-There are various possible ways to reconcile this. In _Castle Game Engine_ I introduced [flipVertically](https://castle-engine.io/x3d_implementation_texturing_extensions.php#section_flip_vertically) field for this purpose. It is set to `TRUE` for all texture nodes created when importing glTF. This allows me to forget about this problem later (in shader code), and I don't need to process texture coordinates. I only need to flip image vertically at loading, which can be done in zero time (because many graphic formats, like PNG, actually already store the data from bottom to top).
+There are various possible ways to reconcile this. 
+
+* In _Castle Game Engine_ I introduced [flipVertically](https://castle-engine.io/x3d_implementation_texturing_extensions.php#section_flip_vertically) field for this purpose. It is set to `TRUE` for all texture nodes created when importing glTF. This allows me to forget about this problem later (in shader code), and I don't need to process texture coordinates. I only need to flip image vertically at loading, which can be done in zero time (because many graphic formats, like PNG, actually already store the data from bottom to top).
+
+* X3DOM just flips the Y texture coordinate in the shader for `PhysicalMaterial`. This is simple, but it also assumes that `PhysicalMaterial` always comes from glTF model.
 
 # Skinned mesh animation
 
