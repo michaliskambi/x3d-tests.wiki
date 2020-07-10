@@ -1,4 +1,6 @@
-This is a summary of changes proposed by Michalis Kamburelis to X3Dv4.
+This is a summary of changes to X3Dv4 by Michalis Kamburelis.
+
+**These changes are now specified in the X3D 4.0 (draft) specification text. They are on their way to the X3D 4.0 draft and then official release!**
 
 Table of Contents:
 
@@ -43,7 +45,7 @@ As of 2020-07, almost all of the changes described on this page are already impl
 
 # How do we do it?
 
-The [pull request to the Web3D spec (only for Web3D members)](https://github.com/Web3DConsortium/X3D/pull/8) is in-progress, soon to be reviewed and applied (before the middle of July, I hope). So this is something definitely happening :)
+The [pull request to the Web3D spec (only for Web3D members)](https://github.com/Web3DConsortium/X3D/pull/8) contained them all. It is now merged to master branch.
 
 There are a number of test files to check these features in https://github.com/michaliskambi/x3d-tests/ . You can download this repository, and open X3D files in the `pbr/` subdirectory with [snapshot version of view3dscene](https://castle-engine.io/view3dscene.php).
 
