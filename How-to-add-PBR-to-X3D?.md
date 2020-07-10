@@ -565,3 +565,42 @@ This way you avoid sampling the <i>diffuseTexture</i> twice.
 ```
 
 Now we don't need this :)
+
+# Is the equation to apply occlusion correct?
+
+My X3D 4.0 specification text says to apply occlusion to the lighting contribution, but excluding `emissiveParameter` (so `emissiveColor` / `emissiveTexture` are not affected by `occlusionTexture`). IOW we have:
+
+```
+fragmentColor = applyFog(emissiveParameter + occlusion(sumOverAllLights(lightContribution_i)))
+```
+
+(for both Phong and physical model). Where
+
+```
+occlusion(color) = lerp(occlusionStrength, color, color * textureSample(occlusionTexture).r
+```
+
+This approach seems reasonable:
+
+- Because "ambient occlusion texture" represents areas where light doesn't reach. If emission is defined as "self lighting" then it should not be affected by "ambient occlusion texture", since the object itself is emitting light, so it is not obscured by itself. So it seems reasonable to me (Michalis).
+
+- This is consistent with X3DOM too: https://github.com/x3dom/x3dom/blob/810d5cd36f766bd9161f79881cab24dc6771aba5/src/shader/ShaderDynamic.js#L1178 .
+
+However, doubts occurred because:
+
+- glTF sample implementation multiplies them all, https://github.com/KhronosGroup/glTF-Sample-Viewer/blob/master/src/shaders/pbr.frag#L650 . Is it just a bug there?
+
+- There is a number of comments about it on glTF issues, but I could not find a clear and precise text _what should a valid glTF implementation do_?
+
+    See 
+    * https://github.com/KhronosGroup/glTF/pull/1826
+    * https://github.com/KhronosGroup/glTF/issues/915
+    * https://github.com/KhronosGroup/glTF-Sample-Viewer/issues/138
+    
+    See https://user-images.githubusercontent.com/1848368/48957664-d95afe80-ef0e-11e8-9441-d8c7f19bba79.jpg
+
+    See Blender exporter notes
+    * https://github.com/KhronosGroup/glTF-Blender-IO/issues/955
+    * https://docs.blender.org/manual/en/2.80/addons/io_scene_gltf2.html#baked-ambient-occlusion
+
+TODO: Just ask gltf-Sample-Viewer authors whether this is a bug or not.
