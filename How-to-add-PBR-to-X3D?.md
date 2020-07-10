@@ -19,6 +19,7 @@ Table of Contents:
 * [Can we relax the constraint of "same texture nodes in backMaterial"?](#can-we-relax-the-constraint-of-same-texture-nodes-in-backmaterial)
 * [Does it make sense that UnlitMaterial also has normalTexture?](#does-it-make-sense-that-unlitmaterial-also-has-normaltexture)
 * [Why is ambientParameter multiplied by diffuseColor, not diffuseParameter?](#why-is-ambientparameter-multiplied-by-diffusecolor-not-diffuseparameter)
+* [Is the equation to apply occlusion correct?](#is-the-equation-to-apply-occlusion-correct)
 
 # Introduction
 
