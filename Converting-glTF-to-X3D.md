@@ -2,6 +2,7 @@ Table of Contents:
 
 * [What is this?](#what-is-this)
 * [Who is this document for?](#who-is-this-document-for)
+* [Sample glTF files](#sample-gltf-files)
 * [Meshes](#meshes)
 * [Transformations and their animations](#transformations-and-their-animations)
 * [Cameras](#cameras)
@@ -36,6 +37,13 @@ Two most important accompanying documents for this:
     E.g. it is useful to know that each glTF animation is a `TimeSensor` in X3D, and you can control it from X3D. We demonstrate this case in [skinned_anim_run_animations_from_x3d.x3dv](https://github.com/castle-engine/demo-models/blob/master/blender/skinned_animation/skinned_anim_run_animations_from_x3d.x3dv) (to test it, download [demo models](https://github.com/castle-engine/demo-models/) and open  `blender/skinned_animation/skinned_anim_run_animations_from_x3d.x3dv` with [view3dscene](https://castle-engine.io/view3dscene.php).
 
 2. For browser implementors that already support X3D, and want to add glTF. This means you probably want to implement something similar to what I'm doing.
+
+# Sample glTF files
+
+* Khronos: https://github.com/KhronosGroup/glTF-Sample-Models (free, good coverage of glTF features, some impressive some just a boring feature test)
+* Sketchfab: https://sketchfab.com/features/gltf (a lot of really impressive graphically models)
+* Google Poly: https://poly.google.com/search/gltf (not much worth, many duplicates, many copies from Khronos)
+* Castle Game Engine tests: https://github.com/castle-engine/demo-models/tree/master/blender , https://github.com/castle-engine/demo-models/tree/master/gltf .
 
 <!-- # Sample input (glTF) and output (X3D)
 TODO
