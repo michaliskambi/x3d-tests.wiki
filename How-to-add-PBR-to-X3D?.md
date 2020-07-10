@@ -603,4 +603,10 @@ However, doubts occurred because:
     * https://github.com/KhronosGroup/glTF-Blender-IO/issues/955
     * https://docs.blender.org/manual/en/2.80/addons/io_scene_gltf2.html#baked-ambient-occlusion
 
+I made a demo to test it, in https://github.com/castle-engine/demo-models/tree/master/gltf/occlusion_texture . However results are inconclusive:
+
+* http://github.khronos.org/glTF-Sample-Viewer/ scales also emission (OK, this the sample viewer code linked above -- which I suspect is just a bug)
+* https://gltf-viewer.donmccurdy.com/ doesn't support occlusion texture (displays only normal lighting + emissive)
+* https://3d-global.ux3d.io/ doesn't support emissive (displays only normal lighting * occlusion)
+
 TODO: Just ask gltf-Sample-Viewer authors whether this is a bug or not.
