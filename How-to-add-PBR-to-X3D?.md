@@ -10,9 +10,9 @@ Table of Contents:
 * [Where to specify normalmaps?](#where-to-specify-normalmaps)
 * [How does this relate to the existing X3D multi-texturing nodes?](#how-does-this-relate-to-the-existing-x3d-multi-texturing-nodes)
 * [Not all geometry nodes have a texCoord field, is this a problem?](#not-all-geometry-nodes-have-a-texcoord-field-is-this-a-problem)
-* [Textures in materials require access to (possibly) multiple texture coordinates on a mesh. Do we use MultiTextureCoordinate for it, or something else?](#textures-in-materials-require-access-to-possibly-multiple-texture-coordinates-on-a-mesh-do-we-use-multitexturecoordinate-for-it-or-something-else)
-* [Additional clarifications what happens when there are too few entries for MultiTextureCoordinate/Transform](#additional-clarifications-what-happens-when-there-are-too-few-entries-for-multitexturecoordinatetransform)
-* [Why not force the xxxTextureChannel to be &gt;= 0?](#why-not-force-the-xxxtexturechannel-to-be--0)
+* [Obsolete: Textures in materials require access to (possibly) multiple texture coordinates on a mesh. Do we use MultiTextureCoordinate for it, or something else?](#obsolete-textures-in-materials-require-access-to-possibly-multiple-texture-coordinates-on-a-mesh-do-we-use-multitexturecoordinate-for-it-or-something-else)
+* [Obsolete: Additional clarifications what happens when there are too few entries for MultiTextureCoordinate/Transform](#additional-clarifications-what-happens-when-there-are-too-few-entries-for-multitexturecoordinatetransform)
+* [Obsolete: Why not force the xxxTextureChannel to be &gt;= 0?](#obsolete-why-not-force-the-xxxtexturechannel-to-be--0)
 * [The new "mapping" field - a summary](#the-new-mapping-field---a-summary)
 * [Why do we need new X3DOneSidedMaterialNode, cannot we add fields like emissiveXxx to X3DMaterialNode?](#why-do-we-need-new-x3donesidedmaterialnode-cannot-we-add-fields-like-emissivexxx-to-x3dmaterialnode)
 * [Should "transparency" field be present in the abstract material X3DOneSidedMaterialNode? Right now it is repeated in Material, PhysicalMaterial, UnlitMaterial. Why? E.g. emissiveColor is just present in X3DOneSidedMaterialNode?](#should-transparency-field-be-present-in-the-abstract-material-x3donesidedmaterialnode-right-now-it-is-repeated-in-material-physicalmaterial-unlitmaterial-why-eg-emissivecolor-is-just-present-in-x3donesidedmaterialnode)
@@ -181,7 +181,7 @@ Some geometry nodes do not have `texCoord` field. Primitives (`Box`, `Sphere`) d
 
 CGE has an extension that bridges this gap: https://castle-engine.io/x3d_implementation_texturing_extensions.php#section_ext_tex_coord . In the future, we may think to just define `texCoord` on all geometry nodes, and merely specify a limitation that *some nodes only accept implicit texture coordinates*.
 
-# Textures in materials require access to (possibly) multiple texture coordinates on a mesh. Do we use MultiTextureCoordinate for it, or something else?
+# Obsolete: Textures in materials require access to (possibly) multiple texture coordinates on a mesh. Do we use MultiTextureCoordinate for it, or something else?
 
 Idea A is to use the same approach as `CommonSurfaceShader` in InstantReality and CGE: define additional fields `SFInt32 xxxTextureCoordinateId` near each `SFNode xxxTexture` field. These fields would refer to an index of the texture coordinate within the `MultiTextureCoordinate` children.
 
@@ -354,7 +354,7 @@ Reasoning and arguments after each idea (A vs B):
     } 
     ```
 
-# Additional clarifications what happens when there are too few entries for MultiTextureCoordinate/Transform
+# Obsolete: Additional clarifications what happens when there are too few entries for MultiTextureCoordinate/Transform
 
 To make it clear:
 
@@ -368,7 +368,7 @@ To make it clear:
 
 * If `xxxTextureChannel` is >= than the count of nodes inside `MultiTextureTransform.textureTransform`, then the effect is exactly the same as if `MultiTextureTransform.textureTransform` list contained "identity transformations" at the end, as many times as necessary.
 
-# Why not force the xxxTextureChannel to be >= 0?
+# Obsolete: Why not force the xxxTextureChannel to be >= 0?
 
 **This is an old diiscussion. My current conclusion is: yes, force the xxxTextureChannel to be >= 0! The reason is at the end.**
 
@@ -454,7 +454,7 @@ This section documents reason behind some decisions around it.
 
 Note that corresponding `xxxTexture` is always a single texture (i.e. any texture but not `MultiTexture`). This allows to simplify both spec and implementations. The only way to use `MultiTexture` is to place it within `Appearance.texture`, which works as before, and the resulting milti-texture calculation is used in place of diffuse/base/emission (for various material nodes, respectively Material/PhysicalMaterial/UnlitMaterial). Note that such `MultiTexture` will also access information from geometry `texCoord` and `Appearance.texture` values, albeit in a different way. It will ignore excess coordinates/transformation, so it's possible both to share, or to avoid sharing (as necessary) the `xxxTextureMapping` coordinates/transformations with `MultiTexture` information.
 
-Name: We chose `xxxTextureMapping`, because:
+Name: We chose the name `xxxTextureMapping`, because:
 - `xxxTextureChannel` was misleading: "channel" in graphics often refers to red / green / blue / alpha channel, which is completely not related to the purpose of this field.
 - `xxxTextureIndex` suggests consecutive integer indexes. Instead, we decided on unique string ids.
 - `xxxTextureId` isn't clear enough. It's not the identifier of the texture, it's the identifier of texture coordinates/transform.
@@ -464,13 +464,18 @@ We considered various ways to specify this mapping:
 
 - A. (Michalis initial proposal) Use an index to MultiTextureCoordinate / MultiTextureTransform.
 
-    Advantage: least intrusive change in the spec.
+    Advantages: 
+    - least intrusive change in the spec.
+    - You can still use DEF / USE to reuse entire `MultiTextureCoordinate` / `MultiTextureTransform` instances.
 
     Disadvantage: It's easy to mix things up, by adding/removing coordinates/transformations to/from `MultiTextureCoordinate` / `MultiTextureTransform`. All the indexes then change.
 
 - B. (Andreas + Michalis idea at one point) Use a unique identifier for the coordinate / transformation, that must match between `xxxTextureMapping` and `mapping` is coordinate/transform node.
 
-    Advantage: full flexibility, and improves A: adding/removing coordinates/transformations no longer breaks all the indexes.
+    Advantages: 
+    - Full flexibility, 
+    - Improves A: adding/removing coordinates/transformations no longer breaks all the indexes.
+    - You can still use DEF / USE to reuse entire `MultiTextureCoordinate` / `MultiTextureTransform` instances.
 
 - C. (Andreas + Michalis idea after B) Like B, but also make geometry.texCoord and Appearane.textureTransform MFNode.
 
@@ -487,6 +492,8 @@ What does glTF do?
 - And only 0, 1 allowed. 
 - See their texCoord field, that refers to attributes TEXCOORD_0, TEXCOORD_1 etc.
 - Their texture transformations are attached to the texture slot, so any propossal X3D approach would be OK (see [KHR_texture_transform](https://github.com/KhronosGroup/glTF/pull/1015/files)).
+
+Our current solution is B. New string field `mapping` in texture coord/transformations. Fields `xxxTextureMapping` at each `xxxTexture`.
 
 # Why do we need new X3DOneSidedMaterialNode, cannot we add fields like emissiveXxx to X3DMaterialNode?
 
