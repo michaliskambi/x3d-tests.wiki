@@ -49,3 +49,5 @@ _"Lighting model"_ is an independent decision from shading. It determines what y
     In the context of X3Dv4, the term "PBR" practically refers to a concrete equations (which we are going to put in X3Dv4 spec; for now just follow glTF spec recommendation and sample implementation, for "metallic-roughness" model). This is 100% compatible with standard glTF "metallic-roughness" model, present in glTF spec.
 
     In the context of glTF, the term PBR refers to either standard glTF "metallic-roughness", or extension glTF "specular-glossiness" model.
+
+Note that no one (that I know about) implements PBR together with Gouraud shading. In general, if you want maximum speed (and not maximum realism), you can just use _Gouraud shading + Phong lighting model_. But the combination _PBR + Gouraud shading_ is theoretically possible, after all you can just call the PBR equation per-vertex (and assume and textures are null) and interpolate resulting color.
