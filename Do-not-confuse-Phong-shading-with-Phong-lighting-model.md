@@ -26,26 +26,26 @@ _"Lighting model"_ is an independent decision from shading. It determines what y
 
 1. Unlit:
 
-    ```
-    Lighting(point) = constant color.
-    ```
+    `Lighting(point) = constant color`
 
-    (This happens when you use [UnlitMaterial](https://www.web3d.org/specifications/X3Dv4Draft/ISO-IEC19775-1v4-WD2/Part01/components/shape.html#UnlitMaterial) node in X3Dv4.)
+    (This happens when you use [UnlitMaterial](https://www.web3d.org/specifications/X3Dv4Draft/ISO-IEC19775-1v4-WD2/Part01/components/shape.html#UnlitMaterial) node in X3Dv4.)
 
-1. Phong lighting model:
+2. Phong lighting model
 
-    ```
-    Lighting(point) = emissive + sum_for_all_lights(ambientParameter + diffuseParameter * dot(normal, lightdir) + specularParameter * ....)
-    ```
+    `Lighting(point) = emissive + sum_for_all_lights(ambientParameter + diffuseParameter * dot(normal, lightdir) + specularParameter * ....)`
 
 3. Blinn-Phong lighting model, which is like Phong lighting model but with small optimization, see https://en.wikipedia.org/wiki/Blinn%E2%80%93Phong_reflection_model . Equation is very similar, just the multiplier for specularParameter is a bit different.
 
-    (This happens when you use [Material](https://www.web3d.org/specifications/X3Dv4Draft/ISO-IEC19775-1v4-WD2/Part01/components/shape.html#Material) node in X3D, version 3 or 4.)
+    (This happens when you use [Material](https://www.web3d.org/specifications/X3Dv4Draft/ISO-IEC19775-1v4-WD2/Part01/components/shape.html#Material) node in X3D, version 3 or 4.)
 
-3. Physical lighting model, PBR: 
+4. Physical lighting model, PBR:
 
-    ```
-    Lighting(point) = emissive + sum_for_all_lights(use baseParameter, metallic, roughness etc. following glTF recommended model, which can be approximated in various ways, and we are going to specify this in X3Dv4)
-    ```
+    `Lighting(point) = emissive + sum_for_all_lights(use baseParameter, metallic, roughness etc. following glTF recommended model, which can be approximated in various ways, and we are going to specify this in X3Dv4)`
 
-    (This happens when you use [PhysicalMaterial](https://www.web3d.org/specifications/X3Dv4Draft/ISO-IEC19775-1v4-WD2/Part01/components/shape.html#PhysicalMaterial) node in X3Dv4.)
+    (This happens when you use [PhysicalMaterial](https://www.web3d.org/specifications/X3Dv4Draft/ISO-IEC19775-1v4-WD2/Part01/components/shape.html#PhysicalMaterial) node in X3Dv4.)
+
+    Actually there are a number of equations that are called _Physically-Based Rendering_. See https://github.com/michaliskambi/x3d-tests/wiki/What-is-PBR-and-why-do-we-want-it-in-X3D%3F . See also wikipedia: https://en.wikipedia.org/wiki/Physically_based_rendering . The term "PBR" doesn't yet indicate a specific equation, when talking about the general usage in computer graphics.
+
+    In the context of X3Dv4, the term "PBR" practically refers to a concrete equations (which we are going to put in X3Dv4 spec; for now just follow glTF spec recommendation and sample implementation, for "metallic-roughness" model). This is 100% compatible with standard glTF "metallic-roughness" model, present in glTF spec.
+
+    In the context of glTF, the term PBR refers to either standard glTF "metallic-roughness", or extension glTF "specular-glossiness" model.
