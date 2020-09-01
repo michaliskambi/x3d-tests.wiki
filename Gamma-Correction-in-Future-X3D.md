@@ -1,0 +1,57 @@
+This is an attempt at explaining the "gamma correction" issue better. See also my previous page about this: [[Gamma correction in X3D and glTF]]. 
+
+1. "Gamma correction" in the context of 3D rendering is important to make lighting calculations correct.
+
+2. Your monitor typically "distorts" the colors.
+
+     2.1. When you take a photo with a camera, or when you prepare an image in GIMP/Photoshop/Paint etc., you counteract this distortion, by making the RBG values "inversely distorted". So the RGB values in images like PNG/JPG *do not* correspond to physical values. They don't even "map linearly" to physical values, because the "distortion" is non-linear.
+
+    2.2. To use the image as a texture (that multiplies e.g. the "diffuse" light factor), you need to get back physical value from images. Only then you can sum and multiply these values in a way that is physically correct.
+
+    2.3. And at the end, once lighting calculations are done, you should again "inversely distort" the final color, because it has to be displayed on a computer screen.
+
+   The points 2.2. and 2.3. are something that has to be implemented in a renderer in order to claim it "supports gamma correction". It's actually fairly easy, again I refer you to https://github.com/michaliskambi/x3d-tests/wiki/Gamma-correction-in-X3D-and-glTF .
+
+3. The "distortion" I talk about above is actually just component-wise power operation with a constant exponent. That is, "output = pow(input, CONSTANT)" or (inverse) "output = pow(input, 1 / CONSTANT)".
+
+4. In a perfect world, the point 2.2. above is implemented knowing the exact CONSTANT of the monitor where the image was prepared (authored) or the camera used to capture a photo. In practice, using the "CONSTANT = 2.2" is good enough, as it is so common.
+
+    Similarly, in a perfect world, the point 2.3. above is implemented knowing the exact CONSTANT of the monitor where you render. In practice, using the "CONSTANT = 2.2" is good enough, as it is so common.
+
+    So, "perfect gamma correction" implementation, in theory requires knowing your monitor specifics. But in practice, and in many actual implementations, just assuming "CONSTANT = 2.2" is good enough (and more visually correct than not doing any gamma correction).
+
+5. Historically many rendering engines didn't care about this. Because it was easier to ignore this issue (easier to implement, and faster to perform by GPUs, as you just avoid doing something). I suspect (proof welcome) that most X3D renderers except X3DOM and CGE do not apply gamma correction.
+
+    Most new rendering systems support gamma correction, as an option.
+
+    What should be the default? No gamma correction, or gamma correction sometimes, or gamma correction always?
+
+6. Using gamma correction with assets that have been prepared assuming "no gamma correction" means that colors are bad. Likewise, not using gamma correction with assets that have been prepared assuming "there is gamma correction" is bad.
+
+7. X3DOM applies gamma correction by default, always. https://doc.x3dom.org/tutorials/lighting/gamma/ says gammaCorrectionDefault=linear by default.
+
+8. Castle Game Engine (CGE) by default applies gamma correction on PhysicalMaterial, and *does not* apply gamma correction on Material or UnlitMaterial.
+
+9. What is better, X3DOM or CGE behavior or maybe something else? I have no idea:)
+
+    9.1. The bad consequence of X3DOM approach is that it changes how X3D models look like (compared to other browsers that don't do gamma correction). Of course it can be adjusted (using the Environment X3D node). 
+
+    The advantage of X3DOM approach is consistency and correctness (with respect to how you should calculate lighting) -- you just do it always.
+
+    9.2. The bad consequence of CGE approach is inconsistency. I apply gamma in case of some material nodes, I don't apply gamma in case of others. See https://castle-engine.io/manual_gamma_correction.php . Of course it can be adjusted (using the view3dscene menu item, or Pascal variable GammaCorrection = gcNever | gcPhysicalMaterial | gcAlways).
+
+    The advantage of CGE approach is backward compatibility: by default, models with Phong Material render without gamma, which matches (I think) most other X3D browsers (except X3DOM), and it matches CGE behaviour before gamma correction was implemented.
+
+10. glTF says to apply gamma correction always. Thus, for perfect glTF compatibility, a renderer should apply gamma at least to PhysicalMaterial and UnlitMaterial. (For glTF compatibility, it doesn't matter what you do on Phong Material.)
+
+11. What to say in X3D spec? In my opinion, nothing, in X3D 4.0. We need to talk and figure out what is best. Opinion from other browser implementors is necessary to make a proper decision here, IMHO. I'm leaning toward (in X3D 4.1) this:
+ 
+    ```
+    Environment {
+      SFString gammaCorrectionDefault "DEFAULT" # ["DEFAULT", "NONE", "LINEAR"]
+    }
+    ```
+
+    Where "DEFAULT" == browser-specific behaviour.
+
+    So it is not a perfect solution (because we avoid specifying the default), but it allows authors to force/disable gamma correction if desired.
