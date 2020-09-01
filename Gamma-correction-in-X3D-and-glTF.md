@@ -79,7 +79,7 @@ main()
 
 # X3D
 
-X3D spec doesn't say anything about whether you should do gamma-correction (TODO grep for sRGB, gamma, linear), as far as I know.
+X3D spec doesn't say anything about whether you should do gamma-correction (TODO grep for sRGB, gamma, linear).
 
 # X3DOM
 
