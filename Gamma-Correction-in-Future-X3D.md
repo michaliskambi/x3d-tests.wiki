@@ -52,6 +52,38 @@ This is an attempt at explaining the "gamma correction" issue better. See also m
     }
     ```
 
-    Where "DEFAULT" == browser-specific behaviour.
+    Where "DEFAULT" == browser-specific behavior.
 
     So it is not a perfect solution (because we avoid specifying the default), but it allows authors to force/disable gamma correction if desired.
+
+----
+
+Discussion summary:
+
+- Both John and Don make a simple wish: we should have a consistent rendering across all browsers, without the need for `Environment` node being used. So, this goes contrary to my idea _"DEFAULT" == browser-specific behavior_.
+
+- Patrick made a good case to show that having "selective" gamma makes it hard to use GL_SRGB(A) formats, https://www.khronos.org/opengl/wiki/Image_Format#sRGB_colorspace . This case would require 2 different texture datas then:
+
+```
+Shape {
+  appearance Appearance {
+    material Material {
+      texture DEF tex ImageTexture {
+        url "foo.png"
+      }
+    }
+  }
+  geometry Box {}
+}
+
+Shape {
+  appearance Appearance {
+    material PhysicalMaterial {
+      baseTexture USE tex
+    }
+  }
+  geometry Box {}
+}
+```
+
+- I make an argument that if we just say in the spec _"""X3D browsers should just apply gamma correction, always, unconditionally"""_ then we have lots of benefits (simplicity, consistency with glTF) but one big drawback -- we break compatibility in case of browsers that didn't implement gamma correction before. All the X3D models, tested on X3D browsers without gamma, will suddenly look different, as we would change how "Material" effectively looks (how it is mixed with a diffuse texture).
