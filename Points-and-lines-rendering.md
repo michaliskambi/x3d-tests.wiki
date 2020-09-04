@@ -10,4 +10,6 @@ Rendering points and lines in X3D 4 spec draft is extremely simple now:
 
 5. Points/lines (with or without normals) interact with textures, per-vertex colors (`Color`, `ColorRGBA` nodes) and generally everything... just like any other geometry.
 
-6. The `PointProperties.colorMode` field is removed. In light of the above decision, it is not needed. The interaction of points/lines with textures/colors is the same as any other geometry.
+6. Full textures are applied to each point so they cover completely a square region around each point. The size of the region may vary depending on PointProperties.
+
+7. The `PointProperties.colorMode` field is removed. In light of the above decision, it is not needed. The interaction of points/lines with textures/colors is the same as any other geometry.
