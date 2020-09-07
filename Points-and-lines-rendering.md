@@ -12,4 +12,7 @@ Rendering points and lines in X3D 4 spec draft is extremely simple now:
 
 6. Full textures are applied to each point so they cover completely a square region around each point. The size of the region may vary depending on PointProperties.
 
+    Note that points/lines (`PointSet`, `LineSet`, `IndexedLineSet`) do not have a `texCoord` field, and so you cannot use nodes like `TextureCoordinate` or `TextureCoordinateGenerator` with them. This may change in future X3D versions (glTF allows texture coordinates on points/lines, just as on other geometry nodes).
+
+
 7. The `PointProperties.colorMode` field is removed. In light of the above decision, it is not needed. The interaction of points/lines with textures/colors is the same as any other geometry.
