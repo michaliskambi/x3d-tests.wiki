@@ -37,11 +37,21 @@ I actually managed to tackle these things :) My prose to address this is now [pa
     - [Gamma Correction in Castle Game Engine](https://castle-engine.io/manual_gamma_correction.php), 
     - [Gamma Correction in X3DOM](https://doc.x3dom.org/tutorials/lighting/gamma/)
 
+* Improve the way we can submit specification changes: [[Allow to propose the specification improvements publicly, using something like GitHub pull requests]]
+
 **Lower priority:**
+
+* [[Clarify "Projective texturing" component]] (that's actually high priority, it has to happen before X3D 4 release, but it's not on Michalis' head to do this :), I will only watch to make sure it is done)
+
+- [[Deprecate some unused and badly specified MultiTexturing specification pieces]]. See also [Multi-texturing problems (description, along with test cases and screenshots)](https://castle-engine.io/x3d_multi_texturing.php)
 
 - [[Shadows]]
 
 - [[KTX]]
+
+* [[Clarify the usage of quotes and backslashes for MFString and SFString in XML encoding]]
+
+* [[Incompatibility in how relative URLs are resolved, when used together with EXTERNPROTO]]
 
 The "lower priority" doesn't necessarily mean that something is not important (e.g. shadows are _very important_ for a modern game engine). But not everything urgently needs to be in X3D specification. E.g. _Castle Game Engine_ has our own extensions to define shadows, and that's somewhat OK. Sure, it would be better to have cross-browser way to "talk" about shadows in X3D, but lack of it is not a _big_ problem in practice.
 
@@ -53,21 +63,9 @@ The "lower priority" doesn't necessarily mean that something is not important (e
 
 * [[Include CommonSurfaceShader in the official X3D specification]]. This was my proposal when I was not thinking about PBR yet, and I only wanted to upgrade the existing Phong lighting model. Consider this proposal as obsolte. Better focus on what I described in [[How to add PBR to X3D?]].
 
-# Other X3D specification problems
-
-* [[Clarify the usage of quotes and backslashes for MFString and SFString in XML encoding]]
-
-* [[Incompatibility in how relative URLs are resolved, when used together with EXTERNPROTO]]
-
-* [Multi-texturing problems (description, along with test cases and screenshots)](https://castle-engine.io/x3d_multi_texturing.php)
-
 # Other
 
-* Improve the way we can submit specification changes: [[Allow to propose the specification improvements publicly, using something like GitHub pull requests]]
-
-* [[Do not deprecate "Programmable Shaders" component]]
-
-* [[Clarify "Projective texturing" component]]
+* [[Do not deprecate "Programmable Shaders" component]] (Well that's done. We will not deprecate them :), after recommendation from me and others.)
 
 # License
 
