@@ -13,6 +13,8 @@ Table of Contents:
 
 # Summary
 
+**This issue described on this page is DONE. I have made the necessary prose and equations fixes in [X3D 4.0 (2nd working draft)](https://www.web3d.org/specifications/X3Dv4Draft/ISO-IEC19775-1v4-WD2/). It is summarized in [[X3D version 4: New features of materials, lights and textures]].**
+
 The goal is to change the specification such that _"grayscale texture"_ is always treated the same as the _"RGB texture with the red, green and blue components equal, on all pixels"_.
 
 Current X3D specification rule is more complicated, saying to use "modulate mode" (multiply with material) for grayscale textures, but "replace mode" (override material) for RGB textures. See https://castle-engine.io/x3d_multi_texturing.php#section_default_texture_mode . This rule is:
