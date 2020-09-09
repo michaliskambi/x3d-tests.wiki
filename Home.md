@@ -5,17 +5,17 @@ This wiki collects some Michalis Kamburelis thoughts about the [X3D standard for
 This is a wish-list of larger things that I would like to see in the X3D standard. Some of these
 wishes have a solution in existing extensions (not just from Castle Game Engine). I emphasize that this is from the point of view of a game engine, biased by my own views.
 
-## (DONE!) High priority
+## High priority
 
-I actually managed to tackle these things :) My prose to address this is now [part of X3D 4.0 (2nd working draft)](https://www.web3d.org/specifications/X3Dv4Draft/ISO-IEC19775-1v4-WD2/). It is summarized in [[X3D version 4: New features of materials, lights and textures]].
+I actually managed to tackle most of these things :) My prose to address this is now [part of X3D 4.0 (2nd working draft)](https://www.web3d.org/specifications/X3Dv4Draft/ISO-IEC19775-1v4-WD2/). It is summarized in [[X3D version 4: New features of materials, lights and textures]].
 
-* [[Include PBR (PhysicalMaterial and related concepts) in the official X3D specification]]
+* (DONE!) [[Include PBR (PhysicalMaterial and related concepts) in the official X3D specification]]
     * [[What is PBR and why do we want it in X3D?]]
     * [[How to add PBR to X3D?]]
     * Note that the ideas described on [[How to add PBR to X3D?]] deal also with the question "how to add `CommonSurfaceShader` features to the X3D specification". In a perfect world, we do not add the `CommonSurfaceShader` node itself, but we make it's features available through other fields (extending `Material` and `Appearance` with new fields).
     * [[Specification changes, to include PBR and related features]]
 
-* [[Make RGB and grayscale textures treatment consistent]]
+* (DONE!) [[Make RGB and grayscale textures treatment consistent]]
 
 ## (WORKING ON IT) Next priority
 
