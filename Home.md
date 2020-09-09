@@ -5,7 +5,7 @@ This wiki collects some Michalis Kamburelis thoughts about the [X3D standard for
 This is a wish-list of larger things that I would like to see in the X3D standard. Some of these
 wishes have a solution in existing extensions (not just from Castle Game Engine). I emphasize that this is from the point of view of a game engine, biased by my own views.
 
-**(DONE!) High priority:**
+## (DONE!) High priority
 
 I actually managed to tackle these things :) My prose to address this is now [part of X3D 4.0 (2nd working draft)](https://www.web3d.org/specifications/X3Dv4Draft/ISO-IEC19775-1v4-WD2/). It is summarized in [[X3D version 4: New features of materials, lights and textures]].
 
@@ -17,7 +17,7 @@ I actually managed to tackle these things :) My prose to address this is now [pa
 
 * [[Make RGB and grayscale textures treatment consistent]]
 
-**(WORKING ON IT) Next priority:**
+## (WORKING ON IT) Next priority
 
 * `EnvironmentLight` (image-based lighting). I initially planned to do it along with PBR for X3D 4.0, but just didn't have time. See notes on [[X3D version 4: New features of materials, lights and textures]].
 
@@ -39,7 +39,7 @@ I actually managed to tackle these things :) My prose to address this is now [pa
 
 * Improve the way we can submit specification changes: [[Allow to propose the specification improvements publicly, using something like GitHub pull requests]]
 
-**Lower priority:**
+## Lower priority
 
 * [[Clarify "Projective texturing" component]] (that's actually high priority, it has to happen before X3D 4 release, but it's not on Michalis' head to do this :), I will only watch to make sure it is done)
 
@@ -55,17 +55,15 @@ I actually managed to tackle these things :) My prose to address this is now [pa
 
 The "lower priority" doesn't necessarily mean that something is not important (e.g. shadows are _very important_ for a modern game engine). But not everything urgently needs to be in X3D specification. E.g. _Castle Game Engine_ has our own extensions to define shadows, and that's somewhat OK. Sure, it would be better to have cross-browser way to "talk" about shadows in X3D, but lack of it is not a _big_ problem in practice.
 
-**Lowest priority:**
+## Lowest priority
 
 * Consider also other [extensions from Castle Game Engine that could be generally useful in the X3D standard](http://web3d.org/pipermail/x3d-public_web3d.org/2017-April/006345.html).
 
-**No longer relevant:**
+## No longer relevant
 
-* [[Include CommonSurfaceShader in the official X3D specification]]. This was my proposal when I was not thinking about PBR yet, and I only wanted to upgrade the existing Phong lighting model. Consider this proposal as obsolte. Better focus on what I described in [[How to add PBR to X3D?]].
+* (SUPERSEDED BY PBR CHANGES) [[Include CommonSurfaceShader in the official X3D specification]]. This was my proposal when I was not thinking about PBR yet, and I only wanted to upgrade the existing Phong lighting model. Consider this proposal as obsolte. Better focus on what I described in [[How to add PBR to X3D?]].
 
-# Other
-
-* [[Do not deprecate "Programmable Shaders" component]] (Well that's done. We will not deprecate them :), after recommendation from me and others.)
+* (DONE) [[Do not deprecate "Programmable Shaders" component]]. This is DONE, i.e. we will *not* deprecate this component, thanks to a voice from me and others.
 
 # License
 
