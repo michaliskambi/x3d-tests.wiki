@@ -5,9 +5,9 @@ This wiki collects some Michalis Kamburelis thoughts about the [X3D standard for
 This is a wish-list of larger things that I would like to see in the X3D standard. Some of these
 wishes have a solution in existing extensions (not just from Castle Game Engine). I emphasize that this is from the point of view of a game engine, biased by my own views.
 
-**High priority:**
+**(DONE!) High priority:**
 
-I actually managed to tackle these things :) The _pull request_ to X3D spec that addresses this is in-progress, summarized in [[X3D version 4: New features of materials, lights and textures]].
+I actually managed to tackle these things :) My prose to address this is now [part of X3D 4.0 (2nd working draft)](https://www.web3d.org/specifications/X3Dv4Draft/ISO-IEC19775-1v4-WD2/). It is summarized in [[X3D version 4: New features of materials, lights and textures]].
 
 * [[Include PBR (PhysicalMaterial and related concepts) in the official X3D specification]]
     * [[What is PBR and why do we want it in X3D?]]
@@ -17,19 +17,33 @@ I actually managed to tackle these things :) The _pull request_ to X3D spec that
 
 * [[Make RGB and grayscale textures treatment consistent]]
 
-**Lower priority:**
+**(WORKING ON IT) Next priority:**
 
-* I want to be able to express *everything* that can be expressed in glTF 2.0 using X3D nodes. glTF is quite great, it was designed by Khronos -- people who know what features a modern 3D format should have. It also already has much better Blender exporter (that supports animations) than X3D. I strongly believe it should be possible in the future to convert glTF -> X3D node graph without losing any information. This requires adding PBR materials (see above) to X3D, and binary meshes to X3D.
+* `EnvironmentLight` (image-based lighting). I initially planned to do it along with PBR for X3D 4.0, but just didn't have time. See notes on [[X3D version 4: New features of materials, lights and textures]].
 
-    See [[glTF Inline in X3D]]
+* Express everything from glTF nicely as X3D nodes. 
 
-- [[Shadows]]
+    I want to be able to express *everything* that can be expressed in glTF 2.0 using X3D nodes. glTF is quite great, it was designed by Khronos -- people who know what features a modern 3D format should have. Blender->glTF exporter is already much better (supports PBR, animations, metadata...) than Blender->X3D exporter. I strongly believe it should be possible in the future to convert glTF -> X3D node graph without losing any information. 
+
+    I document current knowledge about [[Converting glTF to X3D]] on this wiki. It contains various bits (some smaller some larger) that I want to handle, to "align" X3D with glTF.
+
+    See [[glTF Inline in X3D]].
 
 - [[Binary meshes]]
 
+- What to say about gamma in X3D spec? See: 
+    - [[Gamma correction in X3D and glTF]],
+    - [[Gamma Correction in Future X3D]], 
+    - [Gamma Correction in Castle Game Engine](https://castle-engine.io/manual_gamma_correction.php), 
+    - [Gamma Correction in X3DOM](https://doc.x3dom.org/tutorials/lighting/gamma/)
+
+**Lower priority:**
+
+- [[Shadows]]
+
 - [[KTX]]
 
-The "lower priority" doesn't necessarily mean that something is not important (e.g. shadows and binary meshes are _very important_ for a modern game engine). But not everything urgently needs to be in X3D specification. E.g. _Castle Game Engine_ has our own extensions to define shadows, and that's somewhat OK. Sure, it would be better to have cross-browser way to "talk" about shadows in X3D, but lack of it is not a _big_ problem in practice.
+The "lower priority" doesn't necessarily mean that something is not important (e.g. shadows are _very important_ for a modern game engine). But not everything urgently needs to be in X3D specification. E.g. _Castle Game Engine_ has our own extensions to define shadows, and that's somewhat OK. Sure, it would be better to have cross-browser way to "talk" about shadows in X3D, but lack of it is not a _big_ problem in practice.
 
 **Lowest priority:**
 
