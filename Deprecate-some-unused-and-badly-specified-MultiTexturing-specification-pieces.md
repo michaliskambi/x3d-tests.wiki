@@ -1,3 +1,9 @@
+Table of Contents:
+
+* [What is going on with multi-texturing in X3D 4.0?](#what-is-going-on-with-multi-texturing-in-x3d-40)
+* [Future of MultiTexture in X3D (thoughts)](#future-of-multitexture-in-x3d-thoughts)
+* [Future of MultiTexture in X3D (actions)](#future-of-multitexture-in-x3d-actions)
+
 # What is going on with multi-texturing in X3D 4.0?
 
 *The X3D 4.0 remains backward-compatible with X3D 3 in all its MultiTexture handling.*
