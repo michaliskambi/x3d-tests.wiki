@@ -11,7 +11,7 @@ Table of Contents:
 * [How does this relate to the existing X3D multi-texturing nodes?](#how-does-this-relate-to-the-existing-x3d-multi-texturing-nodes)
 * [Not all geometry nodes have a texCoord field, is this a problem?](#not-all-geometry-nodes-have-a-texcoord-field-is-this-a-problem)
 * [Obsolete: Textures in materials require access to (possibly) multiple texture coordinates on a mesh. Do we use MultiTextureCoordinate for it, or something else?](#obsolete-textures-in-materials-require-access-to-possibly-multiple-texture-coordinates-on-a-mesh-do-we-use-multitexturecoordinate-for-it-or-something-else)
-* [Obsolete: Additional clarifications what happens when there are too few entries for MultiTextureCoordinate/Transform](#additional-clarifications-what-happens-when-there-are-too-few-entries-for-multitexturecoordinatetransform)
+* [Obsolete: Additional clarifications what happens when there are too few entries for MultiTextureCoordinate/Transform](#obsolete-additional-clarifications-what-happens-when-there-are-too-few-entries-for-multitexturecoordinatetransform)
 * [Obsolete: Why not force the xxxTextureChannel to be &gt;= 0?](#obsolete-why-not-force-the-xxxtexturechannel-to-be--0)
 * [The new "mapping" field - a summary](#the-new-mapping-field---a-summary)
 * [Why do we need new X3DOneSidedMaterialNode, cannot we add fields like emissiveXxx to X3DMaterialNode?](#why-do-we-need-new-x3donesidedmaterialnode-cannot-we-add-fields-like-emissivexxx-to-x3dmaterialnode)
@@ -20,6 +20,7 @@ Table of Contents:
 * [Does it make sense that UnlitMaterial also has normalTexture?](#does-it-make-sense-that-unlitmaterial-also-has-normaltexture)
 * [Why is ambientParameter multiplied by diffuseColor, not diffuseParameter?](#why-is-ambientparameter-multiplied-by-diffusecolor-not-diffuseparameter)
 * [Is the equation to apply occlusion correct?](#is-the-equation-to-apply-occlusion-correct)
+* [Can we make texture "mapping" using DEF / USE?](#can-we-make-texture-mapping-using-def--use)
 
 # Introduction
 
