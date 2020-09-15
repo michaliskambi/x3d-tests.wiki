@@ -619,7 +619,7 @@ I made a demo to test it, in https://github.com/castle-engine/demo-models/tree/m
 
 TODO: Just ask gltf-Sample-Viewer authors whether this is a bug or not.
 
-## Can we make texture "mapping" using DEF / USE?
+# Can we make texture "mapping" using DEF / USE?
 
 **The full version of the question goes like this:**
 
