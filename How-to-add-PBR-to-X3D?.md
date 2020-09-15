@@ -618,3 +618,338 @@ I made a demo to test it, in https://github.com/castle-engine/demo-models/tree/m
 * https://3d-global.ux3d.io/ doesn't support emissive (displays only normal lighting * occlusion)
 
 TODO: Just ask gltf-Sample-Viewer authors whether this is a bug or not.
+
+## Can we make texture "mapping" using DEF / USE?
+
+**The full version of the question goes like this:**
+
+The "mapping" field is a unique identifier (within a particular `Shape`). That is: `XxxMaterial.xxxTextureMappping` value (string) has to match some value of `TextureCoordinate.mapping` or `TextureTransform.mapping`. This mechanism is necessary because various textures (diffuse, specular, normal, etc.) may use *different* texture coordinates, or they may *share the same texture coordinates*. Both cases ("different tex coords" or "sharing the same tex coords") are actually possible and sensible in real-world applications, e.g. you can design such situations in Blender (and probably any other 3D authoring software). So the X3D design must account for both of them.
+
+This is a non-trivial example of using mapping (X3D classic encoding):
+
+```
+Shape {
+  appearance DEF MyAppearance Appearance {
+    material DEF MyMaterial Material {
+      diffuseTexture ImageTexture { url "diffuse.png" }
+      diffuseTextureMapping "diffuse-and-normal-mapping"
+      normalTexture ImageTexture { url "normal-map.png" }
+      normalTextureMapping "diffuse-and-normal-mapping"
+      specularTexture ImageTexture { url "specular.png" }
+      specularTextureMapping "specular-mapping"
+    }
+    textureTransform MultiTextureTransform {
+      textureTransform [
+        TextureTransform {
+          mapping "diffuse-and-normal-mapping"
+          translation 0.5 0.5
+        }
+        TextureTransform {
+          mapping "specular-mapping"
+          translation 0.1 0.1
+        }
+      ]
+    }
+  }
+  geometry DEF MyMesh IndexedFaceSet {
+    coordIndex [ 0 1 2 3 ]
+    coord Coordinate {
+      point [
+        0 0 0,
+        1 0 0,
+        1 1 0,
+        0 1 0,
+      ]
+    }
+    texCoord MultiTextureCoordinate {
+      texCoord [
+        TextureCoordinate {
+          mapping "diffuse-and-normal-mapping"
+          point [
+            0 0,
+            4 0,
+            4 4,
+            0 4,
+          ]
+        }
+        TextureCoordinate {
+          mapping "specular-mapping"
+          point [
+            0.1 0,
+            40 0,
+            4 40,
+            0 4,
+          ]
+        }
+      ]
+    }
+  }
+}
+```
+
+Note that the example above is deliberately kind of complicated :) In simple cases, when you have only one set of texture coordinates, there's no need to use "mapping" at all, it can stay at default (empty) value and it will *just work*. That is, when `TextureCoordinate.mapping` is empty, and all "xxxTextureMapping" stay empty.
+
+So I needed a bit complicated example to actually show the case when using "mapping" is really needed.
+
+So the question is "can we make texture mapping using DEF / USE"? Since the DEF / USE is an existing mechanism in X3D to provide a functionality of "unique identifiers for nodes".
+
+The answer:
+
+**Because that would make reusing (by DEF / USE) of material nodes (any XxxMaterial) or reusing (by DEF / USE) of Appearance or reusing (by DEF / USE) geometries impossible.**
+
+The primary point of using "mapping" is that you can later use the same material (some `XxxMaterial` node) or `Apperance` with different geometry nodes. That is, the following constructions are possible, thanks to the fact that "mapping" matches nodes but without DEF / USE mechanism:
+
+```
+# First, define one shape that defines also MyAppearance, see above.
+
+# Then define another shape using MyAppearance.
+Shape {
+  appearance USE MyAppearance
+  geometry IndexedFaceSet { # some different mesh
+    coordIndex [ 0 1 2 3 4 5 .... ]
+    coord Coordinate {
+      point [
+        ....
+      ]
+    }
+    texCoord MultiTextureCoordinate {
+      texCoord [
+        TextureCoordinate {
+          mapping "diffuse-and-normal-mapping"
+          point [
+            ...
+          ]
+        }
+        TextureCoordinate {
+          mapping "specular-mapping"
+          point [
+            ....
+          ]
+        }
+      ]
+    }
+  }
+}
+```
+
+Another possibility is to reuse Appearance:
+
+```
+# First, define one shape that defines also MyAppearance and MyMaterial, see above.
+
+# Then define another shape using MyMaterial.
+Shape {
+  appearance Appearance {
+    material USE MyMaterial
+    textureTransform MultiTextureTransform {
+      textureTransform [
+        TextureTransform {
+          mapping "diffuse-and-normal-mapping"
+          translation 0 0
+        }
+        TextureTransform {
+          mapping "specular-mapping"
+          scale 2 2
+        }
+      ]
+    }
+  }
+  geometry IndexedFaceSet { # some different mesh
+    coordIndex [ 0 1 2 3 4 5 .... ]
+    coord Coordinate {
+      point [
+        ....
+      ]
+    }
+    texCoord MultiTextureCoordinate {
+      texCoord [
+        TextureCoordinate {
+          mapping "diffuse-and-normal-mapping"
+          point [
+            ...
+          ]
+        }
+        TextureCoordinate {
+          mapping "specular-mapping"
+          point [
+            ....
+          ]
+        }
+      ]
+    }
+  }
+}
+```
+
+This kind of "reuse", when a single material and/or appearance are used multiple times, are an important real-life use-case. All 3D authoring software, like Blender or 3ds Max or Maya, or standards like glTF and Collada, allow to define a "library" of material/appearances and then use the same material/appearance for multiple geometry nodes. So it is important this reuse. Having "mapping" as SFString makes it possible, this way in each different `Shape`, the mapping is resolved to different texture coordinates/transformations.
+
+Looking more general, the `geometry` and `appearance` should be independent (one should not link to another by DEF / USE). Otherwise, it would not make sense to put them as siblings inside `Shape`, because if one of them can link to another, then effectively one of them determines another. Other formats (like glTF) and software (like Blender) also keep this separation: materials are one thing, vertex data is another thing, and they only "connect" by established attributes (per-vertex values) names. E.g. attribute "TEX_COORD00" or "TEX_COORD01" in glTF.
+
+This means that also reusing mesh, but with different appearance, works:
+
+```
+# First, define one shape that defines also MyMesh, see above.
+
+# Then define another shape using MyMesh,.
+Shape {
+  appearance Appearance {
+    material Material {
+      diffuseTexture ImageTexture { url "new-diffuse.png" }
+      diffuseTextureMapping "diffuse-and-normal-mapping"
+      normalTexture ImageTexture { url "new-normal-map.png" }
+      normalTextureMapping "diffuse-and-normal-mapping"
+      specularTexture ImageTexture { url "new-specular.png" }
+      specularTextureMapping "specular-mapping"
+    }
+  }
+  geometry USE MyMesh
+}
+```
+
+**As a counter-example (to see that it really doesn't work), let us TRY to make mapping using DEF / USE.**
+
+Attempt first, that fails:
+
+```
+Shape {
+  geometry IndexedFaceSet {
+    coordIndex [ ... ]
+    coord Coordinate {
+      point [ ... ]
+    }
+    texCoord MultiTextureCoordinate {
+      texCoord [
+        DEF Coord1 TextureCoordinate {
+          point [ ... ]
+        }
+        DEF Coord2 TextureCoordinate {
+          point [ ... ]
+        }
+      ]
+    }
+  }
+  appearance DEF MyAppearance Appearance {
+    material DEF MyMaterial Material {
+      diffuseTexture ImageTexture { url "diffuse.png" }
+      diffuseTextureMapping USE Coord1
+      normalTexture ImageTexture { url "normal-map.png" }
+      normalTextureMapping USE Coord1
+      specularTexture ImageTexture { url "specular.png" }
+      specularTextureMapping USE Coord2
+    }
+    # PROBLEM 1 (smaller): This does not work. We would need additional xxxTextureTransformMapping.
+    # textureTransform MultiTextureTransform {
+    #   textureTransform [
+    #     DEF TexTransform1 TextureTransform {
+    #       translation 0.5 0.5
+    #     }
+    #     DEF TexTransform2 TextureTransform {
+    #       translation 0.1 0.1
+    #     }
+    #   ]
+    # }
+  }
+}
+
+# PROBLEM 2 (bigger): This does not work.
+# Your MyMaterial links to coordinates specific to mesh above,
+# and each mesh typically needs different tex coords.
+# So you just cannot reuse MyMaterial with a different mesh.
+Shape {
+  geometry IndexedFaceSet {
+    coordIndex [ ... ]
+    coord Coordinate {
+      point [ ... ]
+    }
+    texCoord MultiTextureCoordinate {
+      texCoord [
+        DEF NewCoord1 TextureCoordinate {
+          mapping "diffuse-and-normal-mapping"
+          point [ ... ]
+        }
+        DEF NewCoord2 TextureCoordinate {
+          mapping "specular-mapping"
+          point [ ... ]
+        }
+      ]
+    }
+  }
+  appearance Appearance {
+    material USE MyMaterial
+  }
+}
+
+```
+
+Attempt second, that also fails:
+
+```
+Shape {
+  appearance DEF MyAppearance Appearance {
+    material DEF MyMaterial Material {
+      diffuseTexture DEF DiffuseTex ImageTexture { url "diffuse.png" }
+      normalTexture DEF NormalMapTex ImageTexture { url "normal-map.png" }
+      specularTexture DEF SpecularTex ImageTexture { url "specular.png" }
+    }
+    textureTransform MultiTextureTransform {
+      textureTransform [
+        TextureTransform {
+          mapping [ USE DiffuseTex, DEF NormalMapTex ]
+          translation 0.5 0.5
+        }
+        TextureTransform {
+          mapping [ USE SpecularTex ]
+          translation 0.1 0.1
+        }
+      ]
+    }
+  }
+  geometry DEF MyMesh IndexedFaceSet {
+    coordIndex [ ... ]
+    coord Coordinate {
+      point [ ... ]
+    }
+    texCoord MultiTextureCoordinate {
+      texCoord [
+        TextureCoordinate {
+          mapping [ USE DiffuseTex, DEF NormalMapTex ]
+          point [ ... ]
+        }
+        TextureCoordinate {
+          mapping [ USE SpecularTex ]
+          point [ ... ]
+        }
+      ]
+    }
+  }
+}
+
+# PROBLEM: This does not work.
+# Since now DEF / USE point from geometry -> material, you cannot reuse mesh with different material.
+Shape {
+  appearance Appearance {
+    material Material {
+      diffuseTexture DEF NewDiffuseTex ImageTexture { url "new-diffuse.png" }
+      normalTexture DEF NewNormalMapTex ImageTexture { url "new-normal-map.png" }
+      specularTexture DEF NewSpecularTex ImageTexture { url "new-specular.png" }
+    }
+    textureTransform MultiTextureTransform {
+      textureTransform [
+        TextureTransform {
+          mapping [ USE NewDiffuseTex, DEF NewNormalMapTex ]
+          translation 0.5 0.5
+        }
+        TextureTransform {
+          mapping [ USE NewSpecularTex ]
+          translation 0.1 0.1
+        }
+      ]
+    }
+  }
+  geometry USE MyMesh
+}
+```
+
+**Answer 2: Moreover, the DEF / USE creates identifiers global to the whole X3D file. We instead wanted to have identifiers with namespace limited to a given shape.**
+
+This naturally follows from the above examples :)
