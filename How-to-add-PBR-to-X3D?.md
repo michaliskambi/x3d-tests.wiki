@@ -951,6 +951,3 @@ Shape {
 }
 ```
 
-**Answer 2: Moreover, the DEF / USE creates identifiers global to the whole X3D file. We instead wanted to have identifiers with namespace limited to a given shape.**
-
-This naturally follows from the above examples :)
