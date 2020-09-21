@@ -628,6 +628,8 @@ The "mapping" field is a unique identifier (within a particular `Shape`). That i
 
 This is a non-trivial example of using mapping (X3D classic encoding):
 
+**Example A (single shape)**
+
 ```
 Shape {
   appearance DEF MyAppearance Appearance {
@@ -700,6 +702,8 @@ The answer:
 
 The primary point of using "mapping" is that you can later use the same material (some `XxxMaterial` node) or `Apperance` with different geometry nodes. That is, the following constructions are possible, thanks to the fact that "mapping" matches nodes but without DEF / USE mechanism:
 
+**Example B (like example A + adds another shape reusing `Appearance`)**
+
 ```
 # First, define one shape that defines also MyAppearance, see above.
 
@@ -734,6 +738,8 @@ Shape {
 ```
 
 Another possibility is to reuse Appearance:
+
+**Example C (like example A + adds another shape reusing `Material`)**
 
 ```
 # First, define one shape that defines also MyAppearance and MyMaterial, see above.
@@ -788,10 +794,12 @@ Looking more general, the `geometry` and `appearance` should be independent (one
 
 This means that also reusing mesh, but with different appearance, works:
 
+**Example D (like example A + adds another shape reusing `IndexedFaceSet`)**
+
 ```
 # First, define one shape that defines also MyMesh, see above.
 
-# Then define another shape using MyMesh,.
+# Then define another shape using MyMesh.
 Shape {
   appearance Appearance {
     material Material {
@@ -810,6 +818,8 @@ Shape {
 **As a counter-example (to see that it really doesn't work), let us TRY to make mapping using DEF / USE.**
 
 Attempt first, that fails:
+
+**Example E**
 
 ```
 Shape {
@@ -838,7 +848,8 @@ Shape {
       specularTexture ImageTexture { url "specular.png" }
       specularTextureMapping USE Coord2
     }
-    # PROBLEM 1 (smaller): This does not work. We would need additional xxxTextureTransformMapping.
+    # PROBLEM 1 (smaller): This does not work. 
+    # This problem is solvable by additional xxxTextureTransformMapping, so it's not a big problem.
     # textureTransform MultiTextureTransform {
     #   textureTransform [
     #     DEF TexTransform1 TextureTransform {
@@ -883,6 +894,8 @@ Shape {
 ```
 
 Attempt second, that also fails:
+
+**Example F**
 
 ```
 Shape {
