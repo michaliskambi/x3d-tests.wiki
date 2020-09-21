@@ -628,7 +628,7 @@ The "mapping" field is a unique identifier (within a particular `Shape`). That i
 
 This is a non-trivial example of using mapping (X3D classic encoding):
 
-**Example A (single shape)**
+**Example A (single shape). ([Ready version in x3d-tests/pbr/enhanced_phong_material/mapping_single_shape.x3dv](https://github.com/michaliskambi/x3d-tests/blob/master/pbr/enhanced_phong_material/mapping_single_shape.x3dv))**
 
 ```
 Shape {
@@ -702,7 +702,7 @@ The answer:
 
 The primary point of using "mapping" is that you can later use the same material (some `XxxMaterial` node) or `Apperance` with different geometry nodes. That is, the following constructions are possible, thanks to the fact that "mapping" matches nodes but without DEF / USE mechanism:
 
-**Example B (like example A + adds another shape reusing `Appearance`)**
+**Example B (like example A + adds another shape reusing `Appearance`). ([Ready version in x3d-tests/pbr/enhanced_phong_material/mapping_second_shape_reusing_appearance.x3dv](https://github.com/michaliskambi/x3d-tests/blob/master/pbr/enhanced_phong_material/mapping_second_shape_reusing_appearance.x3dv))**
 
 ```
 # First, define one shape that defines also MyAppearance, see above.
@@ -739,7 +739,7 @@ Shape {
 
 Another possibility is to reuse Material:
 
-**Example C (like example A + adds another shape reusing `Material`)**
+**Example C (like example A + adds another shape reusing `Material`). ([Ready version in x3d-tests/pbr/enhanced_phong_material/mapping_second_shape_reusing_material.x3dv](https://github.com/michaliskambi/x3d-tests/blob/master/pbr/enhanced_phong_material/mapping_second_shape_reusing_material.x3dv))**
 
 ```
 # First, define one shape that defines also MyAppearance and MyMaterial, see above.
@@ -794,7 +794,7 @@ Looking more general, the `geometry` and `appearance` should be independent (one
 
 This means that also reusing mesh, but with different appearance, works:
 
-**Example D (like example A + adds another shape reusing `IndexedFaceSet`)**
+**Example D (like example A + adds another shape reusing `IndexedFaceSet`). ([Ready version in x3d-tests/pbr/enhanced_phong_material/mapping_second_shape_reusing_geometry.x3dv](https://github.com/michaliskambi/x3d-tests/blob/master/pbr/enhanced_phong_material/mapping_second_shape_reusing_geometry.x3dv))**
 
 ```
 # First, define one shape that defines also MyMesh, see above.
