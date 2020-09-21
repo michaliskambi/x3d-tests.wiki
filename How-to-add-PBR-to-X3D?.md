@@ -737,7 +737,7 @@ Shape {
 }
 ```
 
-Another possibility is to reuse Appearance:
+Another possibility is to reuse Material:
 
 **Example C (like example A + adds another shape reusing `Material`)**
 
