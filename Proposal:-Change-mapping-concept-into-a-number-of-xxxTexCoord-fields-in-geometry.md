@@ -39,7 +39,9 @@ But make "we can live with" this disadvantage, in light of other advantages of t
 The existing `texCoord` field can remain as a fallback. That is, if your `Material` defines a `diffuseTexture`, then 
 
 A. it uses geometry.yyyTexCoord, if yyyTexCoord <> NULL
+
 B. otherwise it uses geometry.texCoord, if texCoord is <> NULL
+
 C. otherwise the default texture coordinates are generated, following the node's description
 
 For primitives without explicit tex coords (like `Sphere`) only C applies.
