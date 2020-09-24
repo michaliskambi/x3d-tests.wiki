@@ -37,7 +37,7 @@ Index : X3DIndexNode {
 
 I deliberately made the name `Index`, not `Indexes` or `Indices`, to 1. avoid US English vs British English bias, 2. keep it simple and consistent with others. We don't have `Normals` or `Coordinates` nodes, we have just `Normal` and `Coordinate`.
 
-We introduce abstract `X3DIndexNode` along the way, to account for possible future indexes with different precision. E.g. CGE, Unity, OpenGL(ES) and glTF all allow 16-bit indexes, for performance, when mesh can fit in 65k indexes. It is conceivable that in (far) future we could introduce `MFInt16` and thus `Index16` node.
+We introduce abstract `X3DIndexNode` along the way, to account for possible future indexes with different precision. E.g. CGE, Unity, OpenGL(ES) and glTF all allow 16-bit indexes, for performance, when mesh can fit in 65k indexes. It is conceivable that in (far) future we could introduce `MFInt16` and thus `Index16` node. So we want to keep this door open.
 
 ## What to do with backward compatibility?
 
