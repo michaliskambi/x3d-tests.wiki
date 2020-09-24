@@ -32,6 +32,8 @@ We can explicitly name here one disadvantage: this introduces a complication to 
 
 - Similarly, `diffuseTexCoord` is present on `IndexedFaceSet`, just in case it is used with `Material` (but `diffuseTexCoord` is ignored if this `IndexedFaceSet` is used with `PhysicalMaterial` or `UnlitMaterial`).
 
+But make "we can live with" this disadvantage, in light of other advantages of this design.
+
 ### What to do with existing texCoord?
 
 The existing `texCoord` field can remain as a fallback. That is, if your `Material` defines a `diffuseTexture`, then 
