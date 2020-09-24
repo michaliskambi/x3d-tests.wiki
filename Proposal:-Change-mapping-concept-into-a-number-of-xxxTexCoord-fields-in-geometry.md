@@ -6,6 +6,8 @@ This proposal changes it to a different approach, addressing the 2 notions:
 
 2. Keeps the important property that you can define new geometry that reUSEs the existing material and/or appearance nodes. This reUSE is an important property, because: it is natural for authors to think of "library of materials used by meshes", and authoring software like Blender support it explicitly too, and formats like glTF, Collada, X3Dv3, X3Dv4 with string mapping -- they all preserve this functionality.
 
+Note: when talking with Andreas, we mixed this with another proposal, [[Proposal: wrap index values in a new node]]. Now I think it is independent. Actually the current proposal "stand on its own", reuse of geometry is already possible, even without the need for [[Proposal: wrap index values in a new node]].
+
 ## The proposal
 
 ### New xxxTexCoord fields
