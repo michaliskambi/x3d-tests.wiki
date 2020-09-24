@@ -8,7 +8,9 @@ This proposal changes it to a different approach, addressing the 2 notions:
 
 ## The proposal
 
-1. Introduce a number of new texture coordinate fields in geometry nodes that currently expose `texCoord` field. This means in particular `X3DComposedGeometryNode` (ancestor of many geometry nodes, including `IndexedFaceSet`). New fields:
+### New xxxTexCoord fields
+
+Introduce a number of new texture coordinate fields in geometry nodes that currently expose `texCoord` field. This means in particular `X3DComposedGeometryNode` (ancestor of many geometry nodes, including `IndexedFaceSet`). New fields:
 
 ```
 ambientTexCoord # used only when material is Material
@@ -28,7 +30,9 @@ We can explicitly name here one disadvantage: this introduces a complication to 
 
 - Similarly, `diffuseTexCoord` is present on `IndexedFaceSet`, just in case it is used with `Material` (but `diffuseTexCoord` is ignored if this `IndexedFaceSet` is used with `PhysicalMaterial` or `UnlitMaterial`).
 
-2. The existing `texCoord` field can remain as a fallback. That is, if your `Material` defines a `diffuseTexture`, then 
+### What to do with existing texCoord?
+
+The existing `texCoord` field can remain as a fallback. That is, if your `Material` defines a `diffuseTexture`, then 
 
 A. it uses geometry.yyyTexCoord, if yyyTexCoord <> NULL
 B. otherwise it uses geometry.texCoord, if texCoord is <> NULL
@@ -36,7 +40,9 @@ C. otherwise the default texture coordinates are generated, following the node's
 
 For primitives without explicit tex coords (like `Sphere`) only C applies.
 
-3. What to do with texture transform? We can make a similar approach, within materials nodes or within `Appearance`. Putting them inside `Appearance` allows to have different texture transformations with the same material, so I would say to follow the same pattern as in AD 1, and add to `Appearance`:
+### What to do with texture transform? 
+
+What to do with texture transform? We can make a similar approach, within materials nodes or within `Appearance`. Putting them inside `Appearance` allows to have different texture transformations with the same material, so I would say to follow the same pattern as in AD 1, and add to `Appearance`:
 
 ```
 ambientTextureTransform # used only when material is Material
@@ -52,7 +58,9 @@ occlusionTextureTransform # used only when material is Material or PhysicalMater
 
 The `Apperance.textureTransform`
 
-4. What to do with `MultiTexture`, `MultiTextureCoordinate`, `MultiTextureTransform` now? The previous approach with `mapping` made no changes to `MultiTextureCoordinate`, `MultiTextureTransform`. Now it seems we would "distance" ourselves from all 3 `MultiXxx` nodes.
+### What to do with MultiTextureXxx nodes?
+
+What to do with `MultiTexture`, `MultiTextureCoordinate`, `MultiTextureTransform` now? The previous approach with `mapping` made no changes to `MultiTextureCoordinate`, `MultiTextureTransform`. Now it seems we would "distance" ourselves from all 3 `MultiXxx` nodes.
 
 This would mean
 
@@ -62,7 +70,9 @@ This would mean
 
 This needs to be carefully tested whether we don't break some compatibility unintentionally. 
 
-5. What to do with `texCoordIndex`? Do we need `diffuseTexCoordIndex`, `specularTeCoordIndex` etc.?
+### What to do with `texCoordIndex`?
+
+What to do with `texCoordIndex`? Do we need `diffuseTexCoordIndex`, `specularTeCoordIndex` etc.?
 
 Answer: no, in my (Michalis) mind. We don't need `diffuseTexCoordIndex`, `specularTeCoordIndex` etc. Reasons:
 
@@ -70,7 +80,9 @@ Answer: no, in my (Michalis) mind. We don't need `diffuseTexCoordIndex`, `specul
 
 - Looking at glTF, it doesn't expose `texCoordIndex` at all. Texture coordinates are always indexed just like coordinates, i.e. using `coordIndex`, and `texCoordIndex` remains empty. This suggests there's not a big use-case for it.
 
-6. TODO (Michalis): Prepare examples of reUSE with the new approach, to make sure we keep existing property:
+### Examples
+
+TODO (Michalis): Prepare examples of reUSE with the new approach, to make sure we keep existing property:
 
 - https://github.com/michaliskambi/x3d-tests/blob/master/pbr/enhanced_phong_material/mapping_second_shape_reusing_appearance.x3dv
 - https://github.com/michaliskambi/x3d-tests/blob/master/pbr/enhanced_phong_material/mapping_second_shape_reusing_material.x3dv
