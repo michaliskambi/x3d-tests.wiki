@@ -46,6 +46,8 @@ C. otherwise the default texture coordinates are generated, following the node's
 
 For primitives without explicit tex coords (like `Sphere`) only C applies.
 
+This makes the design compatible with X3D 3 ("just changing X3D 3 header to X3D 4 will keep your models working"), and also allows authors to just use `texCoord` in simple cases (where all textures have equal tex coords).
+
 ### What to do with texture transform? 
 
 What to do with texture transform? We can make a similar approach, within materials nodes or within `Appearance`. Putting them inside `Appearance` allows to have different texture transformations with the same material, so I would say to follow the same pattern as in AD 1, and add to `Appearance`:
@@ -62,7 +64,7 @@ normalTextureTransform # useful always
 occlusionTextureTransform # used only when material is Material or PhysicalMaterial
 ```
 
-The `Apperance.textureTransform`
+The `Apperance.textureTransform` can remain as a fallback, just like geometry `texCoord`.
 
 ### What to do with MultiTextureXxx nodes?
 
