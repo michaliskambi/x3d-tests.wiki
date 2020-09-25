@@ -92,8 +92,6 @@ Answer: no, in my (Michalis) mind. We don't need `diffuseTexCoordIndex`, `specul
 
 ### Examples
 
-TODO (Michalis): Prepare examples of reUSE with the new approach, to make sure we keep existing property:
+https://github.com/michaliskambi/x3d-tests/blob/master/pbr/enhanced_phong_material/rejected_design/proposal_specialized_texcoords_instead_of_mapping.x3dv
 
-- https://github.com/michaliskambi/x3d-tests/blob/master/pbr/enhanced_phong_material/mapping_second_shape_reusing_appearance.x3dv
-- https://github.com/michaliskambi/x3d-tests/blob/master/pbr/enhanced_phong_material/mapping_second_shape_reusing_material.x3dv
-- https://github.com/michaliskambi/x3d-tests/blob/master/pbr/enhanced_phong_material/mapping_second_shape_reusing_geometry.x3dv
+The above expresses the same as the mapping approach: https://github.com/michaliskambi/x3d-tests/blob/master/pbr/enhanced_phong_material/mapping_second_shape_reusing_material.x3dv 
