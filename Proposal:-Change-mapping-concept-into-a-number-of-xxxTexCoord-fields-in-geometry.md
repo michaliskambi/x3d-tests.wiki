@@ -74,7 +74,7 @@ This would mean
 
 - You can place `MultiTexture` only in `Apperance.texture`. (This is already included in working draft prose, the texture then acts as diffuse/emissive/base depending on material type.)
 - You can place `MultiTextureTransform` only in `Apperance.textureTransform`. (And only when this transform is used for `MultiTexture`, so also only when this transform is used for diffuse/emissive/base depending on material type.)
-- You can place `MultiTextureCoordinate` only in `Apperance.texTransform`.  (And only when these coordinates are used for `MultiTexture`, so also only when these coordinates are used for diffuse/emissive/base depending on material type.)
+- You can place `MultiTextureCoordinate` only in geometry `texCoord`.  (And only when these coordinates are used for `MultiTexture`, so also only when these coordinates are used for diffuse/emissive/base depending on material type.)
 
 This needs to be carefully tested whether we don't break some compatibility unintentionally. 
 
