@@ -34,6 +34,8 @@ We can explicitly name here one disadvantage: this introduces a complication to 
 
 But make "we can live with" this disadvantage, in light of other advantages of this design.
 
+**Concern of (everyone?) is: it means that each change of material -> results in change of geometry. We're mixing material concepts inside geometry.**
+
 ### What to do with existing texCoord?
 
 The existing `texCoord` field can remain as a fallback. That is, if your `Material` defines a `diffuseTexture`, then 
