@@ -79,6 +79,12 @@ glTF node with a camera translates into X3D `OrthoViewpoint` or `Viewpoint` node
 
 X3D `Viewpoint.FieldOfView` is glTF `Camera.Perspective.YFov / 2`.
 
+glTF says that the "+Y is up", which means that e.g. gravity should work in -Y direction, regardless of the camera node transformation. But in X3D, the transformation of `X3DViewpointNode` changes the gravity vector. This can be solved by
+
+- (complicated) an extra `Transform` node that "cancels out" the transformation around viewpoint, and then you specify it using only `orientation` field of viewpoint. This requires calculating accumulated rotation during conversion.
+
+- (simpler) in CGE, we just use `X3DViewpointNode.gravityTransform` extension. Setting it to false means that gravity vector is not transformed by viewpoint transformation.
+
 # Materials
 
 - **The standard [glTF pbrMetallicRoughness material](https://github.com/KhronosGroup/glTF/tree/master/specification/2.0#materials)** should be converted to X3D 4.0 `PhysicalMaterial` node. The names and interpretation of the fields `base*`, `emissive*`, `metallicRoughness*`, `normalTexture` is deliberately consistent between `PhysicalMaterial` and glTF standard material, to make this a straightforward conversion. All texture data is treated the same way (same channels are used for the same purpose, same channels are ignored).
