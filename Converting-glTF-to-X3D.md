@@ -138,8 +138,8 @@ In _Castle Game Engine_ we introduced `mode` to `X3DColorNode` to address this.
 SFString  []  mode  "REPLACE"  # allowed values: ["REPLACE","MODULATE"]
 ```
 
-- "REPLACE" is default, and is compatible with X3D 3.
-- "MULTIPLY" means to multiply per-vertex colors (with the same value as was replaced by "REPLACE", like `Material.diffuseColor` or `PhysicalMaterial.baseColor` or `UnlitMaterial.emissiveColor`, with alpha added from `XxxMaterial.transparency`).
+- `"REPLACE"` is default, and is compatible with X3D 3.
+- `"MODULATE"` means to multiply per-vertex colors (with the same value as was replaced by `"REPLACE"`, like `Material.diffuseColor` or `PhysicalMaterial.baseColor` or `UnlitMaterial.emissiveColor`, with alpha added from `XxxMaterial.transparency`).
 
 So when you import glTF, simply set `mode` to `"MULTIPLY"` on `Color` / `ColorRGBA` node, to get behavior required by glTF.
 
