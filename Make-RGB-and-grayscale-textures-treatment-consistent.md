@@ -1,5 +1,6 @@
 Table of Contents:
 
+* [THIS IS DONE](#THIS-IS-DONE)
 * [Summary](#summary)
 * [Testcase](#testcase)
 * [What about alpha channel?](#what-about-alpha-channel)
@@ -11,9 +12,21 @@ Table of Contents:
   * [Table 17.3 — Lit colour and alpha mapping](#table-173--lit-colour-and-alpha-mapping)
   * [ColorRGBA node](#colorrgba-node)
 
-# Summary
+# THIS IS DONE
 
-**This issue described on this page is DONE. I have made the necessary prose and equations fixes in [X3D 4.0 (2nd working draft)](https://www.web3d.org/specifications/X3Dv4Draft/ISO-IEC19775-1v4-WD2/). It is summarized in [[X3D version 4: New features of materials, lights and textures]].**
+The issue described on this page is DONE. I have made the necessary prose and equations fixes in [X3D 4.0 (2nd working draft)](https://www.web3d.org/specifications/X3Dv4Draft/ISO-IEC19775-1v4-WD2/). It is summarized in [[X3D version 4: New features of materials, lights and textures]].
+
+*When sampling any texture, the grayscale texture is exactly equivalent to using an RGB texture with all 3 components (red, green, blue) equal.*
+
+*When sampling any texture, the texture without an alpha channel is exactly equivalent to using a texture with an alpha channel filled with 1 (indicating opaque).*
+
+*These rules make treatment of the textures simple, and consistent with other 3D authoring software. They are also consistent with how the graphic APIs and GPU shaders query the textures.*
+
+*(The browsers are encouraged to optimize loading of the textures, to not load all textures as 4 channels (RGBA) to the GPU. Intensity texture can be loaded as just 1 channel, intensity + alpha is only 2 channels, RGB texture without alpha is 3 channels. Optimizing this loading is useful to keep GPU memory usage low, and to keep texture loading time smaller. However, this is just an optimization. Performing it is optional, and the rendering result should be the same as if all textures were loaded as full RGBA textures.*
+
+*Backward compatibility note: In X3D version 3, the treatment of grayscale and RGB textures was not consistent. In some cases (using ImageTexture node, but not inside MultiTexture) grayscale texture resulted in a different rendering result than the equivalent RGB texture (with all red, green, blue components equal). As this was inconsistent (within X3D, and with other software and model formats), uneasy to implement (browsers needed to investigate the image header), needlessly limiting to authors, and the implementation was inconsistent across the existing browsers — in X3D 4.0 it was streamlined.*
+
+# Summary
 
 The goal is to change the specification such that _"grayscale texture"_ is always treated the same as the _"RGB texture with the red, green and blue components equal, on all pixels"_.
 
