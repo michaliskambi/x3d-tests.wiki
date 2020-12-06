@@ -22,7 +22,7 @@ AD 2 is much prettier, and also necessary for some stuff (e.g. normal maps don't
 
 ## Lighting model
 
-_"Lighting model"_ is an independent decision from shading. It determines what your lighting equation is. There is a number of useful options here:
+_"Lighting model"_ is an independent decision from shading. It determines what your lighting equation is. There are a number of useful options here:
 
 1. Unlit:
 
