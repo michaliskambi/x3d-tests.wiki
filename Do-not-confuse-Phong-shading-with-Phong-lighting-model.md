@@ -46,7 +46,7 @@ _"Lighting model"_ is an independent decision from shading. It determines what y
 
     Actually there are a number of equations that are called _Physically-Based Rendering_. See https://github.com/michaliskambi/x3d-tests/wiki/What-is-PBR-and-why-do-we-want-it-in-X3D%3F . See also wikipedia: https://en.wikipedia.org/wiki/Physically_based_rendering . The term "PBR" doesn't yet indicate a specific equation, when talking about the general usage in computer graphics.
 
-    In the context of X3Dv4, the term "PBR" practically refers to a concrete equations (which we are going to put in X3Dv4 spec; for now just follow glTF spec recommendation and sample implementation, for "metallic-roughness" model). This is 100% compatible with standard glTF "metallic-roughness" model, present in glTF spec.
+    In the context of X3Dv4, the term "PBR" practically refers to concrete equations, which follow glTF spec recommendation and sample implementation, for "metallic-roughness" model. The point is to be 100% compatible with standard glTF "metallic-roughness" model, present in glTF spec.
 
     In the context of glTF, the term PBR refers to either standard glTF "metallic-roughness", or extension glTF "specular-glossiness" model.
 
