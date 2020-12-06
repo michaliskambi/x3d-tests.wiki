@@ -40,7 +40,7 @@ _"Lighting model"_ is an independent decision from shading. It determines what y
 
 4. Physical lighting model, PBR:
 
-    `Lighting(point) = emissive + sum_for_all_lights(use baseParameter, metallic, roughness etc. following glTF recommended model, which can be approximated in various ways, and we are going to specify this in X3Dv4)`
+    `Lighting(point) = emissive + sum_for_all_lights(use baseParameter, metallic, roughness etc. following glTF recommended model, which can be approximated in various ways)`
 
     (This happens when you use [PhysicalMaterial](https://www.web3d.org/specifications/X3Dv4Draft/ISO-IEC19775-1v4-WD2/Part01/components/shape.html#PhysicalMaterial) node in X3Dv4.)
 
