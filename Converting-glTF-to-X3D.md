@@ -59,6 +59,8 @@ glTF primitive modes `LineLoop` and `LineStrip` will require processing to be ex
 
 Most of vertex attributes and texture parameters have a straightforward translation.
 
+For explicit tangent information, CGE has extension [`Tangent` node](https://castle-engine.io/x3d_implementation_rendering_extensions.php#section_Explicit_tangent_vectors).
+
 # Transformations and their animations
 
 glTF "node" is X3D `Transform`.
