@@ -166,12 +166,12 @@ TODO. Work in-progress.
     - It is very efficient, even on large models (since `CoordinateInterpolator` is so simple, it's very nicely optimized, even though it means we update GPU vertex object every frame). 
     - The loading time (when we calculate `CoordinateInterpolator`) isn't a practical problem.
     - It cooperates nicely with _animation blending_.
-    - The bones can still be animated, to [attach additional objects to bones, e.g. attach a weapon to the animated hand](https://castle-engine.io/wp/2020/10/09/attach-objects-to-animated-bones-like-weapon-in-characters-hand-by-exposetransforms/)
+    - The bones can still be animated, to [attach additional objects to bones, e.g. attach a weapon to the animated hand](https://castle-engine.io/wp/2020/10/09/attach-objects-to-animated-bones-like-weapon-in-characters-hand-by-exposetransforms/).
 
     Still, there are some big drawbacks: 
 
     - You can no longer transform bones (just `Transform` nodes) to modify skin at runtime. I mean, you can move bones (translate, rotate) at runtime, but it has no effect on the skinned mesh, since it's animation is now expressed as `CoordinateInterpolator`, and it's already calculated. So you cannot do procedural animation, e.g. you cannot do inverse kinematics at runtime. You can only play the animation that was designed.
-    - The memory use of long-running animation is significant. As we precalculate positions, normal vector, and (in case of bump mapping) tangent vectors for all keyframes, the memory usage is non-trivial when the animation is long and the model is high-poly. It can even get to a GB. We have a log message when it is more than 10 MB.
+    - The memory use of long-running animation is significant. As we precalculate positions, normal vectors, and (in case of bump mapping) tangent vectors for all keyframes, the memory usage is non-trivial when the animation is long and the model is high-poly. We have a log message when it is more than 10 MB.
 
     In CGE we have also implemented H-Anim, which is X3D way of doing skinned mesh animation. However our implementation of H-Anim is not optimized. It moves bones at runtime, but on CPU (not GPU), and this is slow at runtime for non-trivial models. Contrary to glTF, it is not obvious how to implement H-Anim on GPU, likely we should be able to calculate "inverse bind matrices" from H-Anim nodes (thus essentially converting H-Anim -> glTF animation) and then follow glTF skinned animation approach to make it suitable on GPU.
 
