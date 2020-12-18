@@ -236,7 +236,7 @@ The new rule can be applied by browsers conditionally, like `if (X3D header indi
 
 # TODOs deferred to X3D 4.1
 
-- (Deferred to X3D 4.1) EnvironmentLight is a work in progress. I need to experiment with alternative way to define it (following glTF https://github.com/KhronosGroup/glTF/tree/master/extensions/2.0/Vendor/EXT_lights_image_based ) and decide what is best, or maybe both versions should be available. See thread on x3d-public with Andreas.
+- (Deferred to X3D 4.1) [[Image Based Lighting (EnvironmentLight node)]]
 
 - (Deferred to X3D 4.1) Gamma correction. We need gamma correction to actually reproduce glTF rendering results correctly, since glTF requires gamma correction, it's not even optional in glTF. 
     - [Castle Game Engine implements gamma correction](https://castle-engine.io/manual_gamma_correction.php) and makes it default for `PhysicalMaterial`. 
