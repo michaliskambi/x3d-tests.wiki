@@ -49,7 +49,7 @@ See https://github.com/michaliskambi/x3d-tests/tree/master/pbr/environment_light
 
     Also it seems more natural to allow both diffuse and specular from cubemaps.
 
-    Old Time Sturm paper shows the more natural approach with diffuse and specular from cubemaps too:
+    Timo Sturm paper shows the more natural approach with diffuse and specular from cubemaps too:
 
     ```  
     <PhysicalEnvironmentLight>
