@@ -1,6 +1,6 @@
 ## Introduction 
 
-This is a new, upcoming light source type. It is using a cubemap to describe light source intensity around the shape. It can use any X3D cubemap node to describe the environment.
+This is a new, upcoming light source type. It is using cubemaps to describe light source intensity ("environment") around the shape. It can use any X3D cubemap node to describe the environment.
 
 This is a feature I didn't have the time to properly finalize, in a way that satisfies all my own requirements, for X3D 4.0.
 
@@ -27,11 +27,11 @@ See https://github.com/michaliskambi/x3d-tests/tree/master/pbr/environment_light
 
     The point is not to define environment by textures (in fact, `diffuseCoefficients`, consistent with glTF extension for IBL, means that you *do not* define diffuse light by textures). The point is that this light shines from "all around" the shape, like a sphere with infinite radius surrounding the shape.
 
-- Time Sturm paper also proposed `PhysicalEnvironmentLight`. We drop `PhysicalEnvironmentLight`, because it is not only for PBR (not only for `PhysicalMaterial`). It can work with Phong (`Material`) as well.
+- Timo Sturm paper also proposed `PhysicalEnvironmentLight`. We drop `Physical` prefix, because it is not only for PBR (not only for `PhysicalMaterial`). It can work with Phong (`Material`) as well.
 
 - Also it is consistent with how X3D refers to cubemaps, calling them "environment textures" all around. So calling this an "environment light" is consistent.
 
-- Downside: well, some people just know the term "image-based lighting" better. And glTF also calls it that way.
+- Downside: well, some people are just familiar with the term "image-based lighting" more. And glTF also calls it that way.
 
 ## Design goals
 
