@@ -13,6 +13,7 @@ The current definition (implemented in CGE), extremely straightforward:
 ```
 EnvironmentLight : X3DLightNode {
   SFNode  [in,out]  diffuseTexture   NULL  [X3DEnvironmentTextureNode]
+  # MFFloat [in,out]  diffuseCoefficients TODO -- we will probably add this, see below
   SFNode  [in,out]  specularTexture  NULL  [X3DEnvironmentTextureNode]
 }
 ```
