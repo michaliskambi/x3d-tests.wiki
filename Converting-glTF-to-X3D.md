@@ -5,6 +5,7 @@ Table of Contents:
 * [Sample glTF files](#sample-gltf-files)
 * [Meshes](#meshes)
 * [Transformations and their animations](#transformations-and-their-animations)
+* [Extras (metadata)](#extras-metadata)
 * [Cameras](#cameras)
 * [Materials](#materials)
 * [Gamma Correction](#gamma-correction)
@@ -74,6 +75,45 @@ glTF samplers that animate transformations with `Step` or `CubicSpline` could be
 - Alternatively, we may add a field to X3D interpolators like `mode` to specify it ([`LINEAR`, `STEP`, `CUBIC_SPLINE`]). This would be more efficient.
 
 For now, _Castle Game Engine_ ignores `Step` interpolators, and approximates `CubicSpline` by a `Linear`.
+
+# Extras (metadata)
+
+glTF "extras" is a key->value dictionary to express "any additional data" at various places of the model. The idea is identical to X3D "metadata".
+
+We convert a glTF object with `extras` by adding a `MetadataSet` into the relevant X3D node. The `name` of this `MetadataSet` is `"ContainerForAllMetadataValues"` (we have to invent something for `MetadataSet` that merely acts as a container). Then as value, we place a number of `MetadataString`, `MetadataBoolean`, `MetadataDouble` that correspond to the glTF extras.
+
+For example this glTF:
+
+```
+            "extras" : {
+                "MyObjectProperty" : "object prop value",
+                "IntProperty" : 123,
+                "FloatProperty" : 456.789
+            },
+```
+
+-> gets converted to thix X3D:
+
+```
+	metadata MetadataSet {
+		name "ContainerForAllMetadataValues"
+		value [
+			MetadataString {
+				name "MyObjectProperty"
+				value "object prop value"
+			}
+			MetadataDouble {
+				name "IntProperty"
+				value 123
+			}
+			MetadataDouble {
+				name "FloatProperty"
+				value 456.78899999999999
+			}
+		]
+	}
+```
+
 
 # Cameras
 
@@ -221,3 +261,5 @@ The lights equations follows X3D, basically "sum material.emissive + contributio
 # Image-based lighting
 
 I made initial implementation / sketch of specification of X3D `EnvironmentLight` node to express this. It is not 100% ready yet (neither the spec nor the implementation in CGE). Hopefully we will add it in the future X3D version :)
+
+See [[Image Based Lighting (EnvironmentLight node)]].
