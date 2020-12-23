@@ -87,7 +87,6 @@ For example this glTF:
 ```
             "extras" : {
                 "MyObjectProperty" : "object prop value",
-                "IntProperty" : 123,
                 "FloatProperty" : 456.789
             },
 ```
@@ -101,10 +100,6 @@ For example this glTF:
 			MetadataString {
 				name "MyObjectProperty"
 				value "object prop value"
-			}
-			MetadataDouble {
-				name "IntProperty"
-				value 123
 			}
 			MetadataDouble {
 				name "FloatProperty"
