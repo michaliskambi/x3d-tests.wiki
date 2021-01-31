@@ -157,13 +157,17 @@ Future X3D specification may address this.
 
 glTF allows to specify `alphaMode` which forces the author to explicitly choose alpha treatment: opaque, blend, mask (alpha-test).
 
-This is a great feature IMHO, because auto-detecting this unavoidably fails in some complicated situations. X3D specification doesn't say how to decide whether you use blending or alpha-testing. While some cases are easy to auto-detect (if `Material.transparency` is `0.75` that you probably want blending), other cases are harder (need to analyze the texture contents to differentiate from yes/no alpha channel and smooth alpha channel; and what do you do in case multiple textures (using `MultiTexture` or various texture slots) indicating different blending?).
+X3D 4 now includes the `Appearance.alphaMode` field to express it.
 
-In _Castle Game Engine_ we have a solution for this [Appearance.alphaMode](https://castle-engine.io/x3d_implementation_shape_extensions.php#section_ext_alpha_channel). It's generally useful, and it allows to express glTF `alphaMode` in a straightforward fashion. It is now being added to X3D 4.0 specification, and we encourage all browsers to implement it.
+This is a great feature IMHO, because auto-detecting this unavoidably fails in some complicated situations. X3D 3 specification didn't say how to decide whether you use blending or alpha-testing. While some cases are easy to auto-detect (if `Material.transparency` is `0.75` that you probably want blending), other cases are harder (need to analyze the texture contents to differentiate from yes/no alpha channel and smooth alpha channel; and what do you do in case multiple textures (using `MultiTexture` or various texture slots) indicating different blending?).
+
+In _Castle Game Engine_ we have a solution for this [Appearance.alphaMode](https://castle-engine.io/x3d_implementation_shape_extensions.php#section_ext_alpha_channel). It's generally useful, and it allows to express glTF `alphaMode` in a straightforward fashion. It is now being added to X3D 4.0 specification as `Appearance.alphaMode`, and we encourage all browsers to implement it.
 
 # alphaCutoff
 
-X3DOM [Appearance.alphaClipThreshold](https://doc.x3dom.org/author/Shape/Appearance.html) seems to provide a straightforward translation of this. (TODO: Not tested in X3DOM. Not yet implemented in CGE. Linked X3DOM docs show wrong default, most likely. CGE now does alpha testing with 0.5, glTF alphaCutoff is also by default 0.5.)
+X3D 4 now includes the `Appearance.alphaCutoff` field to express it.
+
+Note: X3DOM [Appearance.alphaClipThreshold](https://doc.x3dom.org/author/Shape/Appearance.html) seems to provide a straightforward translation of this. (TODO: Not tested in X3DOM. Do linked X3DOM docs show good default (0.1)? CGE and glTF alphaCutoff is by default 0.5.)
 
 # Per-vertex colors
 
