@@ -104,7 +104,7 @@ So you get new `Material` fields like:
 
 Backward compatibility: _almost_ 100%. You can still specify textures within `Appearance.texture`, they will work as before (will be applied to diffuse). And `Material` node still performs Phong shading, 100% compatible with X3D 3. 
 
-* The only change in compatibility is that now the `Appearance.texture` doesn't affect the final ambient color. That is, final ambient is now `ambient = light.ambientIntensity * material.ambientIntensity * material.diffuseColor * material.ambientTexture`. Previously it was  `ambient = light.ambientIntensity * material.ambientIntensity * (material.diffuseColor or material.diffuseTexture)`.
+* The only change in compatibility is that now the `Appearance.texture` doesn't affect the final ambient color. That is, final ambient is now `ambient = light.ambientIntensity * material.ambientIntensity * material.diffuseColor * material.ambientTexture`. Previously it was  `ambient = light.ambientIntensity * material.ambientIntensity * (material.diffuseColor or material.diffuseTexture)`. This change makes ambient more independent from other factors, just like diffuse and specular are independent.
 
 Exact new specification (not showing fields inherited from `X3DOneSidedMaterialNode`):
 
