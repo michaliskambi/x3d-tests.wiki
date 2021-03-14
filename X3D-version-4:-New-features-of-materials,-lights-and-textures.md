@@ -102,7 +102,9 @@ So you get new `Material` fields like:
 
 *Reasons*: Ability to configure every material "slot" by a texture is a popular feature now in 3D graphics, present also in Blender, Unity materials, as well as [CommonSurfaceShader](https://castle-engine.io/x3d_implementation_texturing_extensions.php#section_ext_common_surface_shader). It is also consistent with new `PhysicalMaterial`.
 
-Backward compatibility: 100%. You can still specify textures within `Appearance.texture`, they will work as before (will be applied to diffuse). And `Material` node still performs Phong shading, 100% compatible with X3D 3.
+Backward compatibility: **almost** 100%. You can still specify textures within `Appearance.texture`, they will work as before (will be applied to diffuse). And `Material` node still performs Phong shading, 100% compatible with X3D 3. 
+
+* The only change in compatibility is that now the `Appearance.texture` doesn't affect the final ambient color. That is, final ambient is now `ambient = light.ambientIntensity * material.ambientIntensity * material.diffuseColor * material.ambientTexture`. Previously it was  `ambient = light.ambientIntensity * material.ambientIntensity * (material.diffuseColor or material.diffuseTexture)`.
 
 Exact new specification (not showing fields inherited from `X3DOneSidedMaterialNode`):
 
