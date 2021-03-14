@@ -104,7 +104,11 @@ So you get new `Material` fields like:
 
 Backward compatibility: _almost_ 100%. You can still specify textures within `Appearance.texture`, they will work as before (will be applied to diffuse). And `Material` node still performs Phong shading, 100% compatible with X3D 3. 
 
-* The only change in compatibility is that now the `Appearance.texture` doesn't affect the final ambient color. That is, final ambient is now `ambient = light.ambientIntensity * material.ambientIntensity * material.diffuseColor * material.ambientTexture`. Previously it was  `ambient = light.ambientIntensity * material.ambientIntensity * (material.diffuseColor or material.diffuseTexture)`. This change makes ambient more independent from other factors, just like diffuse and specular are independent. To fix it, just pass as `ambientTexture` the same value as `diffuseTexture`.
+* The one change in compatibility is that now the `Appearance.texture` doesn't affect the final ambient color. That is, final ambient is now `ambient = light.ambientIntensity * material.ambientIntensity * material.diffuseColor * material.ambientTexture`. Previously it was  `ambient = light.ambientIntensity * material.ambientIntensity * (material.diffuseColor or material.diffuseTexture)`. This change makes ambient more independent from other factors, just like diffuse and specular are independent. 
+
+    You can always pass as `ambientTexture` the same value as `diffuseTexture`. This effectively brings back old behavior.
+
+* The bigger, but coming from a long time, change in compatibility is that now _grayscale textures always work just like RGB textures with equal red = green = blue channels_, and so `diffuseTexture` always multiplies `diffuseColor` (doesn't replace it). I wrote about this change previously here: [[Make RGB and grayscale textures treatment consistent]], [I did tests here](https://castle-engine.io/x3d_multi_texturing.php) (showing that browsers apply this bad rule inconsistently) and there was a consensus on x3d-public that we should just fix it in X3D 4.0.
 
 Exact new specification (not showing fields inherited from `X3DOneSidedMaterialNode`):
 
