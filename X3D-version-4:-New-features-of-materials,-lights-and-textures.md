@@ -1,6 +1,6 @@
 This is a summary of changes to X3Dv4 by Michalis Kamburelis.
 
-**These changes are now merged to the X3D 4.0 master branch. They are on their way to the X3D 4.0 draft and then official release!**
+**These changes are now merged to the X3D 4.0 and are in the [X3D 4 draft](https://www.web3d.org/x3dv4-public-working-draft). They are on their way to be part of the official X3D 4.0 release!**
 
 Table of Contents:
 
