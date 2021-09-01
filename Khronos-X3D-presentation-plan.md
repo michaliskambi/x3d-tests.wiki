@@ -34,7 +34,7 @@ There are encodings -- XML and classic are most popular.
 
 Here's a sample of X3D in class encoding. Basic nodes: `Shape`, `Appearance` etc.
 
-**The simplest demos below were deliberately written during presentation:) So you can see it's easy.**
+**The simplest demos below were deliberately written during presentation:) So you can see it's easy.** I have added them to this wiki for future reference.
 
 ```
 #X3D V4.0 utf8
