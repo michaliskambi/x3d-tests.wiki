@@ -50,7 +50,7 @@ Save this as `whatever.x3dv`, open in any X3D viewer ( https://www.web3d.org/x3d
 
 Phong:
 
-```
+```xml
 #X3D V4.0 utf8
 PROFILE Interchange
 
