@@ -1,3 +1,20 @@
+Table of Contents
+
+* [X3D talk](#x3d-talk)
+* [X3D intro](#x3d-intro)
+* [Differences: where glTF is minimalistic, X3D is not.](#differences-where-gltf-is-minimalistic-x3d-is-not)
+* [Things we added in X3D 4.0 (just some highlights of interest to glTF)](#things-we-added-in-x3d-40-just-some-highlights-of-interest-to-gltf)
+  * [PBR](#pbr)
+  * [Implementations that handle glTF](#implementations-that-handle-gltf)
+  * [Shadows](#shadows)
+  * [Unlit](#unlit)
+* [Things we plan](#things-we-plan)
+  * [IBL](#ibl)
+  * [Gamma](#gamma)
+  * [Binary](#binary)
+  * [Keeping consistent with glTF (in particular with regards to PBR features)](#keeping-consistent-with-gltf-in-particular-with-regards-to-pbr-features)
+
+
 # X3D talk
 
 - http://web3d.org/mailman/listinfo/x3d-public_web3d.org
