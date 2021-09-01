@@ -202,7 +202,7 @@ https://github.com/michaliskambi/x3d-tests/wiki/Converting-glTF-to-X3D#materials
 
 https://github.com/michaliskambi/x3d-tests/wiki/Converting-glTF-to-X3D#materials
 
-# We plan
+# Things we plan
 
 ## IBL
 
@@ -214,6 +214,12 @@ I can also describe existing X3D nodes for cubemaps. We'll use them to define IB
 
 Gamma correction statement in spec. Right now X3D leaves gamma correction decision up to the browser. See https://castle-engine.io/manual_gamma_correction.php , https://github.com/michaliskambi/x3d-tests/wiki/Gamma-correction-in-X3D-and-glTF , https://github.com/michaliskambi/x3d-tests/wiki/Gamma-Correction-in-Future-X3D .
 
-# Binary
+## Binary
 
 Binary format for per-vertex data, 100% compatible with glTF. With optional DRACO. Essentially glTF binary data should be also useful in X3D. https://github.com/michaliskambi/x3d-tests/wiki/Binary-meshes
+
+## Keeping consistent with glTF (in particular with regards to PBR features)
+
+- I heard during talk that glTF 2.0 metallic-roughness may be at some point deprecated, and we should look at specular-glossiness. TODO: Double-confirm to make sure.
+
+- Note that X3D spec should "stand on its own". We don't say just "do it like glTF" (well, temporarily we say that when it comes to PBR equations, but that's just temporary). In the long run, X3D just "happens to be compatible with glTF" because we made it in a consistent way. But not because it simply points to glTF and says "do it like in glTF".
