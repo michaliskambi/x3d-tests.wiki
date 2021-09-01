@@ -29,9 +29,8 @@ V4 (look at this version!)
 
 There are encodings -- XML and classic are most popular. 
 
-* I'm often using "classic" when I manually craft X3D in text editor. It's easiest read/write by humans.
-
-* Most (all?) X3D software can input/output at least XML encoding.
+* I'm often using "classic" when I manually craft X3D in text editor. It's easiest to read/write by humans. Many X3D tools supports it.
+* Pretty much all X3D-related software can input/output at least XML encoding.
 
 Here's a sample of X3D in class encoding. Basic nodes: `Shape`, `Appearance` etc.
 
