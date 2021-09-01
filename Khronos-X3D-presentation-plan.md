@@ -79,6 +79,18 @@ Simple properties to enable shadows on light sources.
 
 BTW I'm curious is shadows definition planned for glTF lights too. E.g. as part of KHR_lights_punctual .
 
+## Unlit
+
+https://www.web3d.org/specifications/X3Dv4Draft/ISO-IEC19775-1v4-CD/Part01/components/shape.html#UnlitMaterial
+
+Just emissive.
+
+https://github.com/michaliskambi/x3d-tests/wiki/Converting-glTF-to-X3D#materials
+
+> glTF materials specified with KHR_materials_unlit extension should be converted to X3D 4.0 UnlitMaterial. Note that baseColor/baseTexture are converted to X3D emissiveColor/emissiveTexture (we are inconsistent in naming here with glTF (base->emissive), because this is better: this color is really used like "emissive" and it allows for X3DOneSidedMaterialNode to have emissive* fields that are inherited by all materials).
+
+https://github.com/michaliskambi/x3d-tests/wiki/Converting-glTF-to-X3D#materials
+
 # We plan
 
 ## IBL
