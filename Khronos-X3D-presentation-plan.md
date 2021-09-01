@@ -1,0 +1,96 @@
+# X3D talk
+
+- http://web3d.org/mailman/listinfo/x3d-public_web3d.org
+- Weekly each Friday
+  https://www.web3d.org/calendar
+  https://www.web3d.org/calendar/x3d-graphics-working-group/2021-01-08t180000-2021-01-08t190000-2021-01-15t180000-2021-01
+
+You're all invited.
+
+# X3D intro
+
+X3D is an open standard for 3D models.
+
+royalty free,
+
+In many ways, it is similar to glTF, and has some similar goals. I will talk about it in a second.
+
+X3D format idea comes from VRML which comes from Inventor. A model is a collection of nodes (spec defines nodes), nodes have fields (all fields have a default value). X3D spec says what are the nodes and how to encode them in files.
+
+https://www.web3d.org/standards
+
+v4:
+https://www.web3d.org/x3dv4-public-working-draft
+http://www.web3d.org/specifications/X3Dv4Draft/ISO-IEC19775-1v4-WD3/
+
+There are encodings -- xml and classic are popular
+
+Here's a sample of X3d in xml encoding, Shape, Appearance etc.
+
+Here's the same in classic encoding. Most software uses XML encoding, classic encoding is just easier for humans, so I tend to use it.
+
+You can view X3D with lots of software, I use my view3dscene / CGE, and it reads both classic and xml.
+
+That's basically the end of X3D description. Now I'd have to describe to you over 100 X3D nodes :)
+
+Lots of nodes
+probably noone implements 100% (although FreeWRL is close)
+in practice, like 10 essential nodes, 20 common nodes.
+spec solution to chaos: profile, like interchange or immersive.
+
+# Differences: where gltF is minimalistic, x3d is not.
+
+Of course it means x3d is much bigger and more complicated spec, and harder to manage. It also means we have some more features.
+
+X3D has things for
+- volume rendering,
+  or sound,
+  or particle systems.
+  Probably not in glTF scope.
+
+- 2D textures
+  3D textures
+  cubemaps
+  custom shaders
+  (mine ext) composable shader effects
+  These may well be within glTF scope. E.g. lack of cubemaps meant that https://github.com/KhronosGroup/glTF/tree/master/extensions/2.0/Vendor/EXT_lights_image_based had to invent a way to define a cubemap within the extension.
+
+- x3d has also interactons!
+  sensors on touch, drag
+  sensors of visibillity
+
+- and scripting.
+- and audio.
+- and protos.
+
+# We did in X3D 4.0:
+
+## PBR
+
+In X3D 4.0 I added X3D nodes for PBR materials. With metallic-roughness model, deliberately very consistent with glTF 2.0,  but also consistent with existing X3D Phong materials. See https://github.com/michaliskambi/x3d-tests/wiki/X3D-version-4%3A-New-features-of-materials%2C-lights-and-textures
+
+## Implementations that handle glTF
+
+At least 3 implementations (Castle Game Engine, X3DOM, X_ITE) explore how to  convert glTF->X3D seamlessly. See https://github.com/michaliskambi/x3d-tests/wiki/Converting-glTF-to-X3D .
+
+## Shadows
+
+Simple properties to enable shadows on light sources.
+
+BTW I'm curious is shadows definition planned for glTF lights too. E.g. as part of KHR_lights_punctual .
+
+# We plan
+
+## IBL
+
+Image-based lighting, in a way consistent with glTF (here I'm interested about glTF plans, e.g. do you plan to incorporate EXT_lights_image_based or something else). See https://github.com/michaliskambi/x3d-tests/wiki/Image-Based-Lighting-(EnvironmentLight-node) .
+
+I can also describe existing X3D nodes for cubemaps. We'll use them to define IBL environment.
+
+## Gamma
+
+Gamma correction statement in spec. Right now X3D leaves gamma correction decision up to the browser. See https://castle-engine.io/manual_gamma_correction.php , https://github.com/michaliskambi/x3d-tests/wiki/Gamma-correction-in-X3D-and-glTF , https://github.com/michaliskambi/x3d-tests/wiki/Gamma-Correction-in-Future-X3D .
+
+# Binary
+
+Binary format for per-vertex data, 100% compatible with glTF. With optional DRACO. Essentially glTF binary data should be also useful in X3D. https://github.com/michaliskambi/x3d-tests/wiki/Binary-meshes
