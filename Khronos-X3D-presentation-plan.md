@@ -15,7 +15,11 @@ Royalty free.
 
 In many ways, it is similar to glTF, and has some similar goals. I will talk about it in a second.
 
-X3D format idea comes from VRML which comes from Inventor. A model is a collection of nodes (spec defines nodes), nodes have fields (all fields have a default value). X3D spec says what are the nodes and how to encode them in files.
+X3D format idea comes from VRML which comes from Inventor. 
+
+* A model is a collection of nodes (spec defines nodes), 
+* nodes have fields (all fields have a default value). 
+* X3D spec says what are the nodes and how to encode them in files.
 
 https://www.web3d.org/standards (look at nodes' spec)
 
@@ -23,11 +27,13 @@ V4 (look at this version!)
 - https://www.web3d.org/x3dv4-public-working-draft
 - http://www.web3d.org/specifications/X3Dv4Draft/ISO-IEC19775-1v4-WD3/
 
-There are encodings -- xml and classic are popular.
+There are encodings -- XML and classic are most popular. 
 
-Here's a sample of X3d in xml encoding, Shape, Appearance etc.
+* I'm often using "classic" when I manually craft X3D in text editor. It's easiest read/write by humans.
 
-Here's the same in classic encoding. Most software uses XML encoding, classic encoding is just easier for humans, so I tend to use it.
+* Most (all?) X3D software can input/output at least XML encoding.
+
+Here's a sample of X3D in class encoding. Basic nodes: `Shape`, `Appearance` etc.
 
 **The simplest demos below were deliberately written during presentation:) So you can see it's easy.**
 
