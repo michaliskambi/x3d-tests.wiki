@@ -104,42 +104,48 @@ You can view X3D with lots of software, I use my view3dscene / CGE, and it reads
 That's basically the end of X3D description. Now I'd have to describe to you over 100 X3D nodes :)
 
 Lots of nodes
-probably noone implements 100% (although FreeWRL is close)
-in practice, like 10 essential nodes, 20 common nodes.
-spec solution to chaos: profile, like interchange or immersive.
+* probably noone implements 100% (although FreeWRL is close).
+* in practice, like 10 essential nodes, 20 common nodes.
+* Spec solution to chaos: profiles. Like interchange or immersive. So, while authors cannot really expect that browsers implement "Full", but they can reasonably expect that almost all browsers support "interchange" or "interactive" or "immersive" profiles.
+
+Many X3D implementations. Both open-source and proprietary. Many platforms. Including WebGL/HTML5 (see [X3DOM](https://www.x3dom.org/), [X_ITE](https://github.com/create3000/x_ite/wiki))
 
 # Differences: where glTF is minimalistic, X3D is not.
 
 Of course it means X3D is much bigger and more complicated spec, and harder to manage. It also means we have some more features.
 
-X3D has things for
+X3D has features for (probably not in glTF scope) :
+
 - volume rendering,
-  or sound,
-  or particle systems.
-  Probably not in glTF scope.
+- 3D sound,
+- particle systems.
 
-- 2D textures
-  3D textures
-  cubemaps
-  custom shaders
-  (mine ext) composable shader effects
-  These may well be within glTF scope. E.g. lack of cubemaps meant that https://github.com/KhronosGroup/glTF/tree/master/extensions/2.0/Vendor/EXT_lights_image_based had to invent a way to define a cubemap within the extension.
+X3D has features for (may be well in glTF scope) :
 
-- x3d has also interactons!
-  sensors on touch, drag
-  sensors of visibillity
+- 2D textures (duh)
 
-- and scripting.
-- and audio.
-- and PROTOs
+- 3D textures http://www.web3d.org/specifications/X3Dv4Draft/ISO-IEC19775-1v4-WD3/Part01/components/texture3D.html
 
-    Define a new node from a composition of others.
+- cubemaps (including auto-generated ones) http://www.web3d.org/specifications/X3Dv4Draft/ISO-IEC19775-1v4-WD3/Part01/components/environmentalTexturing.html
 
-- ROUTEs, as a flexible to design "how one thing affects another". 
+    These may well be within glTF scope. E.g. lack of cubemaps meant that https://github.com/KhronosGroup/glTF/tree/master/extensions/2.0/Vendor/EXT_lights_image_based had to invent a way to define a cubemap within the extension.
 
-    Animations in X3D are a composition of `TimeSensor` + interpolator + anything that receives updates. See https://castle-engine.io/x3d_implementation_interpolation.php . 
+- custom shaders http://www.web3d.org/specifications/X3Dv4Draft/ISO-IEC19775-1v4-WD3/Part01/components/shaders.html
 
-    E.g. you can do texture coordinate interpolation (not in glTF), without the X3D spec needing to define it explicitly. X3D just says "use these nodes, and connect in any way you want".
+    - (mine extension to shaders) composable shader effects https://castle-engine.io/compositing_shaders.php
+
+
+- X3D has also interactons
+
+    - sensors on touch, drag
+    - sensors of visibillity
+
+- X3D has also 
+    - scripting inside X3D
+    - PROTOs. Define a new node from a composition of others.
+    - ROUTEs, as a flexible way to design "how one thing affects another". 
+        Animations in X3D are a composition of `TimeSensor` + interpolator + anything that receives updates. See https://castle-engine.io/x3d_implementation_interpolation.php . 
+        E.g. you can do texture coordinate interpolation (not in glTF), without the X3D spec needing to define it explicitly. X3D just says "use these nodes, and connect in any way you want".
 
 - DEF / USE 
 
@@ -163,13 +169,12 @@ Transform {
 }
 ```
 
-# We did in X3D 4.0 (just some highlights of interest to glTF)
+# Things we added in X3D 4.0 (just some highlights of interest to glTF) 
 
 (Emphasis: look at X3D 4.0 spec, 
 https://www.web3d.org/x3dv4-public-working-draft
 http://www.web3d.org/specifications/X3Dv4Draft/ISO-IEC19775-1v4-WD3/
 )
-
 
 ## PBR
 
