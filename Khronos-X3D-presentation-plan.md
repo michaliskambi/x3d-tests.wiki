@@ -38,9 +38,9 @@ probably noone implements 100% (although FreeWRL is close)
 in practice, like 10 essential nodes, 20 common nodes.
 spec solution to chaos: profile, like interchange or immersive.
 
-# Differences: where gltF is minimalistic, x3d is not.
+# Differences: where glTF is minimalistic, X3D is not.
 
-Of course it means x3d is much bigger and more complicated spec, and harder to manage. It also means we have some more features.
+Of course it means X3D is much bigger and more complicated spec, and harder to manage. It also means we have some more features.
 
 X3D has things for
 - volume rendering,
@@ -61,7 +61,15 @@ X3D has things for
 
 - and scripting.
 - and audio.
-- and protos.
+- and PROTOs
+
+    Define a new node from a composition of others.
+
+- ROUTEs, as a flexible to design "how one thing affects another". 
+
+    Animations in X3D are a composition of `TimeSensor` + interpolator + anything that receives updates. See https://castle-engine.io/x3d_implementation_interpolation.php . 
+
+    E.g. you can do texture coordinate interpolation (not in glTF), without the X3D spec needing to define it explicitly. X3D just says "use these nodes, and connect in any way you want".
 
 # We did in X3D 4.0:
 
