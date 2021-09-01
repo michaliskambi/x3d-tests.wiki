@@ -2,8 +2,8 @@
 
 - http://web3d.org/mailman/listinfo/x3d-public_web3d.org
 - Weekly each Friday
-  https://www.web3d.org/calendar
-  https://www.web3d.org/calendar/x3d-graphics-working-group/2021-01-08t180000-2021-01-08t190000-2021-01-15t180000-2021-01
+    - https://www.web3d.org/calendar
+    - https://www.web3d.org/calendar/x3d-graphics-working-group/2021-01-08t180000-2021-01-08t190000-2021-01-15t180000-2021-01
 
 You're all invited.
 
