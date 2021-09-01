@@ -11,23 +11,88 @@ You're all invited.
 
 X3D is an open standard for 3D models.
 
-royalty free,
+Royalty free.
 
 In many ways, it is similar to glTF, and has some similar goals. I will talk about it in a second.
 
 X3D format idea comes from VRML which comes from Inventor. A model is a collection of nodes (spec defines nodes), nodes have fields (all fields have a default value). X3D spec says what are the nodes and how to encode them in files.
 
-https://www.web3d.org/standards
+https://www.web3d.org/standards (look at nodes' spec)
 
-v4:
-https://www.web3d.org/x3dv4-public-working-draft
-http://www.web3d.org/specifications/X3Dv4Draft/ISO-IEC19775-1v4-WD3/
+V4 (look at this version!)
+- https://www.web3d.org/x3dv4-public-working-draft
+- http://www.web3d.org/specifications/X3Dv4Draft/ISO-IEC19775-1v4-WD3/
 
-There are encodings -- xml and classic are popular
+There are encodings -- xml and classic are popular.
 
 Here's a sample of X3d in xml encoding, Shape, Appearance etc.
 
 Here's the same in classic encoding. Most software uses XML encoding, classic encoding is just easier for humans, so I tend to use it.
+
+**The simplest demos below were deliberately written during presentation:) So you can see it's easy.**
+
+```
+#X3D V4.0 utf8
+PROFILE Interchange
+
+Shape {
+  appearance Appearance {
+    material PhysicalMaterial {
+      baseColor 1 1 0
+    }
+  }
+  geometry Sphere {
+  }
+}
+```
+
+Save this as `whatever.x3dv`, open in any X3D viewer ( https://www.web3d.org/x3d/content/X3dResources.html ) , I was using view3dscene for presentation ( https://castle-engine.io/view3dscene.php ).
+
+Phong:
+
+```
+#X3D V4.0 utf8
+PROFILE Interchange
+
+Shape {
+  appearance Appearance {
+    material Material {
+      diffuseColor 1 1 0
+    }
+  }
+  geometry Sphere {
+  }
+}
+```
+
+All the nodes and fields meaning -- see X3D specs.
+
+In XML encoding it is:
+
+```
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE X3D PUBLIC "ISO//Web3D//DTD X3D 4.0//EN" "http://www.web3d.org/specifications/x3d-4.0.dtd">
+<X3D profile="Interchange" version="4.0"
+     xmlns:xsd="http://www.w3.org/2001/XMLSchema-instance"
+     xsd:noNamespaceSchemaLocation="http://www.web3d.org/specifications/x3d-4.0.xsd">
+<head>
+	<meta name="generator" content="view3dscene, https://castle-engine.io/view3dscene.php" />
+	<meta name="source" content="anchor_test.x3dv" />
+</head>
+<Scene>
+	<Shape>
+		<Appearance>
+			<Material
+				diffuseColor="1 1 0" />
+		</Appearance>
+		<Sphere />
+	</Shape>
+</Scene>
+</X3D>
+```
+
+(Save as `whatever.x3d`)
+
 
 You can view X3D with lots of software, I use my view3dscene / CGE, and it reads both classic and xml.
 
@@ -70,6 +135,28 @@ X3D has things for
     Animations in X3D are a composition of `TimeSensor` + interpolator + anything that receives updates. See https://castle-engine.io/x3d_implementation_interpolation.php . 
 
     E.g. you can do texture coordinate interpolation (not in glTF), without the X3D spec needing to define it explicitly. X3D just says "use these nodes, and connect in any way you want".
+
+- DEF / USE 
+
+```
+#X3D V4.0 utf8
+PROFILE Interchange
+
+DEF aaaa Shape {
+  appearance Appearance {
+    material Material {
+      diffuseColor 1 1 0
+    }
+  }
+  geometry Sphere {
+  }
+}
+
+Transform {
+  translation 4 0 0
+  children USE aaaa
+}
+```
 
 # We did in X3D 4.0 (just some highlights of interest to glTF)
 
