@@ -71,7 +71,13 @@ X3D has things for
 
     E.g. you can do texture coordinate interpolation (not in glTF), without the X3D spec needing to define it explicitly. X3D just says "use these nodes, and connect in any way you want".
 
-# We did in X3D 4.0:
+# We did in X3D 4.0 (just some highlights of interest to glTF)
+
+(Emphasis: look at X3D 4.0 spec, 
+https://www.web3d.org/x3dv4-public-working-draft
+http://www.web3d.org/specifications/X3Dv4Draft/ISO-IEC19775-1v4-WD3/
+)
+
 
 ## PBR
 
