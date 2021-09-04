@@ -52,6 +52,14 @@ This is an attempt at explaining the "gamma correction" issue better. See also m
     }
     ```
 
+    Or, to avoid confusing "gamma correction" term (see https://github.com/michaliskambi/x3d-tests/issues/5 ) maybe:
+
+    ```
+    Environment {
+      SFString renderingColorSpace "DEFAULT" # ["DEFAULT", "UNTRANSFORMED", "LINEAR"]
+    }
+    ```
+
     Where "DEFAULT" == browser-specific behavior.
 
     So it is not a perfect solution (because we avoid specifying the default), but it allows authors to force/disable gamma correction if desired.
