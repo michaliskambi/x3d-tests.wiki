@@ -2,17 +2,17 @@ This is an attempt at explaining the "gamma correction" issue better. See also m
 
 1. "Gamma correction" in the context of 3D rendering is important to make lighting calculations correct.
 
-2. Your monitor typically "distorts" the colors.
+2. Your monitor typically "transforms" the colors. The details of this transformation are in [[Gamma correction in X3D and glTF]] and resources linked from it.
 
-     2.1. When you take a photo with a camera, or when you prepare an image in GIMP/Photoshop/Paint etc., you counteract this distortion, by making the RBG values "inversely distorted". So the RGB values in images like PNG/JPG *do not* correspond to physical values. They don't even "map linearly" to physical values, because the "distortion" is non-linear.
+     2.1. When you take a photo with a camera, or when you prepare an image in GIMP/Photoshop/Paint etc., you counteract this transformation, by making the RBG values transformed in the inverse way. So the RGB values in images like PNG/JPG *do not* correspond to physical values. They don't even "map linearly" to physical values, because the "transformation" is non-linear.
 
     2.2. To use the image as a texture (that multiplies e.g. the "diffuse" light factor), you need to get back physical value from images. Only then you can sum and multiply these values in a way that is physically correct.
 
-    2.3. And at the end, once lighting calculations are done, you should again "inversely distort" the final color, because it has to be displayed on a computer screen.
+    2.3. And at the end, once lighting calculations are done, you should again "inversely transform" the final color, because it has to be displayed on a computer screen, that will transform it..
 
    The points 2.2. and 2.3. are something that has to be implemented in a renderer in order to claim it "supports gamma correction". It's actually fairly easy, again I refer you to https://github.com/michaliskambi/x3d-tests/wiki/Gamma-correction-in-X3D-and-glTF .
 
-3. The "distortion" I talk about above is actually just component-wise power operation with a constant exponent. That is, "output = pow(input, CONSTANT)" or (inverse) "output = pow(input, 1 / CONSTANT)".
+3. The "transformation" I talk about above is actually just component-wise power operation with a constant exponent. That is, "output = pow(input, CONSTANT)" or (inverse) "output = pow(input, 1 / CONSTANT)".
 
 4. In a perfect world, the point 2.2. above is implemented knowing the exact CONSTANT of the monitor where the image was prepared (authored) or the camera used to capture a photo. In practice, using the "CONSTANT = 2.2" is good enough, as it is so common.
 
