@@ -52,7 +52,7 @@ This is an attempt at explaining the "gamma correction" issue better. See also m
     }
     ```
 
-    Or, to avoid confusing "gamma correction" term (see https://github.com/michaliskambi/x3d-tests/issues/5 ) maybe:
+    Or, to avoid confusing "gamma correction" term (see https://github.com/michaliskambi/x3d-tests/issues/5 ) maybe (inspired by [Unity naming](https://docs.unity3d.com/Manual/LinearRendering-LinearOrGammaWorkflow.html)):
 
     ```
     Environment {
