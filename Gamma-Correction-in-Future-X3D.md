@@ -60,7 +60,10 @@ This is an attempt at explaining the "gamma correction" issue better. See also m
     }
     ```
 
-    Where "DEFAULT" == browser-specific behavior.
+    Where
+    * `DEFAULT` - browser-specific behavior (equivalent to `UNTRANSFORMED` or `LINEAR`, dependent on browser)
+    * `UNTRANSFORMED` - ignore the issues in this document and [[Gamma correction in X3D and glTF]]. Browser uses the values from textures without applying any conversion from sRGB to linear space. Then it puts the final colors values into framebuffer, without making a convertion from linear to monitor color space.
+    * `LINEAR` - perform the gamma correct-rendering described in this document and [[Gamma correction in X3D and glTF]]. Browser transforms texture colors into linear space (by using sRGB texture format or applying the approximate conversion explicitly in shaders), and at the end transforms resulting colors into monitor space (by using sRGB framebuffer format or applying the approximate conversion explicitly in shaders).
 
     So it is not a perfect solution (because we avoid specifying the default), but it allows authors to force/disable gamma correction if desired.
 
