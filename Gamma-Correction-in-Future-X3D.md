@@ -61,8 +61,14 @@ This is an attempt at explaining the "gamma correction" issue better. See also m
     ```
 
     Where
-    * `DEFAULT` - browser-specific behavior (equivalent to `UNTRANSFORMED` or `LINEAR`, dependent on browser)
+    * `DEFAULT` - browser-specific behavior. 
+
+        This may be equivalent to `UNTRANSFORMED` or `LINEAR`. The X3D browser may also use browser-specific heuristic to decide whether to do gamma correction or not. E.g. browser can look at declared X3D version. 
+
+        [Castle Game Engine / view3dscene](https://castle-engine.io/manual_gamma_correction.php) by default use gamma correction on PBR materials. Despite gamma being unrelated to PBR or Phong lighting model choice, but it in practice reflects authors expectations -- authors of older models with Phong do not expect gamma. Of course one can (and should) request to just "always use gamma corection" (or PBR, Phong, unlit materials) or never.
+
     * `UNTRANSFORMED` - ignore the issues in this document and [[Gamma correction in X3D and glTF]]. Browser uses the values from textures without applying any conversion from sRGB to linear space. Then it puts the final colors values into framebuffer, without making a convertion from linear to monitor color space.
+
     * `LINEAR` - perform the gamma correct-rendering described in this document and [[Gamma correction in X3D and glTF]]. Browser transforms texture colors into linear space (by using sRGB texture format or applying the approximate conversion explicitly in shaders), and at the end transforms resulting colors into monitor space (by using sRGB framebuffer format or applying the approximate conversion explicitly in shaders).
 
     So it is not a perfect solution (because we avoid specifying the default), but it allows authors to force/disable gamma correction if desired.
