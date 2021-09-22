@@ -69,7 +69,11 @@ See https://github.com/michaliskambi/x3d-tests/tree/master/pbr/environment_light
       SFNode  [in,out]  specularTexture  NULL  [X3DEnvironmentTextureNode]
     }
     ```
-    TODO: I'd like the know the glTF folks rationale behind having coefficients. Both seem to make sense to make (and `diffuseTexture` approach seems more common, but `diffuseCoefficients` much better). 
+* I'd like the know the glTF folks rationale behind having coefficients. Both seem to make sense to make (and `diffuseTexture` approach seems more common, but `diffuseCoefficients` much better). 
+
+    See new glTF IBL proposal: https://github.com/KhronosGroup/glTF/pull/1956
+
+    Answer from Richard: "I think it will settle on having the option of providing either or both of SH coefficients and cubemap texture."
 
 * Note that glTF has additional field `rotation`. Do we need it, or is this case handled OK by just transforming the light node?
 
