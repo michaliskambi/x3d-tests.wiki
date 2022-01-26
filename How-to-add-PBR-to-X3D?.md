@@ -81,6 +81,9 @@ Lights in glTF:
 
     * https://github.com/KhronosGroup/glTF/tree/master/extensions/2.0/Vendor/EXT_lights_image_based . This defines image-based lights. Yeah, basically some numbers and a cubemap (which we can already express in X3D). 
 
+    * There is also PR with newer [
+KHR_lights_environment](https://github.com/KhronosGroup/glTF/pull/1956).
+
 What do we do in X3D?
 
 * It would be best if lights from https://github.com/KhronosGroup/glTF/tree/master/extensions/2.0/Khronos/KHR_lights_punctual would be compatible with existing X3D lights. This means that we can have (the same!) lights shining on both Phong `Material` shapes, and PBR `PhysicalMaterial` shapes. Don agrees that it's important that *the same* light nodes work for both light models.
