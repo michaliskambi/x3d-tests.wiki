@@ -26,13 +26,21 @@ See https://github.com/michaliskambi/x3d-tests/tree/master/pbr/environment_light
 
 - Because it's a much better name :) 
 
-    The point is not to define environment by textures (in fact, `diffuseCoefficients`, consistent with glTF extension for IBL, means that you *do not* define diffuse light by textures). The point is that this light shines from "all around" the shape, like a sphere with infinite radius surrounding the shape.
+    _Image-based light_ name would emphasize that it's a light defined by textures. Which is not really the crucial idea behind this. In fact, `diffuseCoefficients`, consistent with glTF extension for IBL, means that you *do not have to* define diffuse light by textures.
 
-- Timo Sturm paper also proposed `PhysicalEnvironmentLight`. We drop `Physical` prefix, because it is not only for PBR (not only for `PhysicalMaterial`). It can work with Phong (`Material`) as well.
+    _Environment light_ emphasizes that it's a light that shines from all possible directions, like a sphere with infinite radius surrounding the shape. This is the main idea of this light.
 
-- Also it is consistent with how X3D refers to cubemaps, calling them "environment textures" all around. So calling this an "environment light" is consistent.
+- Also using the word _environment_ is consistent with how X3D refers to cubemaps, calling them "environment textures" all around. So calling this an "environment light" means that our usage of term "environment" is consistent.
 
-- Downside: well, some people are just familiar with the term "image-based lighting" more. And glTF also calls it that way.
+- Timo Sturm paper also proposed name `PhysicalEnvironmentLight`. We just drop `Physical` prefix, because it is not only for PBR (not only for `PhysicalMaterial`). It can work with Phong (`Material`) as well.
+
+- What is glTF doing? They also hesitate about it, but it seems that "environment" wins:
+
+    - Older extension for this is called [EXT_lights_image_based](https://github.com/KhronosGroup/glTF/tree/main/extensions/2.0/Vendor/EXT_lights_image_based)
+
+    - Newer extension for this (work in progress) is called [KHR_lights_environment](https://github.com/KhronosGroup/glTF/pull/1956)
+
+- Downside: We realize some people are just familiar with the term "image-based lighting" more. 
 
 ## Design goals
 
