@@ -6,7 +6,17 @@ Title: Physically based rendering (PBR) in X3D 4, using glTF with X3D 4
 
 Time: ~45 mins talk + 15 min for QA
 
-## Short Synopsis
+## Summary
+
+We will go over the new features in X3D 4 related to materials, lighting and textures. These include 
+
+- physically based rendering, 
+- normal maps, 
+- more ways to affect materials by textures, 
+- close alignment with PBR in glTF,
+- upcoming work: environment light.
+
+## Short Plan
 
 - Overview of X3D
 - Materials in X3D 4: unlit, PBR, Phong
@@ -17,7 +27,7 @@ Time: ~45 mins talk + 15 min for QA
 - Strategy to express glTF concepts, in particular PBR, using X3D
 - Example: export Blender -> glTF, inline in X3D
 
-## Full Synopsis
+## Full Plan
 
 - Overview of important X3D concepts
 
