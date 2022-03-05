@@ -4,7 +4,7 @@ March 29 (Tuesday)
 
 Title: Physically based rendering (PBR) in X3D 4, using glTF with X3D 4
 
-Time: 40 mins talk + 20 min
+Time: ~45 mins talk + 15 min for QA
 
 ## Short Synopsis
 
