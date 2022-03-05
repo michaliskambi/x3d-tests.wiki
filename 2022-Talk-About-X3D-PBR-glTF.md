@@ -1,5 +1,3 @@
-# 2022 Talk About X3D PBR glTF
-
 March 29 (Tuesday)
 
 Title: Physically based rendering (PBR) in X3D 4, using glTF with X3D 4
