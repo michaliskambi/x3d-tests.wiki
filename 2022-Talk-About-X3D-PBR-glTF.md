@@ -16,7 +16,7 @@ We will go over the new features in X3D 4 related to materials, lighting and tex
 - close alignment with PBR in glTF,
 - upcoming work: environment light.
 
-I will make this a practical session: for everything that I'll describe, I'll also show how to actually write it in X3D, and render using Castle Game Engine / view3dscene.
+I will make this a practical session: for everything that I'll describe, I'll also show how to actually write it in X3D, and render using [Castle Game Engine](https://castle-engine.io/) / [view3dscene](https://castle-engine.io/view3dscene.php).
 
 ## Short Plan
 
@@ -41,14 +41,14 @@ I will make this a practical session: for everything that I'll describe, I'll al
 - Materials in X3D 4
 
     3 possible material nodes in X3D 4:
-    - UnlitMaterial
-    - PhysicalMaterial
-    - Material
+    - [UnlitMaterial](https://www.web3d.org/specifications/X3Dv4Draft/ISO-IEC19775-1v4-CD1/Part01/components/shape.html#UnlitMaterial)
+    - [PhysicalMaterial](https://www.web3d.org/specifications/X3Dv4Draft/ISO-IEC19775-1v4-CD1/Part01/components/shape.html#PhysicalMaterial)
+    - [Material](https://www.web3d.org/specifications/X3Dv4Draft/ISO-IEC19775-1v4-CD1/Part01/components/shape.html#Material)
 
     For all materials:
-    - all their parameters can be affected by textures, e.g. diffuseColor and diffuseTexture
+    - all their parameters can be affected by textures, e.g. `diffuseColor` and `diffuseTexture`
     - all material types have a normal texture
-    - all material types have emissive
+    - all material types have `emissive`
     - all material types have transparency
 
     UnlitMaterial:
@@ -69,9 +69,9 @@ I will make this a practical session: for everything that I'll describe, I'll al
 - Lights:
 
     Same lights as you know from X3D 3:
-    - PointLight
-    - SpotLight
-    - DirectionalLight
+    - [PointLight](https://www.web3d.org/specifications/X3Dv4Draft/ISO-IEC19775-1v4-CD1/Part01/components/lighting.html#PointLight)
+    - [SpotLight](https://www.web3d.org/specifications/X3Dv4Draft/ISO-IEC19775-1v4-CD1/Part01/components/lighting.html#SpotLight)
+    - [DirectionalLight](https://www.web3d.org/specifications/X3Dv4Draft/ISO-IEC19775-1v4-CD1/Part01/components/lighting.html#DirectionalLight)
 
     But now with unbounded intensity.
 
