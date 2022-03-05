@@ -16,6 +16,8 @@ We will go over the new features in X3D 4 related to materials, lighting and tex
 - close alignment with PBR in glTF,
 - upcoming work: environment light.
 
+I will make this a practical session: for everything that I'll describe, I'll also show how to actually write it in X3D, and render using Castle Game Engine / view3dscene.
+
 ## Short Plan
 
 - Overview of X3D
