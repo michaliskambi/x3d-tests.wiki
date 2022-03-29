@@ -250,7 +250,7 @@ when material field is NULL, it is always, 100% cases, equivalent to "UnlitMater
 
 https://github.com/KhronosGroup/glTF/tree/master/extensions/2.0/Khronos/KHR_materials_unlit . I can guess they reached the same conclusions as me, while writing spec and implementing.
 
-Athough their definition of it is has weird naming for fields ("unlit" material ignores "emissiveColor", OTOH it uses "baseColor" (for a purpose other than standard material)). In X3D we can do better.
+Athough their definition of it is has weird naming for fields ("unlit" material uses "baseColor" (for a purpose other than standard material); the "emissiveColor" is summed with "baseColor" -- although it wasn't clear earlier, and it seems some browsers just ignored `emissiveColor` for unlit material). In X3D we can do it better/simpler.
 
 Note that unlit material in glTF is affected by the vertex color (like our `Color`/`ColorRGBA`). So it's a good thing we addressed it above.
 
