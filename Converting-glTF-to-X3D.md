@@ -23,13 +23,13 @@ This document reflects my (Michalis) experience of implementing glTF in [Castle 
 
 And I wanted to have lots of glTF features: [Physically-Based Rendering, animations (skinned and not skinned), lights, cameras etc.](https://castle-engine.io/creating_data_model_formats.php#section_gltf).
 
-The unit that implements the conversion is here: [X3DLoadInternalGltf source code](https://github.com/castle-engine/castle-engine/blob/master/src/x3d/x3dloadinternalgltf.pas). If anything in this is not clear, just go there and read the actual source.
+The unit that implements the conversion is here: [X3DLoadInternalGltf source code](https://github.com/castle-engine/castle-engine/blob/master/src/scene/load/x3dloadinternalgltf.pas). If anything in this is not clear, just go there and read the actual source.
 
 I welcome feedback from other browsers about how they implement glTF. I have collected some information in [[Binary meshes]] about some X3DOM parts. You can write e.g. on [x3d-public mailing list](http://web3d.org/mailman/listinfo/x3d-public_web3d.org) and I will try to incorporate it here.
 
 Two most important accompanying documents for this:
 - glTF 2.0 specification: https://github.com/KhronosGroup/glTF/tree/master/specification/2.0
-- X3D 3.3 specification (description of nodes): https://www.web3d.org/documents/specifications/19775-1/V3.3/Part01/Architecture.html
+- X3D 4.0 specification (description of nodes): https://www.web3d.org/specifications/X3Dv4Draft/ISO-IEC19775-1v4-CD1/
 
 # Who is this document for?
 
@@ -70,11 +70,17 @@ glTF samplers that animate transformations with `Linear` interpolation can be ex
 
 glTF samplers that animate transformations with `Step` or `CubicSpline` could be expressed in X3D:
 
-- By simulating them using  existing X3D linear interpolation. For `Step`, you can just duplicate appropriate keys and values. For `CubicSpline`, you would calculate a number of values in-between to approximate the curve e.g. by 10 points.
+- By simulating them using  existing X3D linear interpolation. 
 
-- Alternatively, we may add a field to X3D interpolators like `mode` to specify it ([`LINEAR`, `STEP`, `CUBIC_SPLINE`]). This would be more efficient.
+    - For `Step`, you can just duplicate appropriate keys and values. It's not efficient (you'll have 2x more time points), but it is correct.
+    - For `CubicSpline`, you can calculate a number of values in-between to approximate the curve e.g. by 10 points. This means you'll have more time points, and it is not fully precise (you'll approximate curve by a number of points), but in practice it works well for typical models.
 
-For now, _Castle Game Engine_ ignores `Step` interpolators, and approximates `CubicSpline` by a `Linear`.
+- Or add a field to X3D interpolators like `mode` to specify mode as [`LINEAR`, `STEP`, `CUBIC_SPLINE`]. This is more efficient, and CGE is going in this direction.
+
+For now, _Castle Game Engine_ 
+
+- approximates `CubicSpline` by a `Linear` with more points (to simulate a curve).
+- we have interpolators `mode` to express `STEP` or `LINEAR`. (TODO: but this `mode` is not yet exposed to X3D authors, for internal CGE reasons -- we will fix it :) )
 
 # Extras (metadata)
 
@@ -114,7 +120,9 @@ For example this glTF:
 
 glTF node with a camera translates into X3D `OrthoViewpoint` or `Viewpoint` node wrapped in `Transform`. This is mostly straightforward.
 
-X3D `Viewpoint.FieldOfView` is glTF `Camera.Perspective.YFov / 2`.
+X3D `Viewpoint.FieldOfView` is equal to glTF `Camera.Perspective.YFov`. 
+
+Remember when converting that the default X3D `Viewpoint.position` is `0 0 10`, for glTF camera you want to set it to `0 0 0`.
 
 glTF says that the "+Y is up", which means that e.g. gravity should work in -Y direction, regardless of the camera node transformation. But in X3D, the transformation of `X3DViewpointNode` changes the gravity vector. This can be solved by
 
@@ -128,9 +136,16 @@ glTF says that the "+Y is up", which means that e.g. gravity should work in -Y d
 
 - **glTF materials specified with [KHR_materials_unlit](https://github.com/KhronosGroup/glTF/tree/master/extensions/2.0/Khronos/KHR_materials_unlit) extension** should be converted to X3D 4.0 `UnlitMaterial`. Note that `baseColor/baseTexture` are converted to X3D `emissiveColor/emissiveTexture` (we are inconsistent in naming here with glTF (base->emissive), because this is better: this color is really used like "emissive" and it allows for `X3DOneSidedMaterialNode` to have `emissive*` fields that are inherited by all materials).
 
-- **glTF materials specified with [KHR_materials_pbrSpecularGlossiness](https://github.com/KhronosGroup/glTF/tree/master/extensions/2.0/Khronos/KHR_materials_pbrSpecularGlossiness) extension** *cannot* for now be reliably converted to a standard X3D node. This is a possible candidate for future X3D versions. For now, you can handle them by converting to _pbrMetallicRoughness_ coefficients, but this is far from perfect. My [X3DLoadInternalGltf source code](https://github.com/castle-engine/castle-engine/blob/master/src/x3d/x3dloadinternalgltf.pas) has some code to convert them, but only on CPU at loading (so textures with SpecularGlossiness coefficients are ignored, which breaks the look of some models).
+- **glTF materials specified with [KHR_materials_pbrSpecularGlossiness](https://github.com/KhronosGroup/glTF/tree/master/extensions/2.0/Khronos/KHR_materials_pbrSpecularGlossiness) extension** *cannot* for now be reliably converted to a standard X3D node. You can handle them by converting to _pbrMetallicRoughness_ coefficients, but this is far from perfect. My [X3DLoadInternalGltf source code](https://github.com/castle-engine/castle-engine/blob/master/src/scene/load/x3dloadinternalgltf.pas) has some code to convert them, but only on CPU at loading (so textures with SpecularGlossiness coefficients are ignored, which breaks the look of some models).
 
     X3DOM has a little different variant of `PhysicalMaterial` that seems to account for specular/glossiness, judging from field names in the example on [[Binary meshes]].
+
+    glTF is backing off from `KHR_materials_pbrSpecularGlossiness`, recommending instead [KHR_materials_specular](https://github.com/KhronosGroup/glTF/tree/main/extensions/2.0/Khronos/KHR_materials_specular)
+
+- We plan to introduce in X3D `PhysicalMaterial` additional fields to support features consistent with glTF PBR extensions. There are 6 PBR extensions relevant now, see 
+
+     - https://www.khronos.org/news/press/new-gltf-extensions-raise-the-bar-on-3d-asset-visual-realism
+     - https://www.khronos.org/news/press/khronos-releases-wave-of-new-gltf-pbr-3d-material-capabilities
 
 # Gamma Correction
 
@@ -157,11 +172,13 @@ Future X3D specification may address this.
 
 glTF allows to specify `alphaMode` which forces the author to explicitly choose alpha treatment: opaque, blend, mask (alpha-test).
 
-X3D 4 now includes the `Appearance.alphaMode` field to express it.
+X3D 4 now includes the `Appearance.alphaMode` field to express it too. 
 
-This is a great feature IMHO, because auto-detecting this unavoidably fails in some complicated situations. X3D 3 specification didn't say how to decide whether you use blending or alpha-testing. While some cases are easy to auto-detect (if `Material.transparency` is `0.75` that you probably want blending), other cases are harder (need to analyze the texture contents to differentiate from yes/no alpha channel and smooth alpha channel; and what do you do in case multiple textures (using `MultiTexture` or various texture slots) indicating different blending?).
+I very encourage all browsers to implement it.
 
-In _Castle Game Engine_ we have a solution for this [Appearance.alphaMode](https://castle-engine.io/x3d_implementation_shape_extensions.php#section_ext_alpha_channel). It's generally useful, and it allows to express glTF `alphaMode` in a straightforward fashion. It is now being added to X3D 4.0 specification as `Appearance.alphaMode`, and we encourage all browsers to implement it.
+This is a great feature IMHO, because auto-detecting this unavoidably fails in some complicated situations. X3D 3 specification didn't say how to decide whether you use blending or alpha-testing. While some cases are easy to auto-detect (if `Material.transparency` is `0.75` then you probably want blending), other cases are harder (need to analyze the texture contents to differentiate from yes/no alpha channel and smooth alpha channel; and what do you do in case multiple textures (using `MultiTexture` or various texture slots) indicating different blending?).
+
+In _Castle Game Engine_ we also had an older solution to this, `Appearance.alphaChannel`. It is not deprecated in favor of X3D 4 standard `Appearance.alphaMode`.
 
 # alphaCutoff
 
@@ -196,7 +213,19 @@ There are various possible ways to reconcile this.
 
 * In _Castle Game Engine_ I introduced [flipVertically](https://castle-engine.io/x3d_implementation_texturing_extensions.php#section_flip_vertically) field for this purpose. It is set to `TRUE` for all texture nodes created when importing glTF. This allows me to forget about this problem later (in shader code), and I don't need to process texture coordinates. I only need to flip image vertically at loading, which can be done in zero time (because many graphic formats, like PNG, actually already store the data from bottom to top).
 
-* X3DOM just flips the Y texture coordinate in the shader for `PhysicalMaterial`. This is simple, but it also assumes that `PhysicalMaterial` always comes from glTF model.
+* X3DOM just flips the Y texture coordinate in the shader for `PhysicalMaterial`. This is simple, but it also assumes that `PhysicalMaterial` always comes from glTF model. Which is not true for X3D 4, `PhysicalMaterial` "stands on its own" -- X3D authors may use it, independently from glTF.
+
+* You could also use `TextureTransform` to achieve this, i.e. flip texture coordinates.
+
+    ```
+    appearance Appearance {
+      textureTransform TextureTransform {
+        translation 0 -1
+        scale 1 -1
+      }
+      ...
+    ```
+
 
 # Skinned mesh animation
 
