@@ -178,7 +178,7 @@ I very encourage all browsers to implement it.
 
 This is a great feature IMHO, because auto-detecting this unavoidably fails in some complicated situations. X3D 3 specification didn't say how to decide whether you use blending or alpha-testing. While some cases are easy to auto-detect (if `Material.transparency` is `0.75` then you probably want blending), other cases are harder (need to analyze the texture contents to differentiate from yes/no alpha channel and smooth alpha channel; and what do you do in case multiple textures (using `MultiTexture` or various texture slots) indicating different blending?).
 
-In _Castle Game Engine_ we also had an older solution to this, `Appearance.alphaChannel`. It is not deprecated in favor of X3D 4 standard `Appearance.alphaMode`.
+In _Castle Game Engine_ we also had an older solution to this, `Appearance.alphaChannel`. It is now deprecated in favor of X3D 4 standard `Appearance.alphaMode`.
 
 # alphaCutoff
 
