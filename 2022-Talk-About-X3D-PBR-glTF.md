@@ -1,8 +1,12 @@
-March 29 (Tuesday)
-
 Title: Physically based rendering (PBR) in X3D 4, using glTF with X3D 4
 
+**Watch the recorded webinar here: https://www.youtube.com/watch?v=iQ0s1V37tAw**
+
+March 29 (Tuesday)
+
 Time: ~45 mins talk + 15 min for QA
+
+Register on https://www.web3d.org/pbr-x3d4-using-gltf
 
 ## Summary
 
@@ -49,17 +53,17 @@ I will make this a practical session: for everything that I'll describe, I'll al
     - all material types have `emissive`
     - all material types have transparency
 
-    UnlitMaterial:
+    `UnlitMaterial`:
     - Nothing more.
     - Just emissive (color and texture).
     - Calculation ignores lighting, and is expected to be optimized.
 
-    Material:
+    `Material`:
     - Phong lighting model.
     - Backward-compatible with X3D 3.
     - Parameters: ambient, diffuse, specular, shininess, occlusion
 
-    PhysicaMaterial:
+    `PhysicalMaterial`:
     - PBR lighting model, compatible with glTF 2.0 PBR metallic-roughness model.
     - Parameters: base, metallic, roughness, occlusion
     - Note: common metallicRoughnessTexture to parametrize both metallic-roughness, like glTF.
