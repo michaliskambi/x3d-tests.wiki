@@ -80,7 +80,7 @@ glTF samplers that animate transformations with `Step` or `CubicSpline` could be
 For now, _Castle Game Engine_ 
 
 - approximates `CubicSpline` by a `Linear` with more points (to simulate a curve).
-- we have interpolators `mode` to express `STEP` or `LINEAR`. (TODO: but this `mode` is not yet exposed to X3D authors, for internal CGE reasons -- we will fix it :) )
+- as an extension, adds `STEP` mode for interpolators.
 
 # Extras (metadata)
 
