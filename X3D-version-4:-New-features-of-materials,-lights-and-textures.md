@@ -1,6 +1,6 @@
 This is a summary of changes to X3Dv4 by Michalis Kamburelis.
 
-**These changes are now merged to the X3D 4.0 and are in the [X3D 4 draft](https://www.web3d.org/x3dv4-public-working-draft). They are on their way to be part of the official X3D 4.0 release!**
+**These changes are now merged to the X3D 4.0 and are [part of X3D 4 spec](https://www.web3d.org/specifications/X3Dv4Draft/ISO-IEC19775-1v4-CD/Part01/Architecture.html).**
 
 Table of Contents:
 
