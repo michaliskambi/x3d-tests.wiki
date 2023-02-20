@@ -54,9 +54,24 @@ TODO
 
 glTF "mesh" is a collection of glTF "primitives". In X3D this is just a `Group` of `Shape` nodes. 
 
-glTF primitive modes `Lines`, `Triangles`, `TriangleStrip`, `TriangleFan` naturally translate to X3D `LineSet`, `TriangleSet`, `TriangleStripSet`, `TriangleFanSet`. If a primitive has an index data, then use `Indexed...` variant of these nodes.
+Most glTF primitive modes translate naturally to X3D:
+- glTF `Triangles` -> X3D `[Indexed]TriangleSet` (indexed or not, depending on whether `indices` are provided in glTF)
+- glTF `TriangleStrip` -> X3D `[Indexed]TriangleStripSet` 
+- glTF `TriangleFan` -> X3D `[Indexed]TriangleFanSet`
+- glTF `LineStrip` -> X3D `[Indexed]LineSet`
 
-glTF primitive modes `LineLoop` and `LineStrip` will require processing to be expressed as `LineSet`.
+Careful: glTF `Lines` *do not* naturally map to X3D `[Indexed]LineSet`. glTF `Lines` are like OpenGL `GL_LINES` primitive, i.e. 2 vertexes for each line. X3D `[Indexed]LineSet` is more like a number of OpenGL `GL_LINE_STRIP` primitives.
+ 
+In CGE/view3dscene, we have introduced `[Indexed]LineSet.lineMode` field:
+
+- `STRIP` (default) results in X3D spec behavior, like `GL_LINE_STRIP`.
+- `PAIR` results in "each 2 vertexes form a line", like `GL_LINES`.
+- (planned) `LOOP` will be similar to `STRIP`, but each polyline is automatically closed, so it's like `GL_LINE_LOOP`.
+
+In effect we can also handle:
+
+- glTF `Lines` -> X3D `[Indexed]LineSet` with `lineMode` = `PAIR`
+- (planned) glTF `LineLoop` -> X3D `[Indexed]LineSet` with `lineMode` = `LOOP`
 
 Most of vertex attributes and texture parameters have a straightforward translation.
 
