@@ -59,6 +59,7 @@ Most glTF primitive modes translate naturally to X3D:
 - glTF `TriangleStrip` -> X3D `[Indexed]TriangleStripSet` 
 - glTF `TriangleFan` -> X3D `[Indexed]TriangleFanSet`
 - glTF `LineStrip` -> X3D `[Indexed]LineSet`
+- glTF `Points` -> X3D `PointSet` (note that we don't have `IndexedPointSet` in X3D; it could make sense for consistency, but the usefulness of it would be probably very low; for now in CGE, we just ignore indexes of glTF `Points` primitive, so we possibly display more points)
 
 Careful: glTF `Lines` *do not* naturally map to X3D `[Indexed]LineSet`. glTF `Lines` are like OpenGL `GL_LINES` primitive, i.e. 2 vertexes for each line. X3D `[Indexed]LineSet` is more like a number of OpenGL `GL_LINE_STRIP` primitives.
  
