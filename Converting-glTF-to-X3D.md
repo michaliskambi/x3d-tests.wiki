@@ -63,7 +63,7 @@ Most glTF primitive modes translate naturally to X3D:
 
 Careful: glTF `Lines` *do not* naturally map to X3D `[Indexed]LineSet`. glTF `Lines` are like OpenGL `GL_LINES` primitive, i.e. 2 vertexes for each line. X3D `[Indexed]LineSet` is more like a number of OpenGL `GL_LINE_STRIP` primitives.
  
-In CGE/view3dscene, we have introduced `[Indexed]LineSet.mode` field:
+In CGE/view3dscene, we have introduced `[Indexed]LineSet.mode` field (see docs: https://castle-engine.io/apidoc/html/X3DNodes.html#TLineMode ):
 
 - `STRIP` (default) results in X3D spec behavior, like `GL_LINE_STRIP`.
 - `LOOP` os similar to `STRIP`, but each polyline is automatically closed, so it's like `GL_LINE_LOOP`.
