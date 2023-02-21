@@ -65,9 +65,9 @@ Careful: glTF `Lines` *do not* naturally map to X3D `[Indexed]LineSet`. glTF `Li
  
 In CGE/view3dscene, we have introduced `[Indexed]LineSet.mode` field (see docs: https://castle-engine.io/apidoc/html/X3DNodes.html#TLineMode ):
 
-- `STRIP` (default) results in X3D spec behavior, like `GL_LINE_STRIP`.
-- `LOOP` os similar to `STRIP`, but each polyline is automatically closed, so it's like `GL_LINE_LOOP`.
-- `PAIR` results in "each 2 vertexes form a line", like `GL_LINES`.
+- `STRIP` (default): results in X3D spec behavior, like `GL_LINE_STRIP`.
+- `LOOP`: similar to `STRIP`, but each polyline is automatically closed, so it's like `GL_LINE_LOOP`.
+- `PAIR`: results in "each 2 vertexes form a line", like `GL_LINES`.
 
 In effect we can also handle:
 
