@@ -1,3 +1,38 @@
+## Introduction - what and why
+
+We want support for "binary blobs" to define per-vertex data. Exactly as glTF does. 
+
+Reasons:
+
+1. Binary format means excellent performance of reading and writing of per-vertex data, due to avoiding string <-> float conversions during X3D classic/xml read/write.
+
+    Right now, string <-> float conversions are clearly (confirmed by my profiling sessions) the bottleneck when reading/writing classic/xml X3D versions. Real-life models have a big big number of floats, and so X3D reader/writer spends a lot of time on string <-> float conversions.
+
+    Note: This advantage is also provided by existing X3D binary encoding. But X3D binary encoding doesn't provide some other advantages listed below.
+
+2. Ability to save to X3D file without losing any precision.
+
+    Right now, when we read binary data from e.g. glTF or STL, when converting them back to X3D -> they have a lot of (possibly) significant digits. You can use `--float-precision=DIGITS` of https://castle-engine.io/castle-model-converter to round the number, but you have to do this explicitly -- we don't know how many digits matter for you, for some people it may be 4, for some it may be 6.
+
+    To compound this issue more, when we read X3D and write it back to X3D, we also have an issue of producing extra digits in the output. That's because internally the numbers are converted to `float` (`Single` in Pascal) -- we don't store the information "how many significant digits the input contained" as it would be a big burden (to implement, to carry this information through all processing).
+
+    If we could save `float` (`Single` in Pascal) as binary, 4 bytes, it would solve this issue.
+
+    Note: This advantage is also provided by existing X3D binary encoding. But X3D binary encoding doesn't provide some other advantages listed below.
+
+3. Possible excellent performance of uploading this data from RAM to GPU. Along with GPU-friendly data packing (like interleaving). Since X3D browser could "just take the binary blob and pass it to GPU" (though it is optional, X3D browser could also just use it as it does right now).
+
+4. Better file sizes -- binary data is practically always smaller (even before gzipping) than equivalent text representation. Regular
+"float" is always just 4 bytes in binary, no matter how large, no matter how complicated is the fractional part etc.
+
+5. Ideal alignment with glTF. glTF importer could just express glTF meshes as new nodes for binary data. Then it gets "optimal glTF
+read / write / rendering", along with "optimal X3D read / write / rendering". Everybody wins when standards are aligned :)
+
+This is something I consider important for X3D, and I think it should be very important for X3D spec as well (compared to glTF, this
+is a significant drawback in X3D right now, when it comes to efficiency of reading / writing really large 3D data; it's more efficient to use glTF for this, for now; we can do better :) ).
+
+## More discusssion
+
 Reusing existing glTF 2.0 standard ideas is the right course of action here, IMHO:
 
 - binary buffers, that can be read fast from file,
