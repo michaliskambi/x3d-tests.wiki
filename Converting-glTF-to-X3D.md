@@ -217,7 +217,7 @@ SFString  []  mode  "REPLACE"  # allowed values: ["REPLACE","MODULATE"]
 
 See https://castle-engine.io/x3d_implementation_rendering_extensions.php#section_ext_color_mode .
 
-So when you import glTF, simply set `mode` to `"MULTIPLY"` on `Color` / `ColorRGBA` node, to get behavior required by glTF.
+So when you import glTF, simply set `mode` to `"MODULATE"` on `Color` / `ColorRGBA` node, to get behavior required by glTF.
 
 # Texture coordinates
 
