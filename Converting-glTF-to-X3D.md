@@ -267,7 +267,7 @@ TODO. Work in-progress.
 
         glTF animation data already leans extremely nicely toward GPU calculation, we definitely want to use it. I.e. the pipeline "glTF -> X3D nodes -> rendering" *must* preserve the "inverse bind matrices" information and nice GPU-friendly layout. It would be bad if in the middle of this pipeline we have to lose and then recalculate the data to make it efficient.
 
-    - See http://castle-engin.io/roadmap#gltf_meshes_gpu[Efficient skinned animation on GPU (from glTF and more) using new SkinnedAnimation node] roadmap point.
+    - See [Efficient skinned animation on GPU using new SkinnedAnimation node](https://castle-engine.io/roadmap#gltf_meshes_gpu) roadmap point.
 
     - Eventually we want to also speed up existing H-Anim implementation. Whether this happens, depends on user needs. 
 
