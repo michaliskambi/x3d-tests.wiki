@@ -263,9 +263,11 @@ TODO. Work in-progress.
 
     The future: 
 
-    - We must convert glTF skinned mesh animation into some X3D nodes. Either H-Anim nodes (with additional information to preserve "inverse bind matrices", not calculate them again, when not needed), or some new node like `SkinAnimation` node (that would be designed to match glTF approach easily) . These nodes should allow straightforward conversion from glTF, and efficient playback of animation on GPU. 
+    - We must convert glTF skinned mesh animation into some X3D nodes. Either H-Anim nodes (with additional information to preserve "inverse bind matrices", not calculate them again, when not needed), or some new node like `SkinnedAnimation` node (that would be designed to match glTF approach easily) . These nodes should allow straightforward conversion from glTF, and efficient playback of animation on GPU. 
 
         glTF animation data already leans extremely nicely toward GPU calculation, we definitely want to use it. I.e. the pipeline "glTF -> X3D nodes -> rendering" *must* preserve the "inverse bind matrices" information and nice GPU-friendly layout. It would be bad if in the middle of this pipeline we have to lose and then recalculate the data to make it efficient.
+
+    - See http://castle-engin.io/roadmap#gltf_meshes_gpu[Efficient skinned animation on GPU (from glTF and more) using new SkinnedAnimation node] roadmap point.
 
     - Eventually we want to also speed up existing H-Anim implementation. Whether this happens, depends on user needs. 
 
