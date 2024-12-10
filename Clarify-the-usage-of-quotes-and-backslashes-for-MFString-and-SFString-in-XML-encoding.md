@@ -10,7 +10,7 @@ Table of Contents:
 On March 2024, X3D XML 4.0 specification received corrections: see https://web3d.org/specifications/X3Dv4Draft/ISO-IEC19776-1v4.0-WD1/Part01/EncodingOfFields.html#SFString . 
 
 - They are aligned with my proposed changes to MFString.
-- They actually contradict my proposed changes to SFString. The changes in X3D 4.0 imply that backslashes in SFString are actually just as special as backslashes in MFString. This makes specification contradict all the existing X3D specifications (at least at that time), unfortunately, but so be it -- implementations (including my own [Castle Model Viewer](https://castle-engine.io/castle-model-viewer)) will adjust / or have adjusted already.
+- They actually contradict my proposed changes to SFString. The changes to X3D XML spec imply that backslashes in SFString are actually just as special as backslashes in MFString. This makes specification contradict all the existing X3D specifications (at least at that time), unfortunately, but so be it -- implementations (including my own [Castle Model Viewer](https://castle-engine.io/castle-model-viewer)) will adjust / or have adjusted already.
 
 # Proposed change to clarify quoting
 
