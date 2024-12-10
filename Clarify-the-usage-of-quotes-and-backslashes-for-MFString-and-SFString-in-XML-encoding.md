@@ -5,6 +5,13 @@ Table of Contents:
 * [Proposed change to clarify backslashes use](#proposed-change-to-clarify-backslashes-use)
 * [Background: Discussion about backslashes:](#background-discussion-about-backslashes)
 
+# Current status
+
+On March 2024, X3D 4.0 specification received corrections: see https://web3d.org/specifications/X3Dv4Draft/ISO-IEC19776-1v4.0-WD1/Part01/EncodingOfFields.html#SFString . 
+
+- They are aligned with my proposed changes to MFString.
+- They actually contradict my proposed changes to SFString. The changes in X3D 4.0 imply that backslashes in SFString are actually just as special as backslashes in MFString. This makes specification contradict all the existing X3D specifications (at least at that time), unfortunately, but so be it -- implementations (including my own [Castle Model Viewer](https://castle-engine.io/castle-model-viewer)) will adjust / or have adjusted already.
+
 # Proposed change to clarify quoting
 
 The proposed change to the specification (all to the section
@@ -172,7 +179,7 @@ delimiter that ends this part of MFString.
     - Instant Reality
     - BS Contact
     - Octaga Player
-    - View3dscene (my own)
+    - [Castle Model Viewer (back then known as View3dscene)](https://castle-engine.io/castle-model-viewer) (my own implementation - so test is biased by my preference)
 
     All these browsers honor the backslashes as expected... *except* Octaga.
 
@@ -208,10 +215,7 @@ MFString type).
     are consistent, and show that the backslashes were NOT interpreted
 as escape characters inside SFString.
 
-    The result of my view3dscene on this testcase is not useful (as I
-don't support JavaScript now, only CastleScript and Object Pascal).
-But I know that my implementation is consistent with the above:
-backslashes in SFString (in X3D XML) are NOT for escaping.
+    The result of my [Castle Model Viewer (back then known as View3dscene)](https://castle-engine.io/castle-model-viewer) on this testcase is not useful (as I don't support JavaScript now, only CastleScript and Object Pascal). But I know that my implementation is consistent with the above: backslashes in SFString (in X3D XML) are NOT for escaping.
 
     The result of Octaga on this testcase is not useful, because it only
 shows more weirdness.
