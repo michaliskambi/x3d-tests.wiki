@@ -61,7 +61,9 @@ However the above solution (`Material` with all parameters except "emissive" set
 
 ## Interaction with `Appearance.texture`
 
-In X3D 3 lighting equations, we say "use `Appearance.texture` for the diffuse factor".
+This is one problem with _"poor way of simulating unlit material"_: 
+
+In X3D 3 lighting equations, we say "use `Appearance.texture` for the diffuse factor". 
 
 Which means that `Appearance.texture` should not modify a material with diffuseColor = zero. (In Phong shading; in Gouraud shading, `Appearance.texture` modifies everything, but this is not correct with respect to X3D 3 lighting equations, it's just a necessary consequence of the Gouraud shading optimization.)
 
@@ -86,6 +88,8 @@ Note: if you're going to test it, make sure to request "Phong shading" from your
 Note that only `Appearance.texture` supports `MultiTexture` (because `MultiTexture` is a pain to implement) in X3D v4. So `Appearance.texture` is still useful in X3D v4, even though we introduce other ways to provide textures, by material `xxxTexture` fields.
 
 Note that `Appearance.texture` works already intuitively in case of `material=NULL` case. Specification has special wording to account for it. In this case, texture obviously multiplies the emission.
+
+So this is a problem with _"poor way of simulating unlit material"_: **texture RGB in `Appearance.texture` is multiplied by `Material.diffuseColor`, so the texture is effectively ignored when `Material.diffuseColor` is zero**.
 
 Using `UnlitMaterial`, the solution is easy: in case of `UnlitMaterial`, we can say that `Appearance.texture` acts as a `emissiveTexture`. In general, X3D v4 (after my modifications) accounts for the `Appearance.texture` like this:
 
@@ -122,6 +126,8 @@ Shape {
 And we cannot really change it, it would break backward-compatibility.
 
 Note that `Color` and `ColorRGBA` work already intuitively in case of `material=NULL` case. Specification has special wording to account for it.
+
+So this is a problem with _"poor way of simulating unlit material"_: **using per-vertex colors, in `Color` / `ColorRGBA` nodes, turns unlit materials into lit**. This is quite unintuitive.
 
 Using `UnlitMaterial`, the solution is easy: in case of `UnlitMaterial`, we can say that `Color` / `ColorRGBA` replace the `emissiveColor`. In general, X3D v4 (after my modifications) accounts for the `Color` / `ColorRGBA` like this:
 
