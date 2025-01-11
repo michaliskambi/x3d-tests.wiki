@@ -285,3 +285,15 @@ represent the glTF material, also named after the index
 I hope to find the time and strength at some point to compare glTF
 skinned skeleton animation with HAnim animation. I think they are
 largely compatible.
+
+## Endianess
+
+Note that we have to specify [endianess](https://en.wikipedia.org/wiki/Endianness) for binary data.
+
+Just like glTF ( https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html ) : 
+
+> All buffer data defined in this specification (i.e., geometry attributes, geometry indices, sparse accessor data, animation inputs and outputs, inverse bind matrices) MUST use little endian byte order.
+
+> Binary glTF is little endian.
+
+Choosing little-endian makes sense -- it matches almost all the existing CPUs nowadays. And for X3D, choosing the same as glTF also has additional benefit (converting X3D <-> glTF is more effortless when we make same decisions).
