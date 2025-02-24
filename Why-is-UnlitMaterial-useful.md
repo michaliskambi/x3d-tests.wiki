@@ -135,6 +135,8 @@ Using `UnlitMaterial`, the solution is easy: in case of `UnlitMaterial`, we can 
 - `Color` / `ColorRGBA` replace `UnlitMaterial.emissiveColor`, if `UnlitMaterial` is used
 - `Color` / `ColorRGBA` replace `PhysicalMaterial.baseColor`, if `PhysicalMaterial` is used
 
+Note: If you want per-vertex colors to _multiply_ (instead of _replace_) the colors, use our [X3DColorNode.mode field (extension to X3D)](https://github.com/michaliskambi/x3d-tests/wiki/Converting-glTF-to-X3D#per-vertex-colors), like this: `Color { mode "MODULATE" color [ 1 1 1, ... ] }`. In effect: we modulate (multiply) the same color than would be replaced, so we multiply the emissive color when `UnlitMaterial` was used.
+
 ## Where is opacity (alpha)
 
 Another problem with _"poor way of simulating unlit material"_ is that `diffuseTexture` alpha would be used for opacity in this case, even though `emissiveTexture` would be used for RGB colors. That is, consider this X3D node:
