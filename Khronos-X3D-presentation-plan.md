@@ -32,10 +32,10 @@ Royalty free.
 
 In many ways, it is similar to glTF, and has some similar goals. I will talk about it in a second.
 
-X3D format idea comes from VRML which comes from Inventor. 
+X3D format idea comes from VRML which comes from Inventor.
 
-* A model is a collection of nodes (spec defines nodes), 
-* nodes have fields (all fields have a default value). 
+* A model is a collection of nodes (spec defines nodes),
+* nodes have fields (all fields have a default value).
 * X3D spec says what are the nodes and how to encode them in files.
 
 https://www.web3d.org/standards (look at nodes' spec)
@@ -44,7 +44,7 @@ V4 (look at this version!)
 - https://www.web3d.org/x3dv4-public-working-draft
 - http://www.web3d.org/specifications/X3Dv4Draft/ISO-IEC19775-1v4-WD3/
 
-There are encodings -- XML and classic are most popular. 
+There are encodings -- XML and classic are most popular.
 
 * I'm often using "classic" when I manually craft X3D in text editor. It's easiest to read/write by humans. Many X3D tools support it.
 * Pretty much all X3D-related software can input/output at least XML encoding. Obviously, it's easiest to implement (as you don't need any specialized parser, you just use XML library in your favorite programming language).
@@ -68,7 +68,7 @@ Shape {
 }
 ```
 
-Save this as `whatever.x3dv`, open in any X3D viewer ( https://www.web3d.org/x3d/content/X3dResources.html ) , I was using view3dscene for presentation ( https://castle-engine.io/view3dscene.php ).
+Save this as `whatever.x3dv`, open in any X3D viewer ( https://www.web3d.org/x3d/content/X3dResources.html ) , I was using [Castle Model Viewer](https://castle-engine.io/castle-model-viewer) for presentation.
 
 Phong:
 
@@ -98,7 +98,7 @@ In XML encoding it is:
      xmlns:xsd="http://www.w3.org/2001/XMLSchema-instance"
      xsd:noNamespaceSchemaLocation="http://www.web3d.org/specifications/x3d-4.0.xsd">
 <head>
-	<meta name="generator" content="view3dscene, https://castle-engine.io/view3dscene.php" />
+	<meta name="generator" content="view3dscene, https://castle-engine.io/castle-model-viewer" />
 	<meta name="source" content="anchor_test.x3dv" />
 </head>
 <Scene>
@@ -116,7 +116,7 @@ In XML encoding it is:
 (Save as `whatever.x3d`)
 
 
-You can view X3D with lots of software, I use my view3dscene / CGE, and it reads both classic and xml.
+You can view X3D with lots of software, I use my [Castle Model Viewer](https://castle-engine.io/castle-model-viewer) and [Castle Game Engine](https://castle-engine.io/), and it reads both classic and xml.
 
 That's basically the end of X3D description. Now I'd have to describe to you over 100 X3D nodes :)
 
@@ -157,14 +157,14 @@ X3D has features for (may be well in glTF scope) :
     - sensors on touch, drag
     - sensors of visibillity
 
-- X3D has also 
+- X3D has also
     - scripting inside X3D
     - PROTOs. Define a new node from a composition of others.
-    - ROUTEs, as a flexible way to design "how one thing affects another". 
-        Animations in X3D are a composition of `TimeSensor` + interpolator + anything that receives updates. See https://castle-engine.io/x3d_implementation_interpolation.php . 
+    - ROUTEs, as a flexible way to design "how one thing affects another".
+        Animations in X3D are a composition of `TimeSensor` + interpolator + anything that receives updates. See https://castle-engine.io/x3d_implementation_interpolation.php .
         E.g. you can do texture coordinate interpolation (not in glTF), without the X3D spec needing to define it explicitly. X3D just says "use these nodes, and connect in any way you want".
 
-- DEF / USE 
+- DEF / USE
 
 ```
 #X3D V4.0 utf8
@@ -186,9 +186,9 @@ Transform {
 }
 ```
 
-# Things we added in X3D 4.0 (just some highlights of interest to glTF) 
+# Things we added in X3D 4.0 (just some highlights of interest to glTF)
 
-(Emphasis: look at X3D 4.0 spec, 
+(Emphasis: look at X3D 4.0 spec,
 https://www.web3d.org/x3dv4-public-working-draft
 http://www.web3d.org/specifications/X3Dv4Draft/ISO-IEC19775-1v4-WD3/
 )

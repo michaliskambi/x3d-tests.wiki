@@ -6,7 +6,7 @@ Of course it can be used without shadow maps too (just to project textures, like
 
 A simple example how does it look like is on:
 https://github.com/castle-engine/demo-models/blob/master/shadow_maps/projective_texturing_simple.x3dv
-. You can open it with [view3dscene](https://castle-engine.io/view3dscene.php).
+. You can open it with [Castle Model Viewer](https://castle-engine.io/castle-model-viewer).
 
 There is a big difference in _Castle Game Engine_ approach and the X3D 4 spec approach:
 
@@ -51,7 +51,7 @@ that already has textures?""".
 - After [[X3D version 4: New features of materials, lights and textures]] we have texture references inside materials (`Material`, `PhysicalMaterial`, `UnlitMaterial`). Because this way textures can affect various parameters, this is also like Collada or glTF. So, a third time we can ask a similar question: what happens if `Material.diffuseTexture` already specifies some texture, and you project a texture on it?
 
 When you define a texture projector outside of the shape, you need to
-address the above questions. 
+address the above questions.
 
 One proposal: the projected texture should be added as an additional multi-texture
 layer to `Appearance.texture`. If necessary, the sizes of "MultiTexture" and

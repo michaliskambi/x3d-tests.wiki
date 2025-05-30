@@ -1,10 +1,10 @@
-## Introduction 
+## Introduction
 
 This is a new, upcoming light source type. It is using cubemaps to describe light source intensity ("environment") around the shape. It can use any X3D cubemap node to describe the environment.
 
 This is a feature I didn't have the time to properly finalize, in a way that satisfies all my own requirements, for X3D 4.0.
 
-It is however partially done, and even partially implemented, in [Castle Game Engine](https://castle-engine.io/) and [view3dscene](https://castle-engine.io/view3dscene.php). My plan is to work on it as CGE extension in 2021. When ready I can submit it to X3D, for inclusion in the next X3D version.
+It is however partially done, and even partially implemented, in [Castle Game Engine](https://castle-engine.io/) and [Castle Model Viewer](https://castle-engine.io/castle-model-viewer). My plan is to work on it as CGE extension in 2021. When ready I can submit it to X3D, for inclusion in the next X3D version.
 
 ## Node definition
 
@@ -20,11 +20,11 @@ EnvironmentLight : X3DLightNode {
 
 ## Simple testcases
 
-See https://github.com/michaliskambi/x3d-tests/tree/master/pbr/environment_light . Open them with [view3dscene](https://castle-engine.io/view3dscene.php) already.
+See https://github.com/michaliskambi/x3d-tests/tree/master/pbr/environment_light . Open them with [Castle Model Viewer](https://castle-engine.io/castle-model-viewer) already.
 
-## Why call it `EnvironmentLight`, not `ImageBasedLight`? 
+## Why call it `EnvironmentLight`, not `ImageBasedLight`?
 
-- Because it's a much better name :) 
+- Because it's a much better name :)
 
     _Image-based light_ name would emphasize that it's a light defined by textures. Which is not really the crucial idea behind this. In fact, `diffuseCoefficients`, consistent with glTF extension for IBL, means that you *do not have to* define diffuse light by textures.
 
@@ -40,7 +40,7 @@ See https://github.com/michaliskambi/x3d-tests/tree/master/pbr/environment_light
 
     - Newer extension for this (work in progress) is called [KHR_lights_environment](https://github.com/KhronosGroup/glTF/pull/1956)
 
-- Downside: We realize some people are just familiar with the term "image-based lighting" more. 
+- Downside: We realize some people are just familiar with the term "image-based lighting" more.
 
 ## Design goals
 
@@ -60,7 +60,7 @@ See https://github.com/michaliskambi/x3d-tests/tree/master/pbr/environment_light
 
     Timo Sturm paper shows the more natural approach with diffuse and specular from cubemaps too:
 
-    ```  
+    ```
     <PhysicalEnvironmentLight>
       <ImageCubeMapTexture url="diffuse_env.dds" containerField="diffuse" />
       <ImageCubeMapTexture url="specular_env.dds" containerField="specular" />
@@ -77,7 +77,7 @@ See https://github.com/michaliskambi/x3d-tests/tree/master/pbr/environment_light
       SFNode  [in,out]  specularTexture  NULL  [X3DEnvironmentTextureNode]
     }
     ```
-* I'd like the know the glTF folks rationale behind having coefficients. Both seem to make sense to make (and `diffuseTexture` approach seems more common, but `diffuseCoefficients` much better). 
+* I'd like the know the glTF folks rationale behind having coefficients. Both seem to make sense to make (and `diffuseTexture` approach seems more common, but `diffuseCoefficients` much better).
 
     See new glTF IBL proposal: https://github.com/KhronosGroup/glTF/pull/1956
 

@@ -32,19 +32,19 @@ The goal is to change the specification such that _"grayscale texture"_ is alway
 
 Current X3D specification rule is more complicated, saying to use "modulate mode" (multiply with material) for grayscale textures, but "replace mode" (override material) for RGB textures. See https://castle-engine.io/x3d_multi_texturing.php#section_default_texture_mode . This rule is:
 
-* Surprising for X3D authors. No other graphical system (e.g. default Unity3d shaders or Blender materials) makes such distinction between grayscale and RGB textures. Everyone else (by default) just always modulates, i.e. texture color is multiplied by material color, and it does not matter if the texture image is RGB or grayscale. 
-    
+* Surprising for X3D authors. No other graphical system (e.g. default Unity3d shaders or Blender materials) makes such distinction between grayscale and RGB textures. Everyone else (by default) just always modulates, i.e. texture color is multiplied by material color, and it does not matter if the texture image is RGB or grayscale.
+
 * Limiting for X3D authors. Approach to "modulate always" is more flexible, and does not cost _anything_ on existing GPUs.
 
 * It is uneasy to implement. Some image loaders do not expose the necessary information about the image header, to easily judge is the image grayscale or RGB.
 
-    Some browsers (at least view3dscene/Castle Game Engine and FreeWRL) detect grayscale/RGB based on the image contents. But it seems dangerous that the existence of such detection changes the behavior of the calculation, and the texture author has no way to "force the texture to be treated as RGB" while keeping all pixels with equal red = green = blue components. After my proposed change, the existence of such detection would be merely an optimization -- something that X3D browsers can certainly do, to optimize GPU memory usage, but it does not change the correctness of the output.
+    Some browsers (at least Castle Model Viewer/Castle Game Engine and FreeWRL) detect grayscale/RGB based on the image contents. But it seems dangerous that the existence of such detection changes the behavior of the calculation, and the texture author has no way to "force the texture to be treated as RGB" while keeping all pixels with equal red = green = blue components. After my proposed change, the existence of such detection would be merely an optimization -- something that X3D browsers can certainly do, to optimize GPU memory usage, but it does not change the correctness of the output.
 
 * This rule is already inconsistently applied in current X3D implementations. See my tests on https://castle-engine.io/x3d_multi_texturing.php -- the relevant test is _9. material_color_mixed_with_texture_color_ on that page. _Only 1 X3D browser out of 7 implements the current specification 100% correctly_.
 
     Also, Blender -> X3D exporter assumes that the texture (RGB or grayscale) always modulates. Since Blender materials modulate, regardless of RGB or grayscale. So it also ignores this part of X3D 3 spec. (It's unsure how Blender could do otherwise. Blender would need to implement special material setting to show X3D-spec-3-complaint behavior. And this X3D-spec-3-complaint is unwanted by everyone (no benefits, and additional limitation).)
 
-Our proposal is to simply always multiply (component-wise) `texture.rgba * material.rgba`, regardless if the texture is RGB or grayscale. My implementation (view3dscene and Castle Game Engine) behaves like this already. This is the one place where I knowingly, deliberately implemented something differently than what X3D specification says --- because the specification behavior is really uncomfortable in my eyes, for X3D authors too.
+Our proposal is to simply always multiply (component-wise) `texture.rgba * material.rgba`, regardless if the texture is RGB or grayscale. My implementation (Castle Model Viewer and Castle Game Engine) behaves like this already. This is the one place where I knowingly, deliberately implemented something differently than what X3D specification says --- because the specification behavior is really uncomfortable in my eyes, for X3D authors too.
 
 It seems that a simple change to the specification (treat grayscale textures same as RGB) would make things easier both for developers and for X3D authors.
 
@@ -57,7 +57,7 @@ else
   result.rgba := <do whatever you were doing previously, to not surprise your own users>;
 ```
 
-This can be worded in X3D spec by adding a section like _Compatibility with previous X3D versions_: 
+This can be worded in X3D spec by adding a section like _Compatibility with previous X3D versions_:
 
 _Previous X3D specifications requested a different, incompatible behavior when you use a single texture (not `MultiTexture`) that is RGB. The X3D 3 specifications requested that texture RGB color should then replace the material color diffuse color. Unfortunately, this rule was never implemented consistently, and various X3D browsers deviated from this rule in different (incompatible) ways._
 
@@ -136,7 +136,7 @@ without alpha channel). And a texture without alpha is like texture
 with alpha = 1, and a grayscale texture is like texture with
 red=green=blue.
 
-You can actually test it with view3dscene and Castle Game Engine already.
+You can actually test it with [Castle Model Viewer](https://castle-engine.io/castle-model-viewer) and Castle Game Engine already.
 
 (If one would instead follow the current X3D specification literally, then
 1. would sometimes replace, sometimes modulate, depending on
@@ -170,7 +170,7 @@ MultiTexture { texture ImageTexture { url "my_texture.png" } mode "REPLACE / MOD
 1. I initially made my proposal a few years ago, partially because the existing browsers were already *very* incompatible in this case. ("Whether to replace, or multiply, texture color.") And today, 2017, on existing latest X3D browsers, the results are different, better.. and still incompatible. Only 1 browser
 out of 6 manages to be 100% conforming to the current specification.
 
-    (And I'm not counting here my own view3dscene, that does something
+    (And I'm not counting here my own [Castle Model Viewer](https://castle-engine.io/castle-model-viewer), that does something
 different than the current specification deliberately.)
 
     See the details on
@@ -184,7 +184,7 @@ consistent in future X3D version, across all browsers.
 implementations (mis)interpret the current specification in various
 (different) ways.
 
-2. Note that view3dscene and Castle Game Engine work like this (that
+2. Note that [Castle Model Viewer](https://castle-engine.io/castle-model-viewer) and [Castle Game Engine](https://castle-engine.io/) work like this (that
 is: always multiply, even for RGB textures, contradicting the X3D
 specification) from day one. And there was zero bugreports about this.
 Probably because some X3D browsers already work like this, or because
@@ -250,7 +250,7 @@ In case `ColorRGBA` node is present:
 * In case of _Unlit colour_ table: The resulting `A` is always (in all table cells) just multiplied by `alpha` from `ColorRGBA` node.
 
 This all follows the X3D specification of `ColorRGBA` node, as I understand it. I don't propose any changes around `ColorRGBA` node. The rule is this: If `ColorRGBA` node is present, then:
-1. `ColorRGBA` provides an alpha value that is *always* multiplied with the texture alpha value. 
+1. `ColorRGBA` provides an alpha value that is *always* multiplied with the texture alpha value.
 2. And `Material.transparency` is ignored.
 
 # Implementors seem to agree

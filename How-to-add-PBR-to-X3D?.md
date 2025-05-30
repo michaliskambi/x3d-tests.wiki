@@ -26,7 +26,7 @@ Table of Contents:
 
 This page documents our proposition how to include PBR (Physically-Based Rendering) to the X3D standard. It's written by Michalis, incorporating a lot of information from our talk with Andreas Plesch on x3d-public (thank you!).
 
-**Summary**: 
+**Summary**:
 
 * Let's include in X3D the nodes `PhysicalMaterial` and `PhysicalEnvironmentLight` presented in the paper [A unified GLTF/X3D extension to bring physically-based rendering to the web](https://instantuv.org/wp-content/uploads/2017/03/pbr2016.pdf) by Timo Sturm, Miguel Sousa, Maik Thöner, Max Limper. (Although renaming `PhysicalEnvironmentLight` -> `EnvironmentLight`).
 * A concise summary of what this paper proposes for X3D: http://web3d.org/pipermail/x3d-public_web3d.org/2017-December/007892.html
@@ -37,13 +37,13 @@ This page documents our proposition how to include PBR (Physically-Based Renderi
 
 # PhysicalMaterial fields, and other small changes with respect to the paper
 
-* Paper says that if a texture is present in `PhysicalMaterial` (like `albedoMap`), then it *replaces* the value of `albedoFactor`. Let's change it to *texture is multiplied by the factor*. Why? 
+* Paper says that if a texture is present in `PhysicalMaterial` (like `albedoMap`), then it *replaces* the value of `albedoFactor`. Let's change it to *texture is multiplied by the factor*. Why?
     1. It is more useful this way,
     2. It is consistent with how `CommonSurfaceShader` behaves and how standard `Material` should behave (see [[Make RGB and grayscale textures treatment consistent]]), which is in turn consistent with how other software makes Phong lighting model available,
     3. It is consistent with glTF 2.0: https://github.com/KhronosGroup/glTF/tree/master/specification/2.0#metallic-roughness-material - mentions that factor is a multiplier if texture is present.
 
 * `PhysicalMaterial` paper proposes fields named `xxxMap`. Let's change their names to `xxxTexture`, e.g. `albedoTexture`, because
-    1. It is consistent with `CommonSurfaceShader`, 
+    1. It is consistent with `CommonSurfaceShader`,
     2. It is consistent with glTF.
 
 * The following set of fields would make `PhysicalMaterial` consistent with glTF 2.0 (thank you to Andreas):
@@ -60,12 +60,12 @@ This page documents our proposition how to include PBR (Physically-Based Renderi
     normalBias # not in glTF
     ```
 
-    Michalis wonders: 
+    Michalis wonders:
     * Are we sure we want 3 normalXxx fields inside `PhysicalMaterial`, not `Appearance`? Normalmaps make equal sense in all lighting models (Phong, PBR).
     * Are we sure we want `normalSpace`, `normalBias` at all?
 
-* Note that all `xxxTexture` fields require also `xxxTextureCoordinatesId` in X3D (default 0), to be able to associate them with texture coordinates in geometry "texCoord" field (like `IndexedFaceSet.texCoord`). This convention is already used by [CommonSurfaceShader](https://castle-engine.io/x3d_implementation_texturing_extensions.php#section_ext_common_surface_shader). This way: 
-    1. Authors can use `MultiTextureCoordinate` there, to provide multiple texture coordinates for a mesh. 
+* Note that all `xxxTexture` fields require also `xxxTextureCoordinatesId` in X3D (default 0), to be able to associate them with texture coordinates in geometry "texCoord" field (like `IndexedFaceSet.texCoord`). This convention is already used by [CommonSurfaceShader](https://castle-engine.io/x3d_implementation_texturing_extensions.php#section_ext_common_surface_shader). This way:
+    1. Authors can use `MultiTextureCoordinate` there, to provide multiple texture coordinates for a mesh.
     2. Authors can share texture coordinates. E.g. if the normalmap has the same texture coordinates as diffuse texture (very common), then just leave `normalTextureCoordinatesId` = 0 and `diffuseTextureCoordinatesId` = 0.
 
 # What about lights?
@@ -79,7 +79,7 @@ Lights in glTF:
 
     * https://github.com/KhronosGroup/glTF/tree/master/extensions/2.0/Khronos/KHR_lights_punctual . It defines point, directional and spot lights, largely compatible with X3D lights but has a different recommended attenuation law, and required non-rendering/culling beyond the max. distance. The extension is supported by the glTF blender exporter. There is no ambient light. *(Thanks go to Andreas Plesch for this information, posted mail on x3d-public.)*
 
-    * https://github.com/KhronosGroup/glTF/tree/master/extensions/2.0/Vendor/EXT_lights_image_based . This defines image-based lights. Yeah, basically some numbers and a cubemap (which we can already express in X3D). 
+    * https://github.com/KhronosGroup/glTF/tree/master/extensions/2.0/Vendor/EXT_lights_image_based . This defines image-based lights. Yeah, basically some numbers and a cubemap (which we can already express in X3D).
 
     * There is also PR with newer [
 KHR_lights_environment](https://github.com/KhronosGroup/glTF/pull/1956).
@@ -92,7 +92,7 @@ What do we do in X3D?
 
 # What to do with CommonSurfaceShader and Material?
 
-We should extract some features from `CommonSurfaceShader` to add them to `Material` node. Like `diffuseTexture`, `specularTexture`, `emissiveTexture`. This way we upgrade `Material` node (and not introduce a new node like `CommonSurfaceShader`). 
+We should extract some features from `CommonSurfaceShader` to add them to `Material` node. Like `diffuseTexture`, `specularTexture`, `emissiveTexture`. This way we upgrade `Material` node (and not introduce a new node like `CommonSurfaceShader`).
 
 The presence of `Material` node still indicates Phong lighting model.
 
@@ -119,13 +119,13 @@ In the end, textures may be placed in:
 
 * Initial idea (rejected now): follow CGE `Appearance.normalMap`:
 
-    * `Appearance.normalMap` field (like this view3dscene/Castle Game Engine extension: https://castle-engine.io/x3d_implementation_texturing_extensions.php#section_ext_bump_mapping ), SFNode that can hold an image,
+    * `Appearance.normalMap` field (like this [Castle Game Engine](https://castle-engine.io/) / [Castle Model Viewer](https://castle-engine.io/castle-model-viewer) extension: https://castle-engine.io/x3d_implementation_texturing_extensions.php#section_ext_bump_mapping ), SFNode that can hold an image,
     * `Appearance.normalTextureCoordinatesId`, SFInt32, default 0 (see the explanation above about `xxxTextureCoordinatesId` for why it is needed and how it can be used).
 
-* New idea (current now): introduce X3DOneSidedMaterialNode with `normalMap` and `normalTextureCoordinatesId`. 
+* New idea (current now): introduce X3DOneSidedMaterialNode with `normalMap` and `normalTextureCoordinatesId`.
 
     This satisfies more common reuse scenarios. When you reuse `Material` (with textures, like diffuse and specular) or `PhysicalMaterial` (with textures, like base texture) you typically want to reuse *all* related textures, including the normal map.
- 
+
 * And that's it. The rest of normalmap information from [CommonSurfaceShader](https://castle-engine.io/x3d_implementation_texturing_extensions.php#section_ext_common_surface_shader) does not seem needed -- `normalScale` can be always assumed (2,2,2), `normalBias` always (-1,-1,-1), `normalSpace` always `TANGENT`, `normalTextureChannelMask` always `rgb`. glTF assumes it too, and these seem an established standard now. (In case of requests, we can always add them in future X3D versions.)
 
 * Note that glTF materials also place normalMap outside of the `pbrMetallicRoughness` block, since normalmap makes sense for any lighting model.
@@ -174,7 +174,7 @@ _Independently of PBR and the ideas on this page_:
 
 I would really like to see the X3D multi-texturing nodes fixed, see my report on https://castle-engine.io/x3d_multi_texturing.php .
 
-And / or have some parts of multi-texturing nodes deprecated. For starters, I would propose to only keep modes `REPLACE`, `MODULATE`, `ADD` for `MultiTexture.mode`, and deprecate the rest. And I would propose to deprecate whole `MultiTexture.function` field. 
+And / or have some parts of multi-texturing nodes deprecated. For starters, I would propose to only keep modes `REPLACE`, `MODULATE`, `ADD` for `MultiTexture.mode`, and deprecate the rest. And I would propose to deprecate whole `MultiTexture.function` field.
 
 # Not all geometry nodes have a texCoord field, is this a problem?
 
@@ -204,7 +204,7 @@ Reasoning and arguments after each idea (A vs B):
 
 - Using channels means that one has to watch to never use the same channel on a single Shape (so we have another source of problem).
 
-- In glTF you can also specify "TEXCOORD_0" two times (that would be equivalent to using "TextureCoordinate { channel 0 ... }" two times inside a single X3D Shape). It's obviously a bug in the model, and glTF spec implies it by saying that "primitive.attributes" is "A dictionary object, where each key corresponds to mesh attribute semantic..." . 
+- In glTF you can also specify "TEXCOORD_0" two times (that would be equivalent to using "TextureCoordinate { channel 0 ... }" two times inside a single X3D Shape). It's obviously a bug in the model, and glTF spec implies it by saying that "primitive.attributes" is "A dictionary object, where each key corresponds to mesh attribute semantic..." .
 
     So glTF is in a similar situation as "channels idea".
 
@@ -236,7 +236,7 @@ Reasoning and arguments after each idea (A vs B):
 - Changing `texCoord` from `SFNode` to `MFNode` "negatively affects" backward compatibility. I don't say "breaks backward compatibility", because most typical things (in both X3D classic and XML encoding) will still parse OK. But e.g.
 
     ```
-    IndexedFaceSet { 
+    IndexedFaceSet {
       texCoord NULL
     }
     ```
@@ -247,9 +247,9 @@ Reasoning and arguments after each idea (A vs B):
 
     PROTO that declared `SFNode` field and used it for `texCoord` will no longer work.
 
-- Changing `texCoord` from `SFNode` to `MFNode` negatively affects USE/DEF. 
+- Changing `texCoord` from `SFNode` to `MFNode` negatively affects USE/DEF.
 
-    You can share SFNode with DEF/USE. 
+    You can share SFNode with DEF/USE.
 
     You cannot share MFNode list with DEF/USE (for this, one needs to wrap it in a node, like MultiTextureCoordinate node which is a trivial wrapper over MFNode with tex coords).
 
@@ -278,49 +278,49 @@ Reasoning and arguments after each idea (A vs B):
 
     ```
     Shape {
-      appearance Apperarance { 
-        material Material { 
+      appearance Apperarance {
+        material Material {
           diffuseTexture ImageTexture { url "my-diffuse-texture.png" }
           specularTexture ImageTexture { url "my-specular-texture.png" }
           specularTextureChannel 0
-        }     
+        }
       }
       geometry IndexedFaceSet {
         coord ...
-        coordIndex ... 
-        texCoord TextureCoordinate { 
+        coordIndex ...
+        texCoord TextureCoordinate {
           texCoord ... # these texture coordinates will be used by my-specular-texture.png
           channel 0 # this line is only needed if we use solution B
-        } 
+        }
       }
-    } 
+    }
     ```
 
     Now you want to transform the texture coordinates of `my-diffuse-texture.png`. But these texture coordinates follow the default texture coordinate generation algorithm. In the approach *with* channels, you can do this:
 
     ```
     Shape {
-      appearance Apperarance { 
-        material Material { 
+      appearance Apperarance {
+        material Material {
           diffuseTexture ImageTexture { url "my-diffuse-texture.png" }
           diffuseTextureChannel 1
           specularTexture ImageTexture { url "my-specular-texture.png" }
           specularTextureChannel 0
-        }     
-        textureTransform TextureTransform { 
-          scale 10 10 
+        }
+        textureTransform TextureTransform {
+          scale 10 10
           channel 1
         }
       }
       geometry IndexedFaceSet {
         coord ...
-        coordIndex ... 
-        texCoord TextureCoordinate { 
+        coordIndex ...
+        texCoord TextureCoordinate {
           texCoord ... # these texture coordinates will be used by my-specular-texture.png
           channel 0
-        } 
+        }
       }
-    } 
+    }
     ```
 
     So it was simple -- just add `diffuseTextureChannel 1` and a `TextureTransform` node that references channel 1. There is no `TextureCoordinate` referencing channel 1, so X3D browser knows it should use default coordinate generation.
@@ -329,34 +329,34 @@ Reasoning and arguments after each idea (A vs B):
 
     ```
     Shape {
-      appearance Apperarance { 
-        material Material { 
+      appearance Apperarance {
+        material Material {
           diffuseTexture ImageTexture { url "my-diffuse-texture.png" }
           diffuseTextureChannel 1
           specularTexture ImageTexture { url "my-specular-texture.png" }
           specularTextureChannel 0
-        }     
+        }
         textureTransform MultiTextureTransform {
           textureTransform [
             TextureTransform { } # identity transform, for my-specular-texture.png
-            TextureTransform { 
-              scale 10 10 
+            TextureTransform {
+              scale 10 10
             }
           ]
         }
       }
       geometry IndexedFaceSet {
         coord ...
-        coordIndex ... 
+        coordIndex ...
         texCoord MultiTextureCoordinate [
-          TextureCoordinate { 
+          TextureCoordinate {
             texCoord ... # these texture coordinates will be used by my-specular-texture.png
-          } 
+          }
           TextureCoordinateGenerator {
             mode "BOUNDS2D" # texture coordinates for diffuse texture, following default IndexedFaceSet algorithm
         ]
       }
-    } 
+    }
     ```
 
 # Obsolete: Additional clarifications what happens when there are too few entries for MultiTextureCoordinate/Transform
@@ -365,9 +365,9 @@ To make it clear:
 
 * For the purpose of the `xxxTextureChannel` spec, a single `X3DTextureCoordinateNode` (not `MultiTextureCoordinate`) present inside geometry `texCoord` field is equivalent to placing this node as the only child of `MultiTextureCoordinate`.
 
-* Similarly, for the purpose of the `xxxTextureChannel` spec, a single `X3DTextureTransformNode` (not `MultiTextureTransform`) present inside `Appearance.textureTrasform` field is equivalent to placing this node as the only child of `MultiTextureTransform`. 
+* Similarly, for the purpose of the `xxxTextureChannel` spec, a single `X3DTextureTransformNode` (not `MultiTextureTransform`) present inside `Appearance.textureTrasform` field is equivalent to placing this node as the only child of `MultiTextureTransform`.
 
-    Note that this differs from one `MultiTexture` node behavior in X3D 3.3 (which is a deprecated multi-texturing approach, see below). In case of `MultiTexture`, the X3D specification says that "_If using a MultiTexture node with a geometry node without a MultiTextureTransform node, identity matrices are assumed for all channels_". We deliberately do not place such limitation on `xxxTextureChannel` behavior, as it serves no purpose (it doesn't make things easier for X3D authors or browser implementors). Fixed it in the X3Dv4 spec by this sentence <i>If using a MultiTexture node without a MultiTextureTransform node, texture transformation for channel 0 (if defined) should be used for the 1st texture, and the remaining channels should have identity transformation.</i> 
+    Note that this differs from one `MultiTexture` node behavior in X3D 3.3 (which is a deprecated multi-texturing approach, see below). In case of `MultiTexture`, the X3D specification says that "_If using a MultiTexture node with a geometry node without a MultiTextureTransform node, identity matrices are assumed for all channels_". We deliberately do not place such limitation on `xxxTextureChannel` behavior, as it serves no purpose (it doesn't make things easier for X3D authors or browser implementors). Fixed it in the X3Dv4 spec by this sentence <i>If using a MultiTexture node without a MultiTextureTransform node, texture transformation for channel 0 (if defined) should be used for the 1st texture, and the remaining channels should have identity transformation.</i>
 
 * If `xxxTextureChannel` is >= than the count of nodes inside `MultiTextureCoordinate.texCoord`, then the effect is exactly the same as if the last item on the `MultiTextureCoordinate.texCoord` list was replicated as many times as necessary. Moreover, if there is no "last item" (which means that there are no texture coordinates at all) then the _default texture mapping_ is used. The _default texture mapping_ is specified at each X3D geometry node specification (e.g. `IndexedFaceSet` adjusts the 2D texture to two largest bounding box axes).
 
@@ -469,7 +469,7 @@ We considered various ways to specify this mapping:
 
 - A. (Michalis initial proposal) Use an index to MultiTextureCoordinate / MultiTextureTransform.
 
-    Advantages: 
+    Advantages:
     - least intrusive change in the spec.
     - You can still use DEF / USE to reuse entire `MultiTextureCoordinate` / `MultiTextureTransform` instances.
 
@@ -477,8 +477,8 @@ We considered various ways to specify this mapping:
 
 - B. (Andreas + Michalis idea at one point) Use a unique identifier for the coordinate / transformation, that must match between `xxxTextureMapping` and `mapping` is coordinate/transform node.
 
-    Advantages: 
-    - Full flexibility, 
+    Advantages:
+    - Full flexibility,
     - Improves A: adding/removing coordinates/transformations no longer breaks all the indexes.
     - You can still use DEF / USE to reuse entire `MultiTextureCoordinate` / `MultiTextureTransform` instances.
 
@@ -493,8 +493,8 @@ We considered various ways to specify this mapping:
     Rejected, as then you cannot use multiple appearances with the same geometry, or multiple geometries with the same appearance. If we connect them by DEF / USE links, then the pair "geometry and appearance" becomes tangled. And the usecase of "multiple geometries with the same appearance or same material" is huge (it is natural, also when converting from various formats like glTF, Collada, Spine, and also leads to some natural rendering optimizations).
 
 What does glTF do?
-- It's like B but with identifier being integer (not string). 
-- And only 0, 1 allowed. 
+- It's like B but with identifier being integer (not string).
+- And only 0, 1 allowed.
 - See their texCoord field, that refers to attributes TEXCOORD_0, TEXCOORD_1 etc.
 - Their texture transformations are attached to the texture slot, so any propossal X3D approach would be OK (see [KHR_texture_transform](https://github.com/KhronosGroup/glTF/pull/1015/files)).
 
@@ -506,7 +506,7 @@ Because we have `TwoSidedMaterial`.
 
 And, before you ask: _even removing `TwoSidedMaterial` from X3D 4.0 will not help_.
 
-Because it would stay in all implementations. So simplifying specification by assuming "`X3DMaterialNode` is always one-sided" would be useless, as implementations would have to correct this to "`X3DMaterialNode` may be two-sided because we need to implement `TwoSidedMaterial` in X3D 3.x, and so we need to split it into `X3DOneSidedMaterialNode`". 
+Because it would stay in all implementations. So simplifying specification by assuming "`X3DMaterialNode` is always one-sided" would be useless, as implementations would have to correct this to "`X3DMaterialNode` may be two-sided because we need to implement `TwoSidedMaterial` in X3D 3.x, and so we need to split it into `X3DOneSidedMaterialNode`".
 
 So even if we would remove it, it's better to just have `X3DOneSidedMaterialNode` in the spec, to make it useful for implementors to follow in a straightfoward fashion. Otherwise every existing implementation would need to invent `X3DOneSidedMaterialNode` anyway.
 
@@ -562,17 +562,17 @@ where `diffuseParameter` is usually `diffuseColor * textureSample(diffuseTexture
 Early versions of the PBR work used diffuseParameter with this text:
 
 ```
-Optimization note: The <i>ambientIntensity</i> is multiplied with the <i>diffuseColor</i>, 
-following the lighting equations. Both of these factors can be affected 
-by textures. This means that the final equation for <i>ambient</i> term 
+Optimization note: The <i>ambientIntensity</i> is multiplied with the <i>diffuseColor</i>,
+following the lighting equations. Both of these factors can be affected
+by textures. This means that the final equation for <i>ambient</i> term
 in the Phong lighting model is (in pseudo-code similar to a shader-language):</p>
 
 <pre>vec3(ambientIntensity) * ambientTexture.rgb * diffuseColor * diffuseTexture.rgb</pre>
 
-<p>An obvious optimization in the shader implementation is to calculate 
-<code>diffuse = diffuseColor * diffuseTexture.rgb</code> once, 
-before the rest of the lighting equation, then calculate 
-<code>ambient = ambientIntensity * ambientTexture.rgb * diffuse</code>. 
+<p>An obvious optimization in the shader implementation is to calculate
+<code>diffuse = diffuseColor * diffuseTexture.rgb</code> once,
+before the rest of the lighting equation, then calculate
+<code>ambient = ambientIntensity * ambientTexture.rgb * diffuse</code>.
 This way you avoid sampling the <i>diffuseTexture</i> twice.
 ```
 
@@ -604,11 +604,11 @@ However, doubts occurred because:
 
 - There is a number of comments about it on glTF issues, but I could not find a clear and precise text _what should a valid glTF implementation do_?
 
-    See 
+    See
     * https://github.com/KhronosGroup/glTF/pull/1826
     * https://github.com/KhronosGroup/glTF/issues/915
     * https://github.com/KhronosGroup/glTF-Sample-Viewer/issues/138
-    
+
     See https://user-images.githubusercontent.com/1848368/48957664-d95afe80-ef0e-11e8-9441-d8c7f19bba79.jpg
 
     See Blender exporter notes
@@ -851,7 +851,7 @@ Shape {
       specularTexture ImageTexture { url "specular.png" }
       specularTextureMapping USE Coord2
     }
-    # PROBLEM 1 (smaller): This does not work. 
+    # PROBLEM 1 (smaller): This does not work.
     # This problem is solvable by additional xxxTextureTransformMapping, so it's not a big problem.
     # textureTransform MultiTextureTransform {
     #   textureTransform [

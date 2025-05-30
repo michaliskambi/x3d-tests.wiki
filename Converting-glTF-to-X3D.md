@@ -33,9 +33,9 @@ Two most important accompanying documents for this:
 
 # Who is this document for?
 
-1. For people using glTF in conjunction with X3D. It may be helpful to you to know what happens under the hood when you do `Inline { url "model.gltf" }` in X3D. 
+1. For people using glTF in conjunction with X3D. It may be helpful to you to know what happens under the hood when you do `Inline { url "model.gltf" }` in X3D.
 
-    E.g. it is useful to know that each glTF animation is a `TimeSensor` in X3D, and you can control it from X3D. We demonstrate this case in [skinned_anim_run_animations_from_x3d.x3dv](https://github.com/castle-engine/demo-models/blob/master/blender/skinned_animation/skinned_anim_run_animations_from_x3d.x3dv) (to test it, download [demo models](https://github.com/castle-engine/demo-models/) and open  `blender/skinned_animation/skinned_anim_run_animations_from_x3d.x3dv` with [view3dscene](https://castle-engine.io/view3dscene.php).
+    E.g. it is useful to know that each glTF animation is a `TimeSensor` in X3D, and you can control it from X3D. We demonstrate this case in [skinned_anim_run_animations_from_x3d.x3dv](https://github.com/castle-engine/demo-models/blob/master/blender/skinned_animation/skinned_anim_run_animations_from_x3d.x3dv) (to test it, download [demo models](https://github.com/castle-engine/demo-models/) and open  `blender/skinned_animation/skinned_anim_run_animations_from_x3d.x3dv` with [Castle Model Viewer](https://castle-engine.io/castle-model-viewer).
 
 2. For browser implementors that already support X3D, and want to add glTF. This means you probably want to implement something similar to what I'm doing.
 
@@ -52,18 +52,18 @@ TODO
 
 # Meshes
 
-glTF "mesh" is a collection of glTF "primitives". In X3D this is just a `Group` of `Shape` nodes. 
+glTF "mesh" is a collection of glTF "primitives". In X3D this is just a `Group` of `Shape` nodes.
 
 Most glTF primitive modes translate naturally to X3D:
 - glTF `Triangles` -> X3D `[Indexed]TriangleSet` (indexed or not, depending on whether `indices` are provided in glTF)
-- glTF `TriangleStrip` -> X3D `[Indexed]TriangleStripSet` 
+- glTF `TriangleStrip` -> X3D `[Indexed]TriangleStripSet`
 - glTF `TriangleFan` -> X3D `[Indexed]TriangleFanSet`
 - glTF `LineStrip` -> X3D `[Indexed]LineSet`
 - glTF `Points` -> X3D `PointSet` (note that we don't have `IndexedPointSet` in X3D; it could make sense for consistency, but the usefulness of it would be probably very low; for now in CGE, we just ignore indexes of glTF `Points` primitive, so we possibly display more points)
 
 Careful: glTF `Lines` *do not* naturally map to X3D `[Indexed]LineSet`. glTF `Lines` are like OpenGL `GL_LINES` primitive, i.e. 2 vertexes for each line. X3D `[Indexed]LineSet` is more like a number of OpenGL `GL_LINE_STRIP` primitives.
- 
-In CGE/view3dscene, we have introduced `[Indexed]LineSet.mode` field (see docs: https://castle-engine.io/apidoc/html/X3DNodes.html#TLineMode ):
+
+In [Castle Game Engine](https://castle-engine.io/) / [Castle Model Viewer](https://castle-engine.io/castle-model-viewer), we have introduced `[Indexed]LineSet.mode` field (see docs: https://castle-engine.io/apidoc/html/X3DNodes.html#TLineMode ):
 
 - `STRIP` (default): results in X3D spec behavior, like `GL_LINE_STRIP`.
 - `LOOP`: similar to `STRIP`, but each polyline is automatically closed, so it's like `GL_LINE_LOOP`.
@@ -86,14 +86,14 @@ glTF samplers that animate transformations with `Linear` interpolation can be ex
 
 glTF samplers that animate transformations with `Step` or `CubicSpline` could be expressed in X3D:
 
-- By simulating them using  existing X3D linear interpolation. 
+- By simulating them using  existing X3D linear interpolation.
 
     - For `Step`, you can just duplicate appropriate keys and values. It's not efficient (you'll have 2x more time points), but it is correct.
     - For `CubicSpline`, you can calculate a number of values in-between to approximate the curve e.g. by 10 points. This means you'll have more time points, and it is not fully precise (you'll approximate curve by a number of points), but in practice it works well for typical models.
 
 - Or add a field to X3D interpolators like `mode` to specify mode as [`LINEAR`, `STEP`, `CUBIC_SPLINE`]. This is more efficient, and CGE is going in this direction.
 
-For now, _Castle Game Engine_ 
+For now, _Castle Game Engine_
 
 - approximates `CubicSpline` by a `Linear` with more points (to simulate a curve).
 - as an extension, adds `STEP` mode for interpolators.
@@ -136,7 +136,7 @@ For example this glTF:
 
 glTF node with a camera translates into X3D `OrthoViewpoint` or `Viewpoint` node wrapped in `Transform`. This is mostly straightforward.
 
-X3D `Viewpoint.FieldOfView` is equal to glTF `Camera.Perspective.YFov`. 
+X3D `Viewpoint.FieldOfView` is equal to glTF `Camera.Perspective.YFov`.
 
 Remember when converting that the default X3D `Viewpoint.position` is `0 0 10`, for glTF camera you want to set it to `0 0 0`.
 
@@ -158,7 +158,7 @@ glTF says that the "+Y is up", which means that e.g. gravity should work in -Y d
 
     glTF is backing off from `KHR_materials_pbrSpecularGlossiness`, recommending instead [KHR_materials_specular](https://github.com/KhronosGroup/glTF/tree/main/extensions/2.0/Khronos/KHR_materials_specular)
 
-- We plan to introduce in X3D `PhysicalMaterial` additional fields to support features consistent with glTF PBR extensions. There are 6 PBR extensions relevant now, see 
+- We plan to introduce in X3D `PhysicalMaterial` additional fields to support features consistent with glTF PBR extensions. There are 6 PBR extensions relevant now, see
 
      - https://www.khronos.org/news/press/new-gltf-extensions-raise-the-bar-on-3d-asset-visual-realism
      - https://www.khronos.org/news/press/khronos-releases-wave-of-new-gltf-pbr-3d-material-capabilities
@@ -167,13 +167,13 @@ glTF says that the "+Y is up", which means that e.g. gravity should work in -Y d
 
 While _gamma correction_ is not something to take into account at _conversion_ moment (you don't need to convert nodes/colors differently), it's something to take into account when rendering.
 
-Gamma correction is necessary to get the same rendering results as glTF. X3D does not specify whether to do gamma correction. 
+Gamma correction is necessary to get the same rendering results as glTF. X3D does not specify whether to do gamma correction.
 
 * Analysis what various implementations/specs do about gamma correction: https://github.com/michaliskambi/x3d-tests/wiki/Gamma-correction-in-X3D-and-glTF
 * Documentation of gamma correction in Castle Game Engine: https://castle-engine.io/manual_gamma_correction.php
 
 CGE does gamma correction by default only on PBR materials. This allows to get good look for PBR materials from glTF, but also keep backward-compatible look for Phong and unlit. To be precise:
-- by default gamma correction is enabled for `PhysicalMaterial` (regardless if it comes from glTF or explicit X3D), 
+- by default gamma correction is enabled for `PhysicalMaterial` (regardless if it comes from glTF or explicit X3D),
 - by default it is disabled for `Material` and `UnlitMaterial` (again, regardless if it comes from glTF or explicit X3D).
 
 This is not perfect (for 100% glTF compatibility one should enable it *always*, so also on `UnlitMaterial` -- yes it has an effect on how the emissive color field is processed). But this default seems best to do _"what authors expect"_ while simultaneously _"not break a lot of existing models"_ (we use `UnlitMaterial` a lot internally in CGE already, and the Phong `Material` is used in almost all existing VRML/X3D models).
@@ -182,13 +182,13 @@ For 100% glTF correctness, you should use gamma on all glTF possible materials (
 
 [X3DOM does gamma correction always, by default](https://doc.x3dom.org/tutorials/lighting/gamma/index.html).
 
-Future X3D specification may address this. 
+Future X3D specification may address this.
 
 # alphaMode
 
 glTF allows to specify `alphaMode` which forces the author to explicitly choose alpha treatment: opaque, blend, mask (alpha-test).
 
-X3D 4 now includes the `Appearance.alphaMode` field to express it too. 
+X3D 4 now includes the `Appearance.alphaMode` field to express it too.
 
 I very encourage all browsers to implement it.
 
@@ -225,7 +225,7 @@ glTF says that vertical texture coordinates 0..1 go from top to bottom.
 
 X3D, like OpenGL, says that vertical texture coordinates 0..1 go from bottom to top.
 
-There are various possible ways to reconcile this. 
+There are various possible ways to reconcile this.
 
 * In _Castle Game Engine_ I introduced [flipVertically](https://castle-engine.io/x3d_implementation_texturing_extensions.php#section_flip_vertically) field for this purpose. It is set to `TRUE` for all texture nodes created when importing glTF. This allows me to forget about this problem later (in shader code), and I don't need to process texture coordinates. I only need to flip image vertically at loading, which can be done in zero time (because many graphic formats, like PNG, actually already store the data from bottom to top).
 
@@ -245,31 +245,31 @@ There are various possible ways to reconcile this.
 
 # Skinned mesh animation
 
-TODO. Work in-progress. 
+TODO. Work in-progress.
 
 - In _Castle Game Engine_ we simply read the glTF skinned animation data, and "unpack" it at loading time, using CPU, into `TimeSensor` + `CoordinateInterpolator`. This means that at runtime, we just do `CoordinateInterpolator` animation, not skinned mesh animation anymore. *This is not the final solution*. Although in practice it works very nicely:
 
-    - It is very efficient, even on large models (since `CoordinateInterpolator` is so simple, it's very nicely optimized, even though it means we update GPU vertex object every frame). 
+    - It is very efficient, even on large models (since `CoordinateInterpolator` is so simple, it's very nicely optimized, even though it means we update GPU vertex object every frame).
     - The loading time (when we calculate `CoordinateInterpolator`) isn't a practical problem.
     - It cooperates nicely with _animation blending_.
     - The bones can still be animated, to [attach additional objects to bones, e.g. attach a weapon to the animated hand](https://castle-engine.io/wp/2020/10/09/attach-objects-to-animated-bones-like-weapon-in-characters-hand-by-exposetransforms/).
 
-    Still, there are some big drawbacks: 
+    Still, there are some big drawbacks:
 
     - You can no longer transform bones (just `Transform` nodes) to modify skin at runtime. I mean, you can move bones (translate, rotate) at runtime, but it has no effect on the skinned mesh, since it's animation is now expressed as `CoordinateInterpolator`, and it's already calculated. So you cannot do procedural animation, e.g. you cannot do inverse kinematics at runtime. You can only play the animation that was designed.
     - The memory use of long-running animation is significant. As we precalculate positions, normal vectors, and (in case of bump mapping) tangent vectors for all keyframes, the memory usage is non-trivial when the animation is long and the model is high-poly. We have a log message when it is more than 10 MB.
 
     In CGE we have also implemented H-Anim, which is X3D way of doing skinned mesh animation. However our implementation of H-Anim is not optimized. It moves bones at runtime, but on CPU (not GPU), and this is slow at runtime for non-trivial models. Contrary to glTF, it is not obvious how to implement H-Anim on GPU, likely we should be able to calculate "inverse bind matrices" from H-Anim nodes (thus essentially converting H-Anim -> glTF animation) and then follow glTF skinned animation approach to make it suitable on GPU.
 
-    The future: 
+    The future:
 
-    - We must convert glTF skinned mesh animation into some X3D nodes. Either H-Anim nodes (with additional information to preserve "inverse bind matrices", not calculate them again, when not needed), or some new node like `SkinnedAnimation` node (that would be designed to match glTF approach easily) . These nodes should allow straightforward conversion from glTF, and efficient playback of animation on GPU. 
+    - We must convert glTF skinned mesh animation into some X3D nodes. Either H-Anim nodes (with additional information to preserve "inverse bind matrices", not calculate them again, when not needed), or some new node like `SkinnedAnimation` node (that would be designed to match glTF approach easily) . These nodes should allow straightforward conversion from glTF, and efficient playback of animation on GPU.
 
         glTF animation data already leans extremely nicely toward GPU calculation, we definitely want to use it. I.e. the pipeline "glTF -> X3D nodes -> rendering" *must* preserve the "inverse bind matrices" information and nice GPU-friendly layout. It would be bad if in the middle of this pipeline we have to lose and then recalculate the data to make it efficient.
 
     - See [Efficient skinned animation on GPU using new SkinnedAnimation node](https://castle-engine.io/roadmap#gltf_skinning_gpu) roadmap point.
 
-    - Eventually we want to also speed up existing H-Anim implementation. Whether this happens, depends on user needs. 
+    - Eventually we want to also speed up existing H-Anim implementation. Whether this happens, depends on user needs.
 
         If any major 3D authoring software becomes capable of exporting to H-Anim, then it will have higher priority. Otherwise it may remain at lower priority, I'm afraid. As *any major 3D authoring software* I consider this trio: Blender, 3ds Max, Maya (following Unity and Unreal and CGE and Babylon docs). Right now neither of them has any support to export to H-Anim, as far as I know.
 
@@ -279,20 +279,20 @@ TODO. Work in-progress.
 
     - https://github.com/andreasplesch/x3dom/wiki/RiggedSimple-glTF-conversion
     - https://github.com/andreasplesch/x3dom/wiki/HAnim-and-glTF-skins
-     
+
 # Punctual lights
 
 [glTF punctual lights](https://github.com/KhronosGroup/glTF/tree/master/extensions/2.0/Khronos/KHR_lights_punctual) mostly map nicely to X3D `PointLight`, `SpotLight`, `DirectionalLight`.
 
 The lights equations follows X3D, basically "sum material.emissive + contribution for each light".
 
-- `radius` in glTF has a different falloff than in X3D. TODO: we should have a way to express this in X3D. For now, just copying `radius` from glTF to X3D is good enough. 
+- `radius` in glTF has a different falloff than in X3D. TODO: we should have a way to express this in X3D. For now, just copying `radius` from glTF to X3D is good enough.
 
     In glTF radius = 0 means "no radius (infinity)", while in X3D radius = 0 means literally "zero radius (does not affect anything)". In _Castle Game Engine_ I added extension to interpret `radius` = -1 as infinity, so when reading glTF I just do `if glTF radius = 0 then X3D radius := -1 else X3D radius := glTF radius`.
 
 - `ambientIntensity` of the light can stay 0. glTF has nothing equivalent. And `ambientIntensity` has no effect on `PhysicalMaterial` now.
 
-- `attenuation`: glTF attenuation is not like X3D, although it can be approximated. See https://github.com/KhronosGroup/glTF/blob/master/extensions/2.0/Khronos/KHR_lights_punctual/README.md#range-property , see getRangeAttenuation implementation in https://github.com/KhronosGroup/glTF-Sample-Viewer/blob/master/src/shaders/punctual.glsl . 
+- `attenuation`: glTF attenuation is not like X3D, although it can be approximated. See https://github.com/KhronosGroup/glTF/blob/master/extensions/2.0/Khronos/KHR_lights_punctual/README.md#range-property , see getRangeAttenuation implementation in https://github.com/KhronosGroup/glTF-Sample-Viewer/blob/master/src/shaders/punctual.glsl .
 
     For now, I found it simplest to just set X3D `attenuation` to `0 0 1` to achieve a realistic light similar to glTF.
 
@@ -300,7 +300,7 @@ The lights equations follows X3D, basically "sum material.emissive + contributio
 
     However glTF specifies a different (non-linear) falloff. X3D has linear falloff, glTF has more complicated definition https://github.com/KhronosGroup/glTF/blob/master/extensions/2.0/Khronos/KHR_lights_punctual/README.md#inner-and-outer-cone-angles , sample implementation just implements it by GLSL `smoothstep`.
 
-    TODO: Possibly we should upgrade X3D `SpotLight` to also do this by default? 
+    TODO: Possibly we should upgrade X3D `SpotLight` to also do this by default?
 
 - glTF `intensity` and `color` translate to the same properties in X3D. Yeah, they are just multiplied later.
 

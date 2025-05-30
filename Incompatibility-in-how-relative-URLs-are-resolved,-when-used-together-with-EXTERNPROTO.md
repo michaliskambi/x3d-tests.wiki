@@ -1,6 +1,6 @@
-We have uncovered a serious incompatibility in handling of relative URLs when combined with EXTERNPROTO. 
+We have uncovered a serious incompatibility in handling of relative URLs when combined with EXTERNPROTO.
 
-* [Instant Player](http://www.instantreality.org/), [view3dscene (and Castle Game Engine)](https://castle-engine.io/view3dscene.php), [X_ITE](http://create3000.de/x_ite/) behave one way, 
+* [Instant Player](http://www.instantreality.org/), [Castle Model Viewer (and Castle Game Engine)](https://castle-engine.io/castle-model-viewer), [X_ITE](http://create3000.de/x_ite/) behave one way,
 * while [BS Contact](http://www.bitmanagement.com/) and [Cortona](http://www.cortona3d.com/cortona3d-viewers) behave in another, different way.
 
 The incompatibility only affects browsers that handle EXTERNPROTO, so testing [X3DOM](https://www.x3dom.org/) is not relevant here.
@@ -9,7 +9,7 @@ The issue (and what to do forward) is made even more difficult because, in my mi
 
 Table of Contents:
 * [Testcases](#testcases)
-* [Instant Reality, view3dscene (and Castle Game Engine) and X_ITE approach](#instant-reality-view3dscene-and-castle-game-engine-and-x_ite-approach)
+* [Instant Reality, Castle Model Viewer (and Castle Game Engine) and X_ITE approach](#instant-reality-castle-model-viewer-and-castle-game-engine-and-x_ite-approach)
 * [BS Contact and Cortona approach](#bs-contact-and-cortona-approach)
 * [A solution for X3D authors that works in all browsers intutively](#a-solution-for-x3d-authors-that-works-in-all-browsers-intutively)
 * [How should the specification look like?](#how-should-the-specification-look-like)
@@ -18,11 +18,11 @@ Table of Contents:
 
 This repository contains a ready testcases for everything described below: https://github.com/michaliskambi/x3d-tests/tree/master/relative_urls_in_externproto .
 
-We have also a much more elaborate testcase, exercising various edge-cases around this, inside the _Castle Game Engine_ demo-models, subdirectory prototypes/relative_urls_test: https://github.com/castle-engine/demo-models/tree/master/prototypes/relative_urls_test . You probably don't want to look there immediately -- the testcase we created there got quite complicated :) 
+We have also a much more elaborate testcase, exercising various edge-cases around this, inside the _Castle Game Engine_ demo-models, subdirectory prototypes/relative_urls_test: https://github.com/castle-engine/demo-models/tree/master/prototypes/relative_urls_test . You probably don't want to look there immediately -- the testcase we created there got quite complicated :)
 
-# Instant Reality, view3dscene (and Castle Game Engine) and X_ITE approach
+# Instant Reality, Castle Model Viewer (and Castle Game Engine) and X_ITE approach
 
-_Instant Reality player_,  _view3dscene_ and _X_ITE_ resolve URLs with respect to the **file that contains the node that contains this URL**. Note that _in some edge-cases (see below) this is not the same thing as "file that contains the URL"_.
+_Instant Reality player_,  _Castle Model Viewer_ and _X_ITE_ resolve URLs with respect to the **file that contains the node that contains this URL**. Note that _in some edge-cases (see below) this is not the same thing as "file that contains the URL"_.
 
 This case is handled in a natural way:
 
@@ -42,22 +42,22 @@ This case is handled in a natural way:
     ```
     #X3D V3.2 utf8
     PROFILE Interchange
-    
+
     EXTERNPROTO MyGeometry [
     ] [ "textures/prototype.x3dv#MyGeometry" ]
-    
+
     MyGeometry { }
     ```
 
-The above **works (in Instant Reality / view3dscene / X_ITE), and seems natural for the X3D author**.
+The above **works (in Instant Reality / Castle Model Viewer / X_ITE), and seems natural for the X3D author**.
 
-However, if the prototype exposes an `MFString` field to configure the texture URL, it is not longer intuitive. **This is what works (in Instant Reality / view3dscene / X_ITE), but is not natural to the X3D author**:
+However, if the prototype exposes an `MFString` field to configure the texture URL, it is not longer intuitive. **This is what works (in Instant Reality / Castle Model Viewer / X_ITE), but is not natural to the X3D author**:
 
 * One X3D file `prototype.x3dv` defines a `PROTO` and refers to a texture with a configrable URL:
     ```
     #X3D V3.2 utf8
     PROFILE Interchange
-    PROTO MyGeometry [ 
+    PROTO MyGeometry [
       inputOutput MFString textureUrl ""
     ] {
       Shape {
@@ -71,11 +71,11 @@ However, if the prototype exposes an `MFString` field to configure the texture U
     ```
     #X3D V3.2 utf8
     PROFILE Interchange
-    
+
     EXTERNPROTO MyGeometry [
       inputOutput MFString textureUrl
     ] [ "textures/prototype.x3dv#MyGeometry" ]
-    
+
     MyGeometry { textureUrl "texture.png" }
     ```
 
@@ -87,7 +87,7 @@ So it works, but it's surprising for a normal user. It would be more natural to 
 MyGeometry { textureUrl "textures/texture.png" }
 ```
 
-... but it doesn't work (in Instant Reality / view3dscene / X_ITE).
+... but it doesn't work (in Instant Reality / Castle Model Viewer / X_ITE).
 
 The problem is most dire when the `prototype.x3dv` is on a different server than the `parent_scene.x3dv`. Like, `http://proto-definitions.org/prototype.x3dv` and `http://proto-instances.org/parent_scene.x3dv`. In this case, `parent_scene.x3dv` has no way to pass a relative URL to a texture on it's own server (`proto-instances.org`). All relative URLs are resolved on server `proto-definitions.org`. So `parent_scene.x3dv` is forced to use absolute URLs.
 
@@ -99,7 +99,7 @@ _BS Contact_ and _Cortona_ override the base URLs in expanded prototype (used to
     ```
     #X3D V3.2 utf8
     PROFILE Interchange
-    PROTO MyGeometry [ 
+    PROTO MyGeometry [
       inputOutput MFString textureUrl ""
     ] {
       Shape {
@@ -112,11 +112,11 @@ _BS Contact_ and _Cortona_ override the base URLs in expanded prototype (used to
     ```
     #X3D V3.2 utf8
     PROFILE Interchange
-    
+
     EXTERNPROTO MyGeometry [
       inputOutput MFString textureUrl
     ] [ "textures/prototype.x3dv#MyGeometry" ]
-    
+
     MyGeometry { textureUrl "textures/texture.png" }
     ```
 
@@ -128,7 +128,7 @@ However, on the other hand, the unnatural (and uncomfortable for authors) behavi
     ```
     #X3D V3.2 utf8
     PROFILE Interchange
-    PROTO MyGeometry [ 
+    PROTO MyGeometry [
     ] {
       Shape {
         geometry Box { }
@@ -140,10 +140,10 @@ However, on the other hand, the unnatural (and uncomfortable for authors) behavi
     ```
     #X3D V3.2 utf8
     PROFILE Interchange
-    
+
     EXTERNPROTO MyGeometry [
     ] [ "textures/prototype.x3dv#MyGeometry" ]
-    
+
     MyGeometry { }
     ```
 
@@ -151,7 +151,7 @@ What is weird above is that `prototype.x3dv` has to refer to the texture (that r
 
 So the PROTO author cannot reliably use relative URLs to refer to resources relative to the file that defines the prototype. If the PROTO author wants to use a texture on `proto-definitions.org` server, it cannot use relative URLs for this, even though the texture and `prototype.x3dv` are both on `proto-definitions.org` server. The URLs are resolved with respect to the file that instantiates this prototype, so each instance may refer to a different file (texture, inlined 3d model etc.).
 
-We added in view3dscene a special new flag [RebaseRelativeUrlsInProtos](https://michalis.ii.uni.wroc.pl/cge-www-preview/apidoc/html/X3DNodes.html#RebaseRelativeUrlsInPrototypes) to make it (partially) compatible with BS Contact in this regard. By default, view3dscene (past and future) is compatible 100% with Instant Player and X_ITE in this regard.
+We added in Castle Model Viewer a special new flag [RebaseRelativeUrlsInProtos](https://michalis.ii.uni.wroc.pl/cge-www-preview/apidoc/html/X3DNodes.html#RebaseRelativeUrlsInPrototypes) to make it (partially) compatible with BS Contact in this regard. By default, Castle Model Viewer (past and future) is compatible 100% with Instant Player and X_ITE in this regard.
 
 See also https://github.com/michaliskambi/x3d-tests/issues/3 for tests on more X3D browsers.
 
@@ -171,7 +171,7 @@ The better solution, that works in all browsers and is intuitive for authors, is
     ```
     #X3D V3.2 utf8
     PROFILE Interchange
-    PROTO MyGeometry [ 
+    PROTO MyGeometry [
       inputOutput SFNode textureNode NULL
     ] {
       Shape {
@@ -184,15 +184,15 @@ The better solution, that works in all browsers and is intuitive for authors, is
     ```
     #X3D V3.2 utf8
     PROFILE Interchange
-    
+
     EXTERNPROTO MyGeometry [
       inputOutput SFNode textureNode
     ] [ "textures/prototype.x3dv#MyGeometry" ]
-    
+
     MyGeometry { textureNode ImageTexture { url "textures/texture.png" } }
     ```
 
-This will work OK, because the PROTO parameter is now a complete node, and it's `BaseUrl` will behave in an intuitive way always: `{ url "textures/texture.png" }` is relative to the file that instantiates the prototype, under both Instant Reality, view3dscene, BS Contact and Cortona.
+This will work OK, because the PROTO parameter is now a complete node, and it's `BaseUrl` will behave in an intuitive way always: `{ url "textures/texture.png" }` is relative to the file that instantiates the prototype, under both Instant Reality, Castle Model Viewer, BS Contact and Cortona.
 
 # How should the specification look like?
 

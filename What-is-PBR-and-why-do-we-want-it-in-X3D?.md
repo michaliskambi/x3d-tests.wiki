@@ -15,7 +15,7 @@ Table of Contents:
 
 # What is Physically-based Rendering?
 
-It's a different lighting model. It uses terms like "albedo" (or, equivalent, "baseColor"), "metallic", "roughness". 
+It's a different lighting model. It uses terms like "albedo" (or, equivalent, "baseColor"), "metallic", "roughness".
 
 In comparison, the current (non-PBR) Phong lighting model uses terms like "diffuse" and "specular". There is no simple 1-1 correspondence between these two lighting models. There is no automatic conversion possible -- equations are just different, neither is a generalization of the other.
 
@@ -29,7 +29,7 @@ This image was made with an environment of uniform medium gray. [An interactive 
 
 This display was built using [XSeen](http://XSeen.org/), which is built on top of [THREE.js](https://threejs.org/). Thank you to Leonard Daly for creating this!
 
-# Useful resources to learn about PBR 
+# Useful resources to learn about PBR
 
 * https://www.marmoset.co/posts/basic-theory-of-physically-based-rendering/
 * https://www.marmoset.co/posts/physically-based-rendering-and-you-can-too/
@@ -71,7 +71,7 @@ In the context of X3D, this paper proposes new X3D nodes `PhysicalMaterial` and 
 
 * Is a standard:
     * In glTF 2.
-    * In Unity3d 5. 
+    * In Unity3d 5.
     * In Unreal Engine 4.
 
 * It can be easily used in other software too:
@@ -111,9 +111,9 @@ The new model (PBR) is the way of the future, but I think no-one will stop using
 This is sensible because:
 
 * X3D 4.0 is taking time to be released. Let's not burden it more than necessary.
-* X3D 4.0 may include glTF support for meshes. It seems reasonable to integrate X3D with glTF incrementally: 
-    * X3D 4.0 allows to use glTF for meshes (using `ExternalGeometry`, like X3DOM is already doing). 
-    * X3D 4.1 allows to use glTF for lighting too (using `Inline`). 
+* X3D 4.0 may include glTF support for meshes. It seems reasonable to integrate X3D with glTF incrementally:
+    * X3D 4.0 allows to use glTF for meshes (using `ExternalGeometry`, like X3DOM is already doing).
+    * X3D 4.1 allows to use glTF for lighting too (using `Inline`).
     * This allows existing X3D implementors to also incrementally integrate with glTF.
 
 # How does this affect my other proposals?
@@ -128,9 +128,9 @@ This is sensible because:
 
     1. To upgrade the Phong lighting model, let's extract from `CommonSurfaceShader` useful concepts, like `diffuseTexture`, `specularTexture`, `emissiveTexture`, and add them to the normal `Material`. This will also make `Material` consistent with PBR's `PhysicalMaterial`, as `PhysicalMaterial` already does incorporate mechanism to parametrize everything using textures (`albedoFactor`, `albedoMap`).
 
-    2. We need to invent a way to add normalmaps (and maybe displacement maps) for `PhysicalMaterial`, as the need for normalmaps is the same for old and new (non-PBR and PBR) lighting models. X3D standard currently does not allow to reliably provide normalmaps (without writing your own shaders), which is a pity -- normalmaps are an absolute norm in modern 3D content creation. `CommonSurfaceShader` was a solution for this, but only in case of non-PBR. If we want to include normalmaps for both non-PBR and PBR, we need to design a new solution for this. For starters, I propose a new simple field on Appearance like `Appearance.normalMap`, like this view3dscene/Castle Game Engine extension: https://castle-engine.io/x3d_implementation_texturing_extensions.php#section_ext_bump_mapping 
+    2. We need to invent a way to add normalmaps (and maybe displacement maps) for `PhysicalMaterial`, as the need for normalmaps is the same for old and new (non-PBR and PBR) lighting models. X3D standard currently does not allow to reliably provide normalmaps (without writing your own shaders), which is a pity -- normalmaps are an absolute norm in modern 3D content creation. `CommonSurfaceShader` was a solution for this, but only in case of non-PBR. If we want to include normalmaps for both non-PBR and PBR, we need to design a new solution for this. For starters, I propose a new simple field on Appearance like `Appearance.normalMap`, like this [Castle Model Viewer](https://castle-engine.io/castle-model-viewer) / Castle Game Engine extension: https://castle-engine.io/x3d_implementation_texturing_extensions.php#section_ext_bump_mapping
 
-* The need to [[Make RGB and grayscale textures treatment consistent]] remains. 
+* The need to [[Make RGB and grayscale textures treatment consistent]] remains.
 
     1. Although the problem described there (inconsistent RGB and grayscale texture treatment) applies only to the old lighting model, it still remains, since the old lighting model stays. Existing browsers treat it inconsistently, let's make it consistent in X3D 4.0.
 
@@ -161,4 +161,4 @@ However, it seems to me that X3D should adopt the "metallic-roughness" model of 
 
 - Some more arguments are in https://jmonkeyengine.github.io/wiki/jme3/advanced/pbr_part1.html (see the "pros" / "cons" in "Metalness workflow" / "Specular workflow" there. To me, it seems that the metallic-roughness workflow is a winner: less texture space, easier color concept. The only advantage of specular-glossiness is that it allows easier upgrade for graphic artists, but since this upgrade cannot be automated anyway, this advantage is not big.
 
-    Also note that in X3D standard (if you don't consider `CommonSurfaceShader`, which is not a standard node), there is no way to specify specular maps in X3D. So upgrading from "Phong lighting model -> PBR metallic-roughness" may pose a similar difficulty as upgrading "Phong lighting model -> PBR specular-glossiness" for the artists. TODO: This is something that would be nice to check in practice, of course. I hope to check it once I implement PBR in view3dscene/Castle Game Engine.
+    Also note that in X3D standard (if you don't consider `CommonSurfaceShader`, which is not a standard node), there is no way to specify specular maps in X3D. So upgrading from "Phong lighting model -> PBR metallic-roughness" may pose a similar difficulty as upgrading "Phong lighting model -> PBR specular-glossiness" for the artists.

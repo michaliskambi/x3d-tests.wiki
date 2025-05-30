@@ -32,9 +32,9 @@ I already included the `UnlitMaterial` node:
 
 - in my summary on [[X3D version 4: New features of materials, lights and textures]]
 - and in [Web3D pull request](https://github.com/Web3DConsortium/X3D/pull/8)
-- It is also already implemented in [Castle Game Engine (CGE)](https://castle-engine.io/) and [view3dscene](https://castle-engine.io/view3dscene.php).
+- It is also already implemented in [Castle Game Engine (CGE)](https://castle-engine.io/) and [Castle Model Viewer](https://castle-engine.io/castle-model-viewer).
 
-The initial tests are in https://github.com/michaliskambi/x3d-tests/tree/master/pbr/unlit_material . You can use [view3dscene from snapshot](http://michalis.ii.uni.wroc.pl/view3dscene-snapshots/) to see the "reference output" for these tests now.
+The tests are in https://github.com/michaliskambi/x3d-tests/tree/master/pbr/unlit_material . You can use [Castle Model Viewer](https://castle-engine.io/castle-model-viewer) to see the "reference output" for these tests now.
 
 # Why
 
@@ -61,9 +61,9 @@ However the above solution (`Material` with all parameters except "emissive" set
 
 ## Interaction with `Appearance.texture`
 
-This is one problem with _"poor way of simulating unlit material"_: 
+This is one problem with _"poor way of simulating unlit material"_:
 
-In X3D 3 lighting equations, we say "use `Appearance.texture` for the diffuse factor". 
+In X3D 3 lighting equations, we say "use `Appearance.texture` for the diffuse factor".
 
 Which means that `Appearance.texture` should not modify a material with diffuseColor = zero. (In Phong shading; in Gouraud shading, `Appearance.texture` modifies everything, but this is not correct with respect to X3D 3 lighting equations, it's just a necessary consequence of the Gouraud shading optimization.)
 

@@ -36,18 +36,18 @@ Table of Contents:
 
 # Who am I?
 
-I'm the author of [Castle Game Engine (CGE)](https://castle-engine.io/) and [view3dscene](https://castle-engine.io/view3dscene.php). Within CGE:
+I'm the author of [Castle Game Engine (CGE)](https://castle-engine.io/) and [Castle Model Viewer](https://castle-engine.io/castle-model-viewer). Within CGE:
 
 - we use X3D nodes as a scene graph in our engine. In simple terms: you have an API to build/modify X3D nodes in our engine.
 - we also use X3D as a format to interchange assets (along with other formats, like glTF).
 
-As of 2020-07, almost all of the changes described on this page are already implemented in CGE. So you can download [view3dscene 3.19](https://castle-engine.io/view3dscene.php) to get X3D browser that supports most of these features *right now*.
+As of 2020-07, almost all of the changes described on this page are already implemented in CGE. So you can download [Castle Model Viewer](https://castle-engine.io/castle-model-viewer) to get X3D browser that supports most of these features *right now*.
 
 # How do we do it?
 
 The [pull request to the Web3D spec (only for Web3D members)](https://github.com/Web3DConsortium/X3D/pull/8) contained them all. It is now merged to master branch.
 
-There are a number of test files to check these features in https://github.com/michaliskambi/x3d-tests/ . You can download this repository, and open X3D files in the `pbr/` subdirectory with [snapshot version of view3dscene](https://castle-engine.io/view3dscene.php).
+There are a number of test files to check these features in https://github.com/michaliskambi/x3d-tests/ . You can download this repository, and open X3D files in the `pbr/` subdirectory with [Castle Model Viewer](https://castle-engine.io/castle-model-viewer).
 
 # Details
 
@@ -78,11 +78,11 @@ X3DOneSidedMaterialNode : X3DMaterialNode {
 
 Implementors note: `emissiveColor` is moved here, from `Material`.
 
-Note: `normalScale` is a trick from glTF to make the normal map effect more emphasized or less emphasized. glTF also has this, see [normalTextureInfo.scale](https://github.com/KhronosGroup/glTF/tree/master/specification/2.0). The exact equation is 
+Note: `normalScale` is a trick from glTF to make the normal map effect more emphasized or less emphasized. glTF also has this, see [normalTextureInfo.scale](https://github.com/KhronosGroup/glTF/tree/master/specification/2.0). The exact equation is
 
 ```
 normal.xyz = normalize(
-  (textureSample(normalTexture).rgb * vec3(2,2,2) - vec3(1,1,1)) * 
+  (textureSample(normalTexture).rgb * vec3(2,2,2) - vec3(1,1,1)) *
   vec3(normalScale, normalScale, 1)
 )
 ```
@@ -102,9 +102,9 @@ So you get new `Material` fields like:
 
 *Reasons*: Ability to configure every material "slot" by a texture is a popular feature now in 3D graphics, present also in Blender, Unity materials, as well as [CommonSurfaceShader](https://castle-engine.io/x3d_implementation_texturing_extensions.php#section_ext_common_surface_shader). It is also consistent with new `PhysicalMaterial`.
 
-Backward compatibility: _almost_ 100%. You can still specify textures within `Appearance.texture`, they will work as before (will be applied to diffuse). And `Material` node still performs Phong shading, 100% compatible with X3D 3. 
+Backward compatibility: _almost_ 100%. You can still specify textures within `Appearance.texture`, they will work as before (will be applied to diffuse). And `Material` node still performs Phong shading, 100% compatible with X3D 3.
 
-* The one change in compatibility is that now the `Appearance.texture` doesn't affect the final ambient color. That is, final ambient is now `ambient = light.ambientIntensity * material.ambientIntensity * material.diffuseColor * material.ambientTexture`. Previously it was  `ambient = light.ambientIntensity * material.ambientIntensity * (material.diffuseColor or material.diffuseTexture)`. This change makes ambient more independent from other factors, just like diffuse and specular are independent. 
+* The one change in compatibility is that now the `Appearance.texture` doesn't affect the final ambient color. That is, final ambient is now `ambient = light.ambientIntensity * material.ambientIntensity * material.diffuseColor * material.ambientTexture`. Previously it was  `ambient = light.ambientIntensity * material.ambientIntensity * (material.diffuseColor or material.diffuseTexture)`. This change makes ambient more independent from other factors, just like diffuse and specular are independent.
 
     You can always pass as `ambientTexture` the same value as `diffuseTexture`. This effectively brings back old behavior.
 
@@ -244,7 +244,7 @@ The new rule can be applied by browsers conditionally, like `if (X3D header indi
 
 - (Deferred to X3D 4.1) [[Image Based Lighting (EnvironmentLight node)]]
 
-- (Deferred to X3D 4.1) Gamma correction. We need gamma correction to actually reproduce glTF rendering results correctly, since glTF requires gamma correction, it's not even optional in glTF. 
-    - [Castle Game Engine implements gamma correction](https://castle-engine.io/manual_gamma_correction.php) and makes it default for `PhysicalMaterial`. 
+- (Deferred to X3D 4.1) Gamma correction. We need gamma correction to actually reproduce glTF rendering results correctly, since glTF requires gamma correction, it's not even optional in glTF.
+    - [Castle Game Engine implements gamma correction](https://castle-engine.io/manual_gamma_correction.php) and makes it default for `PhysicalMaterial`.
     - [X3DOM implements gamma correction](https://github.com/michaliskambi/x3d-tests/wiki/Gamma-correction-in-X3D-and-glTF) and makes it default for all materials.
     - Further discussion needed on what to do within X3D spec.

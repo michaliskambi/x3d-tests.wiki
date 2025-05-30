@@ -10,15 +10,15 @@ Register on https://www.web3d.org/pbr-x3d4-using-gltf
 
 ## Summary
 
-We will go over the new features in X3D 4 related to materials, lighting and textures. These include 
+We will go over the new features in X3D 4 related to materials, lighting and textures. These include
 
-- physically based rendering, 
-- normal maps, 
-- more ways to affect materials by textures, 
+- physically based rendering,
+- normal maps,
+- more ways to affect materials by textures,
 - close alignment with PBR in glTF,
 - upcoming work: environment light.
 
-I will make this a practical session: for everything that I'll describe, I'll also show how to actually write it in X3D, and render using [Castle Game Engine](https://castle-engine.io/) / [view3dscene](https://castle-engine.io/view3dscene.php).
+I will make this a practical session: for everything that I'll describe, I'll also show how to actually write it in X3D, and render using [Castle Game Engine](https://castle-engine.io/) / [Castle Model Viewer](https://castle-engine.io/castle-model-viewer).
 
 ## Short Plan
 
@@ -106,9 +106,9 @@ I will make this a practical session: for everything that I'll describe, I'll al
   https://github.com/michaliskambi/x3d-tests/wiki/Converting-glTF-to-X3D
 
   My viewer:
-  Castle Game Engine and view3dscene
+  Castle Game Engine and Castle Model Viewer
   https://castle-engine.io/
-  https://castle-engine.io/view3dscene.php
+  https://castle-engine.io/castle-model-viewer
 
-  Conversion: use view3dscene, or online
+  Conversion: use Castle Model Viewer, or online
   https://castle-engine.io/convert.php
