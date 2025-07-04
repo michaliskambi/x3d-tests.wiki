@@ -21,6 +21,31 @@ Note: It is always optional.
 
 Note 2: No need for `tangentPerVertex`, `tangentIndex` etc. The `Tangent` assignment can follow normal vectors.
 
+## Prose for spec
+
+
+Each element in the <code>vector</code> array provides a unit XYZ vector defining a tangent direction on the surface.
+
+The 4th component of each vector, W, must be -1.0 or 1.0 and indicates the handedness of the tangent base (see the <i>bitangent</i> equation below). All vertexes of the same triangle must have the same W value for their tangent vectors.
+
+Tangent vectors, if provided using this node, determine the <i>tangent space</i> in which the normalmaps (specified in the <code>normalTexture</code> fields of various material nodes) are specified. This is the space in which <i>bump mapping</i> algorithms operate. At each point of the surface, the tangent space is defined by:
+
+1. The <i>tangent</i> vector determines local (in <i>tangent space</i>) direction of <code>X</code>.
+2. The <i>bitangent</i> vector determines local (in <i>tangent space</i>) direction of <code>Y</code>.
+3. The <i>normal</i> vector determines local (in <i>tangent space</i>) direction of <code>Z</code>.
+
+These 3 vector values are determined as follows:
+
+1. The value of <i>normal</i> is provided using the <code>Normal</code> node or automatically calculated following the specification of geometry nodes.
+
+2. The value of <i>tangent</i> is provided using this node, <code>Tangent</code>. The order and count of values specified by this node matches exactly the order and count of values as would be given by the <code>Normal</code> node.
+
+    If the tangent vectors are not specified for a given mesh, the implementation should calculate them (if necessary, to apply <code>normalTexture</code>) for example using the <i>MikkTSpace</i> algorithm. Authors using <code>normalTexture</code> are encouraged to <i>not</i> rely on a particular algorithm used by the X3D browser to auto-calculate the tangent vectors, and instead provide explicit <code>Tangent</code> values to achieve the same rendering results as the 3D software used for creating normalmaps.
+
+3. The <i>bitangent</i> value mentioned above is always automatically calculated like this:
+
+    <code>bitangent = crossProduct(normal, tangent.xyz) * tangent.w</code>
+
 ## Current State
 
 As of now, both X_ITE and Castle Game Engine have extensions to define Tangent node.
