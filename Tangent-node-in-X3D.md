@@ -1,3 +1,9 @@
+## This is DONE in X3D 4.1
+
+X3D 4.1 (draft for now) contains everything we need, following our proposal. Excellent! :)
+
+See [Tangent node in X3D 4.1 (draft)](https://www.web3d.org/specifications/X3Dv4Draft/ISO-IEC19775-1v4.1-CD//Part01/components/rendering.html#Tangent) spec.
+
 ## Proposition
 
 We propose adding `Tangent` node to X3D:
