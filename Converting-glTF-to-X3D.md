@@ -41,9 +41,8 @@ Two most important accompanying documents for this:
 
 # Sample glTF files
 
-* Khronos: https://github.com/KhronosGroup/glTF-Sample-Models (free, good coverage of glTF features, some impressive some just a boring feature test)
-* Sketchfab: https://sketchfab.com/features/gltf (a lot of really impressive graphically models)
-* Google Poly: https://poly.google.com/search/gltf (not much worth, many duplicates, many copies from Khronos)
+* Khronos: https://github.com/KhronosGroup/glTF-Sample-Assets/ (free, good coverage of glTF features, some impressive and some just a boring feature test)
+* Sketchfab: https://sketchfab.com/features/gltf (a lot of really impressive graphically models), see also [Castle Game Engine and Sketchfab integration](https://castle-engine.io/sketchfab)
 * Castle Game Engine tests: https://github.com/castle-engine/demo-models/tree/master/blender , https://github.com/castle-engine/demo-models/tree/master/gltf .
 
 <!-- # Sample input (glTF) and output (X3D)
@@ -61,7 +60,11 @@ Most glTF primitive modes translate naturally to X3D:
 - glTF `LineStrip` -> X3D `[Indexed]LineSet`
 - glTF `Points` -> X3D `PointSet` (note that we don't have `IndexedPointSet` in X3D; it could make sense for consistency, but the usefulness of it would be probably very low; for now in CGE, we just ignore indexes of glTF `Points` primitive, so we possibly display more points)
 
-Careful: glTF `Lines` *do not* naturally map to X3D `[Indexed]LineSet`. glTF `Lines` are like OpenGL `GL_LINES` primitive, i.e. 2 vertexes for each line. X3D `[Indexed]LineSet` is more like a number of OpenGL `GL_LINE_STRIP` primitives.
+Most of vertex attributes and texture parameters have a straightforward translation.
+
+## Line modes, to make X3D line geometries more like OpenGL and glTF line primitives
+
+glTF `Lines` *do not* naturally map to X3D `[Indexed]LineSet`, unfortunately. glTF `Lines` are like OpenGL `GL_LINES` primitive, i.e. 2 vertexes for each line. X3D `[Indexed]LineSet` is more like a number of OpenGL `GL_LINE_STRIP` primitives. 
 
 In [Castle Game Engine](https://castle-engine.io/) / [Castle Model Viewer](https://castle-engine.io/castle-model-viewer), we have introduced `[Indexed]LineSet.mode` field (see docs: https://castle-engine.io/apidoc/html/X3DNodes.html#TLineMode ):
 
@@ -74,7 +77,9 @@ In effect we can also handle:
 - glTF `Lines` -> X3D `[Indexed]LineSet` with `lineMode` = `PAIR`
 - glTF `LineLoop` -> X3D `[Indexed]LineSet` with `lineMode` = `LOOP`
 
-Most of vertex attributes and texture parameters have a straightforward translation.
+In effect, we also have more ways to express lines in X3D, that map nicely to efficient rendering.
+
+## Tangent information
 
 For explicit tangent information, 
 - CGE has extension [`Tangent` node](https://castle-engine.io/x3d_implementation_rendering_extensions.php#section_Explicit_tangent_vectors). 
@@ -247,9 +252,7 @@ There are various possible ways to reconcile this.
 
 # Skinned mesh animation
 
-TODO. Work in-progress.
-
-OLD (current `master` branch):
+## Old approach (current `master` branch): precalculation, TODO: to be removed
 
 - In _Castle Game Engine_ we simply read the glTF skinned animation data, and "unpack" it at loading time, using CPU, into `TimeSensor` + `CoordinateInterpolator`. This means that at runtime, we just do `CoordinateInterpolator` animation, not skinned mesh animation anymore. *This is not the final solution*. Although in practice it works very nicely:
 
@@ -266,7 +269,7 @@ OLD (current `master` branch):
 
     In CGE we have also implemented H-Anim, which is X3D way of doing skinned mesh animation. However our implementation of H-Anim is not optimized. It moves bones at runtime, but on CPU (not GPU), and this is slow at runtime for non-trivial models. Contrary to glTF, it is not obvious how to implement H-Anim on GPU, likely we should be able to calculate "inverse bind matrices" from H-Anim nodes (thus essentially converting H-Anim -> glTF animation) and then follow glTF skinned animation approach to make it suitable on GPU.
 
-NEW (branch `skinned-animation-gpu`, not yet merged):
+## New approach (implemented in branch `skinned-animation-gpu`, not yet merged): Skin node, animation using shader code
 
 - We convert glTF skinned mesh animation new `Skin` node, https://castle-engine.io/skin . This matches glTF perfectly. Multiple shapes with per-vertex joints/weights, inverse bind matrices assumed to be provided. Importing from glTF (which is most common case for CGE at this point) is trivial, efficient, no need to any extra processing.
 
@@ -276,7 +279,7 @@ NEW (branch `skinned-animation-gpu`, not yet merged):
 
     (To put more priority on this, we have to see more H-Anim adoption first, though. If any major 3D authoring software becomes capable of exporting to H-Anim, then it will have higher priority. Otherwise it may remain at lower priority, I'm afraid. As *any major 3D authoring software* I consider this trio: Blender, 3ds Max, Maya (following Unity and Unreal and CGE and Babylon docs). Right now neither of them has any support to export to H-Anim, as far as I know.)
 
-Notes:
+## Other notes
 
 - As an optimization, in CGE we also use [Shape.collision](https://castle-engine.io/x3d_implementation_shape_extensions.php#section_ext_shape_collision) to make the animated shape collide as a bbox, and [animated Shape.bbox](https://castle-engine.io/x3d_implementation_shape_extensions.php#section_ext_shape_bbox) to make it reflect the current animation. This makes animation faster (no need to recalculate bounding boxes when shape is changing, it's not even possible when animation using skin is done on GPU).
 
