@@ -76,7 +76,9 @@ In effect we can also handle:
 
 Most of vertex attributes and texture parameters have a straightforward translation.
 
-For explicit tangent information, CGE has extension [`Tangent` node](https://castle-engine.io/x3d_implementation_rendering_extensions.php#section_Explicit_tangent_vectors).
+For explicit tangent information, 
+- CGE has extension [`Tangent` node](https://castle-engine.io/x3d_implementation_rendering_extensions.php#section_Explicit_tangent_vectors). 
+- ...which is now part of X3D 4.1. See https://github.com/michaliskambi/x3d-tests/wiki/Tangent-node-in-X3D .
 
 # Transformations and their animations
 
@@ -247,6 +249,8 @@ There are various possible ways to reconcile this.
 
 TODO. Work in-progress.
 
+OLD (current `master` branch):
+
 - In _Castle Game Engine_ we simply read the glTF skinned animation data, and "unpack" it at loading time, using CPU, into `TimeSensor` + `CoordinateInterpolator`. This means that at runtime, we just do `CoordinateInterpolator` animation, not skinned mesh animation anymore. *This is not the final solution*. Although in practice it works very nicely:
 
     - It is very efficient, even on large models (since `CoordinateInterpolator` is so simple, it's very nicely optimized, even though it means we update GPU vertex object every frame).
@@ -258,22 +262,23 @@ TODO. Work in-progress.
 
     - You can no longer transform bones (just `Transform` nodes) to modify skin at runtime. I mean, you can move bones (translate, rotate) at runtime, but it has no effect on the skinned mesh, since it's animation is now expressed as `CoordinateInterpolator`, and it's already calculated. So you cannot do procedural animation, e.g. you cannot do inverse kinematics at runtime. You can only play the animation that was designed.
     - The memory use of long-running animation is significant. As we precalculate positions, normal vectors, and (in case of bump mapping) tangent vectors for all keyframes, the memory usage is non-trivial when the animation is long and the model is high-poly. We have a log message when it is more than 10 MB.
+    - On some models, loading time is an issue...
 
     In CGE we have also implemented H-Anim, which is X3D way of doing skinned mesh animation. However our implementation of H-Anim is not optimized. It moves bones at runtime, but on CPU (not GPU), and this is slow at runtime for non-trivial models. Contrary to glTF, it is not obvious how to implement H-Anim on GPU, likely we should be able to calculate "inverse bind matrices" from H-Anim nodes (thus essentially converting H-Anim -> glTF animation) and then follow glTF skinned animation approach to make it suitable on GPU.
 
-    The future:
+NEW (branch `skinned-animation-gpu`, not yet merged):
 
-    - We must convert glTF skinned mesh animation into some X3D nodes. Either H-Anim nodes (with additional information to preserve "inverse bind matrices", not calculate them again, when not needed), or some new node like `SkinnedAnimation` node (that would be designed to match glTF approach easily) . These nodes should allow straightforward conversion from glTF, and efficient playback of animation on GPU.
+- We convert glTF skinned mesh animation new `Skin` node, https://castle-engine.io/skin . This matches glTF perfectly. Multiple shapes with per-vertex joints/weights, inverse bind matrices assumed to be provided. Importing from glTF (which is most common case for CGE at this point) is trivial, efficient, no need to any extra processing.
 
-        glTF animation data already leans extremely nicely toward GPU calculation, we definitely want to use it. I.e. the pipeline "glTF -> X3D nodes -> rendering" *must* preserve the "inverse bind matrices" information and nice GPU-friendly layout. It would be bad if in the middle of this pipeline we have to lose and then recalculate the data to make it efficient.
+- Best of all: just like glTF skinning, we have efficient GPU-based (using shaders) skinned animation implementation.
 
-    - See [Efficient skinned animation on GPU using new SkinnedAnimation node](https://castle-engine.io/roadmap#gltf_skinning_gpu) roadmap point.
+- In the future the `HAnimHumanoid` will be internally realized using `Skin` too, so H-Anim nodes will also get a boost for performance.
 
-    - Eventually we want to also speed up existing H-Anim implementation. Whether this happens, depends on user needs.
+    (To put more priority on this, we have to see more H-Anim adoption first, though. If any major 3D authoring software becomes capable of exporting to H-Anim, then it will have higher priority. Otherwise it may remain at lower priority, I'm afraid. As *any major 3D authoring software* I consider this trio: Blender, 3ds Max, Maya (following Unity and Unreal and CGE and Babylon docs). Right now neither of them has any support to export to H-Anim, as far as I know.)
 
-        If any major 3D authoring software becomes capable of exporting to H-Anim, then it will have higher priority. Otherwise it may remain at lower priority, I'm afraid. As *any major 3D authoring software* I consider this trio: Blender, 3ds Max, Maya (following Unity and Unreal and CGE and Babylon docs). Right now neither of them has any support to export to H-Anim, as far as I know.
+Notes:
 
-    As an optimization, in CGE we also use [Shape.collision](https://castle-engine.io/x3d_implementation_shape_extensions.php#section_ext_shape_collision) to make the animated shape collide as a bbox, and [animated Shape.bbox](https://castle-engine.io/x3d_implementation_shape_extensions.php#section_ext_shape_bbox) to make it reflect the current animation. This makes animation faster (no need to recalculate bounding boxes when shape is changing).
+- As an optimization, in CGE we also use [Shape.collision](https://castle-engine.io/x3d_implementation_shape_extensions.php#section_ext_shape_collision) to make the animated shape collide as a bbox, and [animated Shape.bbox](https://castle-engine.io/x3d_implementation_shape_extensions.php#section_ext_shape_bbox) to make it reflect the current animation. This makes animation faster (no need to recalculate bounding boxes when shape is changing, it's not even possible when animation using skin is done on GPU).
 
 - In X3DOM, _Andreas Plesch_ started investigating how to convert glTF skinned animation into H-Anim. It isn't finished (and so is not yet actually implemented in X3DOM), but should be a great starting point to resume. Thank you for documenting it! The links:
 
