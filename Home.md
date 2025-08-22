@@ -7,7 +7,7 @@ wishes have a solution in existing extensions (not just from Castle Game Engine)
 
 ## High priority
 
-* `EnvironmentLight` (image-based lighting). I initially planned to do it along with PBR for X3D 4.0, but just didn't have time. See notes on [[X3D version 4: New features of materials, lights and textures]].
+* [[Image Based Lighting (EnvironmentLight node)]]. `EnvironmentLight` (image-based lighting). I initially planned to do it along with PBR for X3D 4.0, but just didn't have time. See notes on [[X3D version 4: New features of materials, lights and textures]].
 
 * Express everything from glTF nicely as X3D nodes. 
 
