@@ -7,18 +7,6 @@ wishes have a solution in existing extensions (not just from Castle Game Engine)
 
 ## High priority
 
-I actually managed to tackle most of these things :) My prose to address this is now [part of X3D 4.0 (2nd working draft)](https://www.web3d.org/specifications/X3Dv4Draft/ISO-IEC19775-1v4-WD2/). It is summarized in [[X3D version 4: New features of materials, lights and textures]].
-
-* (DONE!) [[Include PBR (PhysicalMaterial and related concepts) in the official X3D specification]]
-    * [[What is PBR and why do we want it in X3D?]]
-    * [[How to add PBR to X3D?]]
-    * Note that the ideas described on [[How to add PBR to X3D?]] deal also with the question "how to add `CommonSurfaceShader` features to the X3D specification". In a perfect world, we do not add the `CommonSurfaceShader` node itself, but we make it's features available through other fields (extending `Material` and `Appearance` with new fields).
-    * [[Specification changes, to include PBR and related features]]
-
-* (DONE!) [[Make RGB and grayscale textures treatment consistent]]
-
-## (WORKING ON IT) Next priority
-
 * `EnvironmentLight` (image-based lighting). I initially planned to do it along with PBR for X3D 4.0, but just didn't have time. See notes on [[X3D version 4: New features of materials, lights and textures]].
 
 * Express everything from glTF nicely as X3D nodes. 
@@ -59,7 +47,17 @@ The "lower priority" doesn't necessarily mean that something is not important (e
 
 * Consider also other [extensions from Castle Game Engine that could be generally useful in the X3D standard](http://web3d.org/pipermail/x3d-public_web3d.org/2017-April/006345.html).
 
-## No longer relevant
+## DONE, or no longer relevant
+
+I actually managed to tackle most of these things :) My prose to address this is now [part of X3D 4.0 (2nd working draft)](https://www.web3d.org/specifications/X3Dv4Draft/ISO-IEC19775-1v4-WD2/). It is summarized in [[X3D version 4: New features of materials, lights and textures]].
+
+* (DONE!) [[Include PBR (PhysicalMaterial and related concepts) in the official X3D specification]]
+    * [[What is PBR and why do we want it in X3D?]]
+    * [[How to add PBR to X3D?]]
+    * Note that the ideas described on [[How to add PBR to X3D?]] deal also with the question "how to add `CommonSurfaceShader` features to the X3D specification". In a perfect world, we do not add the `CommonSurfaceShader` node itself, but we make it's features available through other fields (extending `Material` and `Appearance` with new fields).
+    * [[Specification changes, to include PBR and related features]]
+
+* (DONE!) [[Make RGB and grayscale textures treatment consistent]]
 
 * (SUPERSEDED BY PBR CHANGES) [[Include CommonSurfaceShader in the official X3D specification]]. This was my proposal when I was not thinking about PBR yet, and I only wanted to upgrade the existing Phong lighting model. Consider this proposal as obsolte. Better focus on what I described in [[How to add PBR to X3D?]].
 
