@@ -33,11 +33,7 @@ wishes have a solution in existing extensions (not just from Castle Game Engine)
 
 - [[Deprecate some unused and badly specified MultiTexturing specification pieces]]. See also [Multi-texturing problems (description, along with test cases and screenshots)](https://castle-engine.io/x3d_multi_texturing.php)
 
-- [[Shadows]]
-
 - [[KTX]]
-
-* [[Clarify the usage of quotes and backslashes for MFString and SFString in XML encoding]]
 
 * [[Incompatibility in how relative URLs are resolved, when used together with EXTERNPROTO]]
 
@@ -62,6 +58,10 @@ I actually managed to tackle most of these things :) My prose to address this is
 * (SUPERSEDED BY PBR CHANGES) [[Include CommonSurfaceShader in the official X3D specification]]. This was my proposal when I was not thinking about PBR yet, and I only wanted to upgrade the existing Phong lighting model. Consider this proposal as obsolte. Better focus on what I described in [[How to add PBR to X3D?]].
 
 * (DONE) [[Do not deprecate "Programmable Shaders" component]]. This is DONE, i.e. we will *not* deprecate this component, thanks to a voice from me and others.
+
+- (DONE) [[Shadows]]
+
+* (no longer relevant; X3D spec did it differently) [[Clarify the usage of quotes and backslashes for MFString and SFString in XML encoding]]
 
 # License
 
