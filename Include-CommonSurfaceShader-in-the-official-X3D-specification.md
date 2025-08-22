@@ -1,6 +1,6 @@
-**This was an old plan, it is no longer relevant. Our Material extensions done in X3D 4.0 (every parameter can be customized by a texture) replace the `CommonSurfaceShader`, in a better way (and are consistent with `PhysicalMaterial` and `UnlitMaterial`.**
+**This was an old plan, it is no longer relevant. Our Material extensions done in X3D 4.0 (every parameter can be customized by a texture) replace the `CommonSurfaceShader`, in a better way (and are consistent with `PhysicalMaterial` and `UnlitMaterial`). See [[X3D version 4: New features of materials, lights and textures]].**
 
-# Include CommonSurfaceShader in the official X3D specification
+# Old idea (no longer relevant): Include CommonSurfaceShader in the official X3D specification
 
 The `CommonSurfaceShader` node allows to easily use bump mapping, specular maps and other modern material features in X3D.
 
