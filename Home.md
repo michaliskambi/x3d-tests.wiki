@@ -17,6 +17,8 @@ wishes have a solution in existing extensions (not just from Castle Game Engine)
 
     See [[glTF Inline in X3D]].
 
+    We know work on `Skin` node in Castle Game Engine to match the glTF skinned animation capabilities (and simplicity :) ): https://castle-engine.io/skin
+
 - [[Binary meshes]]
 
 - What to say about gamma in X3D spec? See: 
