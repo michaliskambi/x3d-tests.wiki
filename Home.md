@@ -29,8 +29,6 @@ wishes have a solution in existing extensions (not just from Castle Game Engine)
 
 ## Lower priority
 
-* [[Clarify "Projective texturing" component]] (that's actually high priority, it has to happen before X3D 4 release, but it's not on Michalis' head to do this :), I will only watch to make sure it is done)
-
 - [[Deprecate some unused and badly specified MultiTexturing specification pieces]]. See also [Multi-texturing problems (description, along with test cases and screenshots)](https://castle-engine.io/x3d_multi_texturing.php)
 
 - [[KTX]]
@@ -42,6 +40,8 @@ The "lower priority" doesn't necessarily mean that something is not important (e
 ## Lowest priority
 
 * Consider also other [extensions from Castle Game Engine that could be generally useful in the X3D standard](http://web3d.org/pipermail/x3d-public_web3d.org/2017-April/006345.html).
+
+* (this was done, from what I recall, by others; double-checking would be appreciated though) [[Clarify "Projective texturing" component]]
 
 ## DONE, or no longer relevant
 
