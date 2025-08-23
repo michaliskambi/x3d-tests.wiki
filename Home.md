@@ -63,6 +63,8 @@ I actually managed to tackle most of these things :) My prose to address this is
 
 * (no longer relevant; X3D spec did it differently) [[Clarify the usage of quotes and backslashes for MFString and SFString in XML encoding]]
 
+* (DONE) [[Tangent node in X3D]]
+
 # License
 
 Consider all the ideas and prose on this wiki under _public domain_, free to be included in X3D standard or anywhere else.
