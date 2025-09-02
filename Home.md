@@ -47,17 +47,18 @@ The "lower priority" doesn't necessarily mean that something is not important (e
 
 ## DONE, or no longer relevant
 
-I actually managed to tackle most of these things :) My prose to address this is now [part of X3D 4.0 (2nd working draft)](https://www.web3d.org/specifications/X3Dv4Draft/ISO-IEC19775-1v4-WD2/). It is summarized in [[X3D version 4: New features of materials, lights and textures]].
 
-* (DONE!) [[Include PBR (PhysicalMaterial and related concepts) in the official X3D specification]]
-    * [[What is PBR and why do we want it in X3D?]]
+* (DONE!) PBR (`PhysicalMaterial` node), and `Material` extensions allowing to use normal maps, specular texture, emissive texture etc.
+    * I actually managed to tackle most of these things :) My prose to address this is now [part of X3D 4.0 (2nd working draft)](https://www.web3d.org/specifications/X3Dv4Draft/ISO-IEC19775-1v4-WD2/). It is summarized in [[X3D version 4: New features of materials, lights and textures]].
+    * Design notes: [[Include PBR (PhysicalMaterial and related concepts) in the official X3D specification]]
+    * Design notes: [[What is PBR and why do we want it in X3D?]]
     * [[How to add PBR to X3D?]]
-    * Note that the ideas described on [[How to add PBR to X3D?]] deal also with the question "how to add `CommonSurfaceShader` features to the X3D specification". In a perfect world, we do not add the `CommonSurfaceShader` node itself, but we make it's features available through other fields (extending `Material` and `Appearance` with new fields).
+    * Design notes: Note that the ideas described on [[How to add PBR to X3D?]] deal also with the question "how to add `CommonSurfaceShader` features to the X3D specification". In a perfect world, we do not add the `CommonSurfaceShader` node itself, but we make it's features available through other fields (extending `Material` and `Appearance` with new fields).
     * [[Specification changes, to include PBR and related features]]
 
 * (DONE!) [[Make RGB and grayscale textures treatment consistent]]
 
-* (SUPERSEDED BY PBR CHANGES) [[Include CommonSurfaceShader in the official X3D specification]]. This was my proposal when I was not thinking about PBR yet, and I only wanted to upgrade the existing Phong lighting model. Consider this proposal as obsolte. Better focus on what I described in [[How to add PBR to X3D?]].
+* (SUPERSEDED BY PBR CHANGES) [[Include CommonSurfaceShader in the official X3D specification]]. This was my proposal when I was not thinking about PBR yet, and I only wanted to upgrade the existing Phong lighting model. Consider this proposal as obsolete. Better focus on what I described in [[How to add PBR to X3D?]].
 
 * (DONE) [[Do not deprecate "Programmable Shaders" component]]. This is DONE, i.e. we will *not* deprecate this component, thanks to a voice from me and others.
 
