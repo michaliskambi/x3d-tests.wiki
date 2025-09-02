@@ -275,9 +275,11 @@ There are various possible ways to reconcile this.
 
 - Best of all: just like glTF skinning, we have efficient GPU-based (using shaders) skinned animation implementation.
 
-- In the future the `HAnimHumanoid` will be internally realized using `Skin` too, so H-Anim nodes will also get a boost for performance.
+- In the future the `HAnimHumanoid` will be internally realized using `Skin` too, so H-Anim nodes will also get a boost for performance. In effect, internally we will have `HAnimHumanoid` -> `Skin` conversion. Internally, the playback will still be done using `Skin` as it lends nicely to GPU-friendly animation, but you will not need to care about this.
 
-    (To put more priority on this, we have to see more H-Anim adoption first, though. If any major 3D authoring software becomes capable of exporting to H-Anim, then it will have higher priority. Otherwise it may remain at lower priority, I'm afraid. As *any major 3D authoring software* I consider this trio: Blender, 3ds Max, Maya (following Unity and Unreal and CGE and Babylon docs). Right now neither of them has any support to export to H-Anim, as far as I know.)
+    We may also devise `Skin` -> `HAnimHumanoid` conversion, to enable glTF -> X3D conversion that converts glTF skinned animation -> X3D H-Anim and works in all other X3D browsers. Before that happens, converting glTF skinned animation into X3D will just write CGE-specific `Skin` node.
+
+    Note: We'll be happy to put more priority on H-Anim cross-operation, if we'll see more H-Anim adoption. We are looking here at capabilities of *major 3D authoring software tools*, by which I consider this trio: Blender, 3ds Max, Maya. These are most popular -- following Unity and Unreal and CGE and Babylon docs, and also following Michalis own experience working in gamedev, that's what "most real 3D artists" use. Right now neither of them has out-of-the-box support to export to H-Anim, as far as I know? Though luckily [there is work on Maya -> X3D exporter with H-Anim](https://forum.castle-engine.io/t/rawkee-exporter-now-exports-skinned-hanim/1896). This is in contrast to glTF and glTF skinned animation, which is supported out-of-the-box by [Blender](https://castle-engine.io/blender) exporter.
 
 ## Other notes
 
