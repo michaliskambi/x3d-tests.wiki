@@ -58,6 +58,8 @@ The "lower priority" doesn't necessarily mean that something is not important (e
 
 * (DONE!) [[Make RGB and grayscale textures treatment consistent]]
 
+* (DONE) `UnlitMaterial`, see [[Why is UnlitMaterial useful]]
+
 * (SUPERSEDED BY PBR CHANGES) [[Include CommonSurfaceShader in the official X3D specification]]. This was my proposal when I was not thinking about PBR yet, and I only wanted to upgrade the existing Phong lighting model. Consider this proposal as obsolete. Better focus on what I described in [[How to add PBR to X3D?]].
 
 * (DONE) [[Do not deprecate "Programmable Shaders" component]]. This is DONE, i.e. we will *not* deprecate this component, thanks to a voice from me and others.
