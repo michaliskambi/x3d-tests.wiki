@@ -252,7 +252,7 @@ There are various possible ways to reconcile this.
 
 # Skinned mesh animation
 
-We convert glTF skinned animation to a [Skin node](https://castle-engine.io/skin), animated efficiently (on GPU).
+We convert glTF skinned animation to a [Skin node](https://castle-engine.io/skin):
 
 - We convert glTF skinned mesh animation into new `Skin` node, https://castle-engine.io/skin . And add some per-shape information about joints/weights affecting vertexes.
 
