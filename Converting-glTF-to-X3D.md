@@ -252,32 +252,21 @@ There are various possible ways to reconcile this.
 
 # Skinned mesh animation
 
-## Old approach (current `master` branch): precalculation, TODO: to be removed
-
-- In _Castle Game Engine_ we simply read the glTF skinned animation data, and "unpack" it at loading time, using CPU, into `TimeSensor` + `CoordinateInterpolator`. This means that at runtime, we just do `CoordinateInterpolator` animation, not skinned mesh animation anymore. *This is not the final solution*. Although in practice it works very nicely:
-
-    - It is very efficient, even on large models (since `CoordinateInterpolator` is so simple, it's very nicely optimized, even though it means we update GPU vertex object every frame).
-    - The loading time (when we calculate `CoordinateInterpolator`) isn't a practical problem.
-    - It cooperates nicely with _animation blending_.
-    - The bones can still be animated, to [attach additional objects to bones, e.g. attach a weapon to the animated hand](https://castle-engine.io/wp/2020/10/09/attach-objects-to-animated-bones-like-weapon-in-characters-hand-by-exposetransforms/).
-
-    Still, there are some big drawbacks:
-
-    - You can no longer transform bones (just `Transform` nodes) to modify skin at runtime. I mean, you can move bones (translate, rotate) at runtime, but it has no effect on the skinned mesh, since it's animation is now expressed as `CoordinateInterpolator`, and it's already calculated. So you cannot do procedural animation, e.g. you cannot do inverse kinematics at runtime. You can only play the animation that was designed.
-    - The memory use of long-running animation is significant. As we precalculate positions, normal vectors, and (in case of bump mapping) tangent vectors for all keyframes, the memory usage is non-trivial when the animation is long and the model is high-poly. We have a log message when it is more than 10 MB.
-    - On some models, loading time is an issue...
-
-    In CGE we have also implemented H-Anim, which is X3D way of doing skinned mesh animation. However our implementation of H-Anim is not optimized. It moves bones at runtime, but on CPU (not GPU), and this is slow at runtime for non-trivial models. Contrary to glTF, it is not obvious how to implement H-Anim on GPU, likely we should be able to calculate "inverse bind matrices" from H-Anim nodes (thus essentially converting H-Anim -> glTF animation) and then follow glTF skinned animation approach to make it suitable on GPU.
-
-## New approach (implemented in branch `skinned-animation-gpu`, not yet merged): Skin node, animation using shader code
+We convert glTF skinned animation to a [Skin node](https://castle-engine.io/skin), animated efficiently (on GPU).
 
 - We convert glTF skinned mesh animation into new `Skin` node, https://castle-engine.io/skin . And add some per-shape information about joints/weights affecting vertexes.
 
 - The new `Skin` node design matches glTF exactly. Multiple shapes with per-vertex joints/weights (and possible separate Coordinates) are allowed. Inverse bind matrices, if any, can be provided just like in glTF. Importing from glTF (which is most common case for CGE at this point) is trivial, efficient, no need to do any extra processing.
 
-- Best of all: just like glTF skinned animation, we get simple and efficient GPU-based (using shaders) skinned animation implementation using `Skin` in X3D. The joints/weights are provided in a way that naturally maps to GPU animation using shaders.
+- Just like glTF skinned animation, we get simple and efficient GPU-based (using shaders) skinned animation implementation using `Skin` in X3D. The joints/weights are provided in a way that naturally maps to GPU animation using shaders.
 
     Note: this also implies some deliberate limits, you cannot have arbitrary number of joints affecting a given vertex. You can only have 4 with current implementation, though future ones may enable 8, 12 etc. But in practice, 4 is enough for most practical purposes, in our experience. 
+
+- Loading is fast and memory usage is low, since we convert glTF data in a straightforward way to X3D, including per-vertex joints/weights and joints animation. We don't calculate anything new / complicated from the glTF data.
+
+- It cooperates nicely with _animation blending_. Test using non-zero _"Transition"_ in the _"Animations"_ panel in [Castle Model Viewer](https://castle-engine.io/castle-model-viewer).
+
+- At run-time, developers can modify the joints, thus affecting the skin.
 
 - In the future the `HAnimHumanoid` could be internally realized using `Skin` too, so H-Anim nodes will also get a boost for performance. In effect, internally we would have `HAnimHumanoid` -> `Skin` conversion. Internally, the playback will still be done using `Skin` as it lends nicely to GPU-friendly animation, but you will not need to care about this.
 
