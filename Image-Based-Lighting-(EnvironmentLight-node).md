@@ -4,7 +4,7 @@ This is a new, upcoming light source type. It is using cubemaps to describe ligh
 
 This is a feature I didn't have the time to properly finalize, in a way that satisfies all my own requirements, for X3D 4.0.
 
-It is however partially done, and even partially implemented, in [Castle Game Engine](https://castle-engine.io/) and [Castle Model Viewer](https://castle-engine.io/castle-model-viewer). My plan is to work on it as CGE extension in 2021. When ready I can submit it to X3D, for inclusion in the next X3D version.
+It is however partially done, and even partially implemented, in [Castle Game Engine](https://castle-engine.io/) and [Castle Model Viewer](https://castle-engine.io/castle-model-viewer). My plan is to work on it as CGE extension going forward (in 2026). When ready I can submit it to X3D, for inclusion in the next X3D version.
 
 ## Node definition
 
