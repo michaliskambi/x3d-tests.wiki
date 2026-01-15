@@ -15,6 +15,7 @@ EnvironmentLight : X3DLightNode {
   SFNode  [in,out]  diffuseTexture   NULL  [X3DEnvironmentTextureNode]
   # MFFloat [in,out]  diffuseCoefficients TODO -- we will probably add this, see below
   SFNode  [in,out]  specularTexture  NULL  [X3DEnvironmentTextureNode]
+  SFVec3f [in,out]  origin 0 0 0
 }
 ```
 
@@ -88,3 +89,16 @@ See https://github.com/michaliskambi/x3d-tests/tree/master/pbr/environment_light
     We may still need it anyway, for `global=FALSE` case, when it is impossible to transform only the light source without breaking the scope.
 
 * Should `diffuse` above by `irradiance`, like `irradianceCoefficients` and `irradianceTexture`?
+
+## Usefullness of origin
+
+- It's something quite different from "position / location" of the light source. 
+
+    Because you don't need to know this "origin" when there's just one "EnvironmentLight" in your entire scene and when it has been just "provided explicitly by a set of textures" -- it just affects everything, from infinitely large sphere around the scene, conceptually. This "simplest case" is typical in glTF model viewers, and then this "origin" is useless.. but we have to consider things beyond this "simplest case".
+
+- Non-simplest cases:
+
+    1. What if the "EnvironmentLight" is actually a generated texture? "EnvironmentLight.specularTexture" is a X3DEnvironmentTextureNode , deliberately, so you can place there "GeneratedCubeMapTexture" as well as (explicit) ImageCubeMapTexture or ComposedCubeMapTexture . And the "GeneratedCubeMapTexture" doesn't have an "origin" field itself (GeneratedCubeMapTexture spec says """The viewpoint of the generated texture is based on the location and orientation of the associated geometry in world space.""" but this will have to be updated when it's possible to be used in EnvironmentLight ). So that's 1 argument for having "EnvironmentLight.origin", it would guide the way "GeneratedCubeMapTexture" inside "EnvironmentLight.specularTexture" is made.
+
+
+    2. Another point of view is usage. Looking at Unity light probes in HDR ( https://docs.unity3d.com/560/Documentation/Manual/LightProbes.html ), they probe the lighting at multiple points of the scene and at runtime, you interpolate between these light probes to choose "the best" (which may be an interpolation of a few cubemaps). I very much want to have a system like this in CGE :) And having multiple "EnvironmentLight", with different "origins", each with "GeneratedCubeMapTexture", would be a natural way to express this in X3D.
